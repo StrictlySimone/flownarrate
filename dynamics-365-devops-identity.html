@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  (function(){
+    try {
+      var saved = localStorage.getItem('flownarrate-theme');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch(e) { /* localStorage unavailable, fall back to OS preference via CSS */ }
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23311847%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27monospace%27 font-size=%2718%27 font-weight=%27700%27 fill=%27%23EC4067%27 text-anchor=%27middle%27%3Efn%3C/text%3E%3C/svg%3E">
+<title>DevOps for Dynamics 365: how a change reaches production, and who it signs in as: FlowNarrate</title>
+<meta name="description" content="Follow one Dynamics 365 change from development to production through solutions and pipelines, and the identities that run it: application users, service principals, expiring secrets and federated credentials.">
+<link rel="canonical" href="https://www.flownarrate.com/dynamics-365-devops-identity.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowNarrate">
+<meta property="og:title" content="DevOps for Dynamics 365: how a change reaches production, and who it signs in as">
+<meta property="og:description" content="Follow one Dynamics 365 change from development to production through solutions and pipelines, and the identities that run it: application users, service principals, expiring secrets and federated credentials.">
+<meta property="og:url" content="https://www.flownarrate.com/dynamics-365-devops-identity.html">
+<meta property="og:image" content="https://www.flownarrate.com/images/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DevOps for Dynamics 365: how a change reaches production, and who it signs in as">
+<meta name="twitter:description" content="How one Dynamics 365 change reaches production, and the application users, service principals and secrets that run each stage.">
+<meta name="twitter:image" content="https://www.flownarrate.com/images/og-card.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "DevOps for Dynamics 365: how a change reaches production, and who it signs in as",
+  "description": "Follow one Dynamics 365 change from development to production through solutions and pipelines, and the identities that run it: application users, service principals, expiring secrets and federated credentials.",
+  "url": "https://www.flownarrate.com/dynamics-365-devops-identity.html",
+  "mainEntityOfPage": "https://www.flownarrate.com/dynamics-365-devops-identity.html",
+  "datePublished": "2026-12-01",
+  "image": "https://www.flownarrate.com/images/og-card.png",
+  "inLanguage": "en-GB",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.flownarrate.com/#simone",
+    "name": "Simone Palmer-Thompson",
+    "url": "https://www.flownarrate.com/#about",
+    "jobTitle": "CRM Specialist and Microsoft Certified Trainer",
+    "sameAs": [
+      "https://linkedin.com/in/sptgb",
+      "https://learn.microsoft.com/en-us/users/simone-9570/credentials/8634052aba38a50b",
+      "https://www.credly.com/badges/e900c514-fc7d-4693-a6ac-f1e89821d690",
+      "https://learn.microsoft.com/en-us/users/simone-9570/credentials/cf951fd73e10f53"
+    ]
+  },
+  "publisher": {
+    "@id": "https://www.flownarrate.com/#simone"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://www.flownarrate.com/blog.html",
+    "name": "FlowNarrate"
+  }
+}
+</script>
+<link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/source-serif-4-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+  @font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/source-serif-4-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+  @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/jetbrains-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+  @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/jetbrains-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+  /* Fallbacks scaled to the web fonts' metrics, so text barely moves when they swap in */
+  @font-face{font-family:'Source Serif 4 Fallback';src:local('Times New Roman'),local('Liberation Serif');size-adjust:113.4%;ascent-override:91.4%;descent-override:29.5%;line-gap-override:0%;}
+  @font-face{font-family:'JetBrains Mono Fallback';src:local('Courier New'),local('Liberation Mono');size-adjust:100%;ascent-override:102%;descent-override:30%;line-gap-override:0%;}
+</style>
+<style>
+  :root{
+    --shot-bg: #fff;
+    --shot-shadow: 0 1px 2px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.10);
+    --font-serif: 'Source Serif 4','Source Serif 4 Fallback',serif;
+    --font-mono: 'JetBrains Mono','JetBrains Mono Fallback',monospace;
+    --paper: #F6F5F1;
+    --band: #EFEDE6;
+    --ok: #1F7A4D;
+    --panel: #FFFFFF;
+    --ink: #16161D;
+    --ink-soft: #4A4A55;
+    --rule: #D9D6CC;
+    --succeeded: #A01A7D;
+    --warning: #B54708;
+    --failed: #9E3B32;
+    --code-bg: #1A1A17;
+    --code-ink: #E8E6D8;
+    --code-ok: #6CC495;
+  }
+  [data-theme="dark"]{
+    --shot-shadow: 0 8px 28px rgba(0,0,0,.55);
+    --paper: #141418;
+    --band: #1B1B21;
+    --ok: #6CC495;
+    --panel: #1B1B21;
+    --ink: #EEEDE8;
+    --ink-soft: #B4B2BD;
+    --rule: #34343E;
+    --succeeded: #E58AC8;
+    --warning: #F0A35E;
+    --failed: #E2564A;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --shot-shadow: 0 8px 28px rgba(0,0,0,.55);
+      --paper: #141418;
+    --band: #1B1B21;
+    --ok: #6CC495;
+      --panel: #1B1B21;
+      --ink: #EEEDE8;
+      --ink-soft: #B4B2BD;
+      --rule: #34343E;
+      --succeeded: #E58AC8;
+      --warning: #F0A35E;
+      --failed: #E2564A;
+    }
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{overflow-x:clip;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-serif);
+    font-size:18px;
+    line-height:1.7;
+    overflow-x:clip;
+    width:100%;
+  }
+  .mono{font-family:var(--font-mono);}
+  a{color:var(--succeeded);}
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--succeeded);
+    outline-offset:2px;
+  }
+  .skip-link{
+    position:absolute;left:12px;top:-200px;
+    background:var(--ink);color:var(--paper);
+    padding:12px 20px;z-index:100;
+    font-family:var(--font-mono);font-size:0.85rem;
+    text-decoration:none;
+  }
+  .skip-link:focus{top:12px;}
+
+  nav{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:28px 56px;
+    border-bottom:1px solid var(--rule);
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .brand{
+    font-family:var(--font-mono);
+    font-size:1rem;font-weight:600;
+    letter-spacing:0.02em;
+    white-space:nowrap;
+    text-decoration:none;
+    color:var(--ink);
+  }
+  .brand .dot{color:var(--succeeded);}
+  nav ul{display:flex;gap:36px;list-style:none;}
+  nav ul li a{
+    font-family:var(--font-mono);
+    font-size:0.8rem;text-decoration:none;color:var(--ink-soft);
+    text-transform:uppercase;letter-spacing:0.06em;
+  }
+  nav ul li a:hover{color:var(--ink);}
+  .nav-toggle{
+    display:none;
+    align-items:center;
+    gap:12px;
+    font-family:var(--font-mono);font-size:0.8rem;color:var(--ink);
+    text-transform:uppercase;letter-spacing:0.06em;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:8px;
+  }
+  .nav-toggle-bars{display:flex;flex-direction:column;gap:4px;}
+  .nav-toggle-bars span{
+    display:block;
+    width:22px;
+    height:2px;
+    background:var(--ink);
+  }
+  @media(max-width:680px){
+    .nav-toggle{display:flex;}
+    nav{flex-wrap:nowrap;}
+    #nav-links{
+      display:none;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:16px;
+      width:100%;
+      position:absolute;
+      top:100%;
+      left:0;
+      background:var(--paper);
+      border-bottom:1px solid var(--rule);
+      padding:20px 24px;
+      z-index:50;
+    }
+    #nav-links.open{display:flex;}
+    nav{position:relative;}
+  }
+  .theme-toggle{
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    color:var(--ink-soft);
+    background:none;
+    border:1px solid var(--rule);
+    padding:8px 12px;
+    cursor:pointer;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .theme-toggle:hover{color:var(--ink);border-color:var(--ink-soft);}
+  body{transition:background-color .15s ease, color .15s ease;}
+  @media (prefers-reduced-motion: reduce){ body{transition:none;} }
+
+  article{
+    max-width:680px;
+    margin:0 auto;
+    padding:64px 24px 100px;
+  }
+  .meta{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    margin-bottom:20px;
+  }
+  h1{
+    font-weight:500;
+    font-size:clamp(1.9rem, 4vw, 2.6rem);
+    line-height:1.2;
+    letter-spacing:-0.01em;
+    margin-bottom:36px;
+  }
+  h2{
+    font-weight:500;
+    font-size:1.4rem;
+    margin:44px 0 16px;
+  }
+  h3{
+    font-weight:600;
+    font-size:1.05rem;
+    margin:28px 0 12px;
+    font-family:var(--font-mono);
+    color:var(--succeeded);
+  }
+  p{margin-bottom:20px;color:var(--ink);}
+  ul{margin:0 0 20px 24px;}
+  li{margin-bottom:12px;color:var(--ink);}
+  .callout{
+    border-left:3px solid var(--succeeded);
+    background:var(--panel);
+    padding:20px 24px;
+    margin:0 0 28px;
+    font-size:0.98rem;
+    color:var(--ink-soft);
+  }
+  .callout strong{color:var(--ink);}
+
+  .flowchart{
+    border:1px solid var(--rule);
+    padding:28px 24px;
+    background:
+      linear-gradient(var(--rule) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size:22px 22px;
+    background-color: var(--panel);
+    margin:8px 0 32px;
+  }
+  .fc-label{
+    font-family:var(--font-mono);
+    font-size:0.7rem;color:var(--ink-soft);
+    text-transform:uppercase;letter-spacing:0.08em;
+    margin-bottom:20px;
+  }
+
+  .stages{list-style:none;margin:0;padding:0;max-width:640px;}
+  .stages li{position:relative;display:grid;gap:4px;background:var(--panel);border:1px solid var(--ink);padding:14px 16px;margin:0 0 24px;}
+  .stages li:not(:last-child)::after{content:"";position:absolute;left:24px;top:100%;height:24px;border-left:1.2px solid var(--ink-soft);}
+  .stages li.st-end{border-color:var(--ok);margin-bottom:0;}
+  .st-name{font-family:var(--font-mono);font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);}
+  .st-what{color:var(--ink);}
+  .st-who{font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-soft);}
+  svg{overflow:visible;display:block;max-width:100%;}
+  .fc-node-text{font-family:var(--font-mono);font-size:11px;fill:var(--ink);}
+  .fc-connector{stroke:var(--ink-soft);stroke-width:1.2;fill:none;}
+  .fc-node{fill:none;stroke:var(--ink);stroke-width:1.3;}
+  .fc-node.fc-ok{stroke:var(--ok);}
+  .fc-node.fc-warn{stroke:var(--warning);}
+  .fc-arrow{fill:var(--ink-soft);}
+  .fc-node-text.fc-ok-text{fill:var(--ok);}
+  .fc-node-text.fc-warn-text{fill:var(--warning);}
+
+  .mermaid-toggle{margin-top:20px;border-top:1px dashed var(--rule);padding-top:16px;}
+  .mermaid-toggle summary{
+    font-family:var(--font-mono);
+    font-size:0.76rem;color:var(--succeeded);
+    cursor:pointer;
+  }
+  .code-block{
+    margin-top:12px;
+    background:var(--code-bg);
+    color:var(--code-ink);
+    padding:16px 20px;
+    font-family:var(--font-mono);
+    font-size:0.76rem;
+    line-height:1.6;
+    overflow-x:auto;
+    white-space:pre;
+  }
+  .copy-btn{
+    margin-top:12px;
+    font-family:var(--font-mono);
+    font-size:0.75rem;
+    background:none;
+    border:1px solid var(--ink);
+    color:var(--ink);
+    padding:8px 16px;
+    cursor:pointer;
+  }
+  .copy-btn:hover{background:var(--ink);color:var(--paper);}
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+
+  .post-contact{margin-top:48px;}
+  .back{
+    display:inline-block;
+    margin-top:48px;
+    font-family:var(--font-mono);
+    font-size:0.85rem;
+    text-decoration:none;
+    color:var(--ink-soft);
+    border-top:1px solid var(--rule);
+    padding-top:20px;
+  }
+  .back:hover{color:var(--ink);}
+
+  .footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;}
+  button:active{transform:translateY(1px);}
+  button:disabled{color:var(--ink-soft);cursor:not-allowed;}
+  h1,h2,h3{text-wrap:balance;}
+  footer{
+    padding:36px 56px;
+    border-top:1px solid var(--rule);
+    display:flex;justify-content:space-between;
+    font-family:var(--font-mono);
+    font-size:0.75rem;color:var(--ink-soft);
+    flex-wrap:wrap;gap:12px;
+  }
+
+  @media(max-width:768px){
+    article{padding:52px 24px 80px;}
+    body{font-size:17px;}
+  }
+  @media(max-width:640px){
+    nav, footer{padding-left:24px;padding-right:24px;}
+    article{padding-top:40px;padding-left:20px;padding-right:20px;}
+    nav ul{gap:20px;}
+    h1{font-size:1.7rem;}
+  }
+
+  figure{margin:8px 0 32px;}
+  figure img{display:block;max-width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;box-shadow:var(--shot-shadow);background:var(--shot-bg);}
+  figcaption{font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-soft);margin-top:8px;}
+  /* Touch targets: every control is at least 44px tall on any screen */
+  .brand, nav ul li a, footer a{display:inline-flex;align-items:center;min-height:44px;}
+  footer a{min-width:24px;justify-content:center;}
+  .nav-toggle{min-width:44px;min-height:44px;align-items:center;}
+  .theme-toggle, .copy-btn{min-height:44px;}
+  summary{padding:12px 0;}
+</style>
+<link rel="alternate" type="application/rss+xml" title="FlowNarrate" href="https://www.flownarrate.com/feed.xml">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav>
+  <a href="/" class="brand">flow<span class="dot">·</span>narrate</a>
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav()">
+    <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>Menu
+  </button>
+  <ul id="nav-links">
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="tools.html">Tools</a></li>
+    <li><a href="video.html">Video</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><button type="button" id="theme-toggle" class="theme-toggle" onclick="toggleTheme()">Dark</button></li>
+  </ul>
+</nav>
+
+<main id="main">
+<article>
+  <div class="meta">System Explainer · <time datetime="2026-12-01">1 Dec 2026</time></div>
+  <h1>DevOps for Dynamics 365: how a change reaches production, and who it signs in as</h1>
+
+  <p>I’ve been learning DevOps from a CRM direction, and the part that surprised me is how much of it is about identity. Moving a change from one environment to another is mostly solved once you have solutions and a pipeline. The harder questions are who the pipeline signs in as, what that account is allowed to do, and what happens on the day its secret expires.</p>
+  <p>This post follows one change from development to production and stops at each identity along the way. It follows Microsoft’s documentation, linked at the end. The Build Tools and pipelines pages change often, so check the current version before you build anything.</p>
+
+  <h2>The path of one change</h2>
+  <p>Take a small change to a Dynamics 365 app: a new column on a table, and a tweak to the form that shows it. This is the route it takes, with who it runs as at each stop.</p>
+
+  <div class="flowchart">
+    <div class="fc-label">One change, five stops</div>
+    <ol class="stages">
+      <li>
+        <span class="st-name">1 Development</span>
+        <span class="st-what">A maker builds the change inside an unmanaged solution.</span>
+        <span class="st-who">Runs as: the maker</span>
+      </li>
+      <li>
+        <span class="st-name">2 Source control</span>
+        <span class="st-what">The solution is exported and unpacked into readable files in Git, on a branch, and merged through a pull request.</span>
+        <span class="st-who">Runs as: the maker, or an export pipeline</span>
+      </li>
+      <li>
+        <span class="st-name">3 Build</span>
+        <span class="st-what">The files are packed back into a solution, and the solution checker looks for problems.</span>
+        <span class="st-who">Runs as: an application user</span>
+      </li>
+      <li>
+        <span class="st-name">4 Test</span>
+        <span class="st-what">The managed solution is imported, and people check that it works.</span>
+        <span class="st-who">Runs as: an application user</span>
+      </li>
+      <li class="st-end">
+        <span class="st-name">5 Production</span>
+        <span class="st-what">The same managed solution is imported, after someone approves it.</span>
+        <span class="st-who">Runs as: an application user</span>
+      </li>
+    </ol>
+  </div>
+
+  <p>The rule I’d take from this: stages three to five should never depend on one person’s account. The rest of the post is about what to use instead.</p>
+
+  <h2>Environments and solutions</h2>
+  <ul>
+    <li><strong>Environments.</strong> Microsoft’s guidance for a new project is at least two (development and production) and recommends three, with a test environment in between.</li>
+    <li><strong>Solutions.</strong> A solution is the container that carries your customisations from one environment to the next. You build in an unmanaged solution in development and deploy a managed one everywhere else.</li>
+    <li><strong>Data does not travel with a solution.</strong> Solutions and pipelines don’t contain the data in Dataverse tables. A list of categories or a set of default settings has to move another way, for example with the Configuration Migration tool, which the Build Tools can run for you.</li>
+    <li><strong>Connections change per environment.</strong> Connection references and environment variables let the same solution point at a test mailbox in test and the real one in production. Pipelines and the Build Tools can fill those in during the deployment.</li>
+  </ul>
+
+  <h2>Two ways to move it</h2>
+  <p><strong>Pipelines in Power Platform</strong> are built into the product. A maker selects Deploy inside their development environment, and the solution is exported once and the same artifact passes through each stage in order, so a change can’t skip the test stage. Both the managed and unmanaged solutions are stored in the pipelines host for every deployment. The target environments have to be managed environments.</p>
+  <p><strong>Azure DevOps or GitHub Actions</strong> with the Power Platform Build Tools give you Git history, pull requests, branch policies and the solution checker as a gate. You write the pipeline yourself, so you own more of it.</p>
+  <p>These aren’t exclusive. Microsoft suggests using pipelines for the core deployment and extending them with other CI/CD tools when you need to, which keeps the work inside those tools smaller.</p>
+
+  <h2>Who is doing the deploying?</h2>
+  <p>It’s tempting to use the account of whoever set the pipeline up. It works until that person changes role, changes their password, or hits a multifactor prompt. The GitHub Actions page says it plainly: username and password authentication doesn’t support multifactor authentication. A pipeline needs an identity that belongs to the pipeline.</p>
+  <p>In Dataverse that identity is made of two parts:</p>
+  <ol>
+    <li>An <strong>app registration</strong> in Microsoft Entra ID, which gives you a service principal.</li>
+    <li>An <strong>application user</strong> in each Dataverse environment, linked to that app registration and given a security role.</li>
+  </ol>
+  <p>An application user is unlicensed, so there is no licence fee, although there are limits on how many requests it can make. Everything the pipeline does in that environment is done as that user, and the security role decides what that is.</p>
+  <p>The shortcut in the Build Tools documentation is <span class="mono">pac admin create-service-principal --environment &lt;id&gt;</span>. It creates the app registration and the application user, and it prints the client secret and its expiry once, in clear text, so you have to store it straight away.</p>
+
+  <p class="callout" style="border-left-color:var(--warning);"><strong>Check the role before you accept the default.</strong> That command gives the application user the System Administrator role unless you pass another one. The solution checker needs one specific privilege (<span class="mono">prvAppendmsdyn_analysisjob</span>), which System Administrator has. Whether a narrower custom role would be enough for your pipeline is something to test in a development environment first. I wouldn’t assume either way.</p>
+
+  <p>Application users exist per environment, so you can use a separate app registration for each one. That’s my recommendation, not a Microsoft rule: if the development credential leaks, it shouldn’t be able to open production.</p>
+
+  <h2>Secrets that expire</h2>
+  <p>A client secret has an expiry date. When it passes, the pipeline fails and nothing in the pipeline itself says why. There are three ways to deal with that, from least to most work:</p>
+  <ul>
+    <li><strong>Calendar the expiry.</strong> Put the date somewhere a team can see it, with a named person to rotate it.</li>
+    <li><strong>Use a certificate</strong> instead of a secret. With a certificate the private key never leaves the device, which is why Microsoft’s Zero Trust guidance rates it above a secret key.</li>
+    <li><strong>Use workload identity federation.</strong> The pipeline proves who it is with a short-lived token, and the app registration is set up to trust that token’s issuer and subject. No secret is stored, so nothing expires. The Azure DevOps Power Platform service connection offers this. The tutorial I read marked it as preview, so check its current status.</li>
+  </ul>
+  <p>A related idea sits on the code side. <strong>Managed identity for Dataverse plug-ins</strong> lets a plug-in call an Azure resource, such as Key Vault, without anyone managing a credential for it.</p>
+
+  <h2>Integrations use the same pattern</h2>
+  <p>Any other system that reads or writes your CRM data is the same problem as the pipeline, only with a different job. A finance system, a website or a data feed should each get:</p>
+  <ul>
+    <li>its own app registration, so you can see what it did and switch it off without touching anything else;</li>
+    <li>its own application user in Dataverse;</li>
+    <li>a custom security role that grants only the tables and actions it needs.</li>
+  </ul>
+  <p>If the integration should act as a particular person, Dataverse supports impersonation, but only when the application user’s role has the privilege for it. That’s worth deciding on purpose, because it changes whose identity the changes are made under.</p>
+
+  <h2>Questions to answer before you build the pipeline</h2>
+  <p class="callout">Answer these on paper first. Each one is much cheaper to settle before the pipeline exists.</p>
+  <ol>
+    <li>Which environments do we have, and which of them are managed environments?</li>
+    <li>What goes in the solution, and what is data that has to move another way?</li>
+    <li>Which identity runs each stage, and which security role does it hold?</li>
+    <li>Where is each secret stored, when does it expire, and who gets the reminder?</li>
+    <li>Which connection references and environment variables change in each environment?</li>
+    <li>Who approves a production deployment, and what do we do when one fails?</li>
+  </ol>
+
+  <h2>Useful Microsoft Learn pages</h2>
+  <ul>
+    <li><a href="https://learn.microsoft.com/power-platform/alm/pipelines" target="_blank" rel="noopener">Overview of pipelines in Power Platform</a></li>
+    <li><a href="https://learn.microsoft.com/power-platform/alm/new-project-alm" target="_blank" rel="noopener">Scenario 0: ALM for a new project</a></li>
+    <li><a href="https://learn.microsoft.com/power-platform/alm/devops-build-tools" target="_blank" rel="noopener">Microsoft Power Platform Build Tools for Azure DevOps</a>, including the service principal setup</li>
+    <li><a href="https://learn.microsoft.com/power-platform/alm/devops-github-actions" target="_blank" rel="noopener">GitHub Actions for Microsoft Power Platform</a></li>
+    <li><a href="https://learn.microsoft.com/power-apps/developer/data-platform/build-web-applications-server-server-s2s-authentication" target="_blank" rel="noopener">Build web applications using server-to-server (S2S) authentication</a></li>
+    <li><a href="https://learn.microsoft.com/power-platform/admin/powerplatform-api-create-service-principal" target="_blank" rel="noopener">Creating a service principal application with the PAC CLI</a></li>
+    <li><a href="https://learn.microsoft.com/power-platform/admin/unified-experience/tutorial-scheduled-copy-with-data-import#step-2-configure-a-service-connection-with-workload-identity-federation" target="_blank" rel="noopener">Configure a service connection with workload identity federation</a></li>
+    <li><a href="https://learn.microsoft.com/power-platform/admin/managed-identity-overview" target="_blank" rel="noopener">Power Platform managed identity overview</a></li>
+    <li><a href="https://learn.microsoft.com/security/zero-trust/develop/identity-non-user-applications" target="_blank" rel="noopener">Provide application identity credentials when there’s no user</a></li>
+  </ul>
+
+  <p class="post-contact">Working through something like this and want a second pair of eyes? <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">Message me on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+
+  <a href="/" class="back">&larr; Back to FlowNarrate</a>
+</article>
+</main>
+
+
+<footer>
+  <div><a href="/" style="color:inherit;">flownarrate.com</a> &middot; &copy; <span id="copyright-year"></span></div>
+  <div class="footer-links"><a href="privacy.html" style="color:inherit;">Privacy</a> <a href="feed.xml" style="color:inherit;">RSS</a> <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener" style="color:inherit;">LinkedIn</a> <span>AB-100 Certified</span> <span>Microsoft Certified Trainer</span></div>
+</footer>
+
+<script>
+  function copyBlock(sourceId, statusId){
+    const text = document.getElementById(sourceId).textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      document.getElementById(statusId).textContent = 'Copied to clipboard';
+    }).catch(() => {
+      document.getElementById(statusId).textContent = 'Copy failed, select the text manually';
+    });
+  }
+
+  function currentTheme(){
+    var attr = document.documentElement.getAttribute("data-theme");
+    if (attr) return attr;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  function syncThemeButton(){
+    var btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+    var theme = currentTheme();
+    btn.textContent = theme === "dark" ? "Light" : "Dark";
+  }
+
+  function toggleTheme(){
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("flownarrate-theme", next); } catch(e) { /* ignore */ }
+    syncThemeButton();
+  }
+
+  function toggleNav(){
+    var links = document.getElementById('nav-links');
+    var btn = document.getElementById('nav-toggle');
+    var isOpen = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+
+  document.querySelectorAll('#nav-links a').forEach(function(link){
+    link.addEventListener('click', function(){
+      var links = document.getElementById('nav-links');
+      var btn = document.getElementById('nav-toggle');
+      links.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  var yearEl = document.getElementById('copyright-year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  syncThemeButton();
+</script>
+</body>
+</html>
