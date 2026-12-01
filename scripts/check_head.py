@@ -12,7 +12,7 @@ ROOT = os.getcwd()
 BASE = "https://" + open("CNAME").read().strip()
 REQUIRE_ROBOTS = True  # every page has a robots meta tag
 HOME_AS_SLASH = True   # links to the homepage use "/", never index.html
-SKIP_DIRS = {".git", ".agents", ".claude", "node_modules", "anti-slop"}
+SKIP_DIRS = {".git", ".agents", ".claude", "node_modules", "anti-slop", "video-drafts"}
 problems = []
 
 def bad(page, msg):
