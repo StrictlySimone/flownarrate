@@ -4,6 +4,7 @@
 
 ## Posts
 
+- [DevOps for Dynamics 365: how a change reaches production, and who it signs in as](https://www.flownarrate.com/dynamics-365-devops-identity.html): Follows one Dynamics 365 change from development to production through solutions and pipelines, and the identities behind each stage: application users, service principals, expiring secrets and federated credentials.
 - [Filling in a whole Microsoft Form at once, with a pre-filled link](https://www.flownarrate.com/microsoft-forms-pre-filled-links.html): How Microsoft Forms pre-filled links work for each question type, the hidden non-breaking space that silently blanks an answer, and a tool that lets an AI write the link for screen reader users.
 - [Sending email from a mailbox nobody can sign in to](https://www.flownarrate.com/do-not-reply-mailbox-dataverse.html): Setting up a shared Dataverse mailbox (do-not-reply, notifications) to send email when no one signs into it, the two errors you'll hit, and why the second needs the Web API rather than the UI.
 - [An approval flow, narrated](https://www.flownarrate.com/narrating-an-approval-flow.html): A composite expense-claim approval flow walked step by step: what each action does, why the threshold and escalation exist, and where flows like this quietly break.

@@ -26,6 +26,7 @@ The site speaks the language of a flow's run history: "Run summary", "Succeeded"
 
 - **Graph-paper background** (`.flowchart`) is the diagram canvas only, never a page background. It echoes the flow designer's canvas and helps the eye line up boxes and connectors.
 - Diagram strokes and text use theme variables (`.fc-node`, `.fc-arrow`, `.fc-ok`, `.fc-warn`) so they stay visible in dark mode.
+- **Stage lists (`.stages`)** replace an SVG when a diagram is a straight sequence with text in every box. HTML boxes on the graph-paper canvas, joined by a short vertical line, stack on every screen width, so the text never shrinks the way a scaled SVG does on a phone. The last stage takes `--ok` as its border because it is the finished state. Used on the DevOps post (Dec 2026).
 
 ## Callouts
 
