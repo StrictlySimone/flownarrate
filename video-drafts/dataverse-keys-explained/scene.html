@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Tables, keys and relationships in Dataverse</title>
+<style>
+@font-face{font-family:'Source Serif 4';font-weight:400 600;src:url(fonts/source-serif-4-latin.woff2) format('woff2');}
+@font-face{font-family:'JetBrains Mono';font-weight:400 600;src:url(fonts/jetbrains-mono-latin.woff2) format('woff2');}
+:root{
+  --font-serif:'Source Serif 4',serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --paper:#F6F5F1; --band:#EFEDE6; --panel:#FFFFFF;
+  --ink:#16161D; --ink-soft:#4A4A55; --rule:#D9D6CC;
+  --succeeded:#A01A7D; --ok:#1F7A4D; --warning:#B54708; --failed:#9E3B32;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:1280px;height:720px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--font-serif);}
+.scene{position:absolute;left:0;top:0;width:1280px;height:600px;display:none;}
+.abs{position:absolute;}
+.label{position:absolute;left:80px;top:40px;font-family:var(--font-mono);font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--succeeded);}
+.step{position:absolute;right:80px;top:40px;font-family:var(--font-mono);font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);}
+h2{position:absolute;left:80px;top:70px;font-weight:500;font-size:46px;line-height:1.2;}
+.mono{font-family:var(--font-mono);}
+.cap{position:absolute;left:0;top:600px;width:1280px;height:120px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 100px;font-size:31px;line-height:1.35;}
+.cap:empty{visibility:hidden;}
+
+/* animation primitives, all driven by setTime() */
+@keyframes in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+@keyframes out{to{opacity:0;}}
+@keyframes ovin{from{opacity:0;}to{opacity:1;}}
+@keyframes ovwin{0%{opacity:0;}12%{opacity:1;}88%{opacity:1;}100%{opacity:0;}}
+@keyframes draw{from{stroke-dashoffset:400;}to{stroke-dashoffset:0;}}
+.a{animation:in .5s var(--d,0s) both;}
+.x{animation:out .4s var(--d,0s) both;}
+.ov{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;animation:ovin .4s var(--d,0s) both;}
+.ov.win{animation:ovwin var(--len,2s) var(--d,0s) both;}
+.ov.s{box-shadow:inset 0 0 0 2px var(--succeeded);background:color-mix(in srgb,var(--succeeded) 9%,transparent);}
+.ov.w{box-shadow:inset 0 0 0 2px var(--warning);background:color-mix(in srgb,var(--warning) 10%,transparent);}
+.ov.g{box-shadow:inset 0 0 0 2px var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent);}
+.ln{fill:none;stroke:var(--succeeded);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:400;animation:draw .8s var(--d,0s) both;}
+
+/* tables */
+.tbl{position:absolute;background:var(--panel);border:1px solid var(--rule);border-radius:8px;overflow:hidden;}
+.hd,.row{position:relative;display:grid;grid-template-columns:var(--cols);align-items:center;}
+.hd{height:48px;background:var(--band);border-bottom:1px solid var(--rule);font-family:var(--font-mono);font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);}
+.row{height:56px;border-bottom:1px solid var(--rule);font-size:22px;}
+.row:last-child{border-bottom:0;}
+.hd>div,.row>div{position:relative;height:100%;display:flex;align-items:center;padding:0 16px;white-space:nowrap;overflow:hidden;}
+.em{font-size:20px;}
+.id{font-family:var(--font-mono);font-size:18px;}
+.ty{margin-left:10px;font-family:var(--font-mono);font-size:15px;letter-spacing:0;text-transform:none;color:var(--succeeded);}
+.swap{display:grid;}
+.swap>*{grid-area:1/1;}
+.tag{position:absolute;font-family:var(--font-mono);font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--succeeded);}
+.tagsoft{color:var(--ink-soft);}
+.note{position:absolute;font-family:var(--font-mono);font-size:17px;letter-spacing:.04em;}
+.bad{color:var(--failed);} .warn{color:var(--warning);} .good{color:var(--ok);}
+.callout{position:absolute;border-left:4px solid var(--succeeded);padding:4px 0 4px 20px;font-size:26px;line-height:1.4;}
+.callout .mono{display:block;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--succeeded);margin-bottom:6px;}
+
+/* run-status steps */
+.panel{position:absolute;background:var(--panel);border:1px solid var(--rule);border-radius:8px;overflow:hidden;}
+.panel .ph{height:48px;display:flex;align-items:center;padding:0 20px;background:var(--band);border-bottom:1px solid var(--rule);font-family:var(--font-mono);font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);}
+.st{position:relative;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--rule);font-size:23px;}
+.st .nm{display:flex;align-items:center;gap:14px;}
+.st .nm::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--rule);}
+.st .state{display:grid;justify-items:end;font-family:var(--font-mono);font-size:17px;letter-spacing:.06em;text-transform:uppercase;}
+.st .state>*{grid-area:1/1;}
+.res{position:relative;height:72px;display:flex;align-items:center;padding:0 20px;font-size:23px;}
+.recap{position:absolute;left:80px;width:1120px;}
+.recap .rc{display:flex;align-items:center;gap:20px;height:64px;border-bottom:1px solid var(--rule);font-size:26px;}
+.recap .rc .mono{width:260px;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);}
+.recap .rc::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--ok);flex:none;}
+.brand{position:absolute;left:80px;top:470px;font-family:var(--font-mono);font-size:34px;font-weight:600;}
+.brand .dot{color:var(--succeeded);}
+.url{position:absolute;right:80px;top:478px;font-family:var(--font-mono);font-size:24px;color:var(--ink-soft);}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="cap" id="cap"></div>
+<script>
+const ov=(k,d,len)=>`<span class="ov ${k}${len?' win':''}" style="--d:${d}s${len?`;--len:${len}s`:''}"></span>`;
+const A=(h,d)=>`<span class="a" style="--d:${d}s">${h}</span>`;
+function T({x,y,w,cols,head,headOv='',rows,d=0,cls=''}){
+  return `<div class="tbl a ${cls}" style="left:${x}px;top:${y}px;width:${w}px;--d:${d}s;--cols:${cols}">
+    <div class="hd">${head.map(c=>`<div>${c}</div>`).join('')}${headOv}</div>
+    ${rows.map(r=>{const c=Array.isArray(r)?r:r.c;const o=Array.isArray(r)?'':(r.ov||'');return `<div class="row">${c.map(v=>`<div>${v}</div>`).join('')}${o}</div>`;}).join('')}
+  </div>`;
+}
+const head=(n,total,label,title,sub)=>`<div class="label a" style="--d:.2s">${label}</div><div class="step">Step ${n} of ${total} &middot; example data</div><h2 class="a" style="--d:.3s">${title}</h2>`;
+
+const scenes=[];
+
+/* 1. The sheet, 0 to 15 */
+scenes.push({id:'s1',start:0,end:15,html:`
+${head(1,6,'The sheet','Everything on every row')}
+${T({x:80,y:170,w:1120,cols:'1.1fr 1fr 1.5fr 1fr .7fr',d:.9,
+ head:['Claim','Employee','Email','Manager','Amount'],
+ rows:[
+  ['Taxi to client','Priya Nair',`<span class="em swap"><span class="x" style="--d:8.4s">priya@example.com</span><span class="a em" style="--d:8.7s">priya.nair@example.com</span></span>${ov('s',4.6,3)}`,'Tom Reyes','£18.40'],
+  ['Train to Leeds','Priya Nair',`<span class="em">priya@example.com</span>${ov('s',4.6,3)}${ov('w',10.8)}`,'Tom Reyes','£64.20'],
+  ['Hotel, one night','Priya Nair',`<span class="em">priya@example.com</span>${ov('s',4.6,3)}${ov('w',10.8)}`,'Tom Reyes','£112.00'],
+  ['Parking','Priya Nair',`<span class="em">priya@example.com</span>${ov('s',4.6,3)}${ov('w',10.8)}`,'Tom Reyes','£7.50']
+ ]})}
+<div class="note warn a" style="left:80px;top:470px;--d:11.4s;font-size:20px;">Two emails for one person. Which one is right?</div>
+`});
+
+/* 2. Tables and types, 15 to 28 */
+scenes.push({id:'s2',start:15,end:28,html:`
+${head(2,6,'Tables','Give employees their own table')}
+${T({x:80,y:170,w:760,cols:'1fr 1.5fr 1fr',d:.6,
+ head:['Name'+`<span class="ty a" style="--d:7.8s">Text</span>`,'Work email'+`<span class="ty a" style="--d:8.0s">Text</span>`,'Start date'+`<span class="ty a" style="--d:8.2s">Date</span>`],
+ headOv:ov('s',3.9,1.8),
+ rows:[
+  {c:['Priya Nair','<span class="em">priya.nair@example.com</span>','4 Mar 2024'],ov:ov('s',5.8,1.8)},
+  {c:['Tom Reyes','<span class="em">tom.reyes@example.com</span>','19 Aug 2023'],ov:ov('s',6.2,1.6)},
+  {c:['Amara Obi','<span class="em">amara.obi@example.com</span>','2 Jan 2025'],ov:ov('s',6.6,1.4)}
+ ]})}
+<div class="tag tagsoft a" style="left:880px;top:176px;--d:8.8s;">Try to enter</div>
+<div class="a" style="position:absolute;left:880px;top:212px;width:320px;--d:9s">
+  <div class="mono" style="font-size:16px;color:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">Start date</div>
+  <div style="background:var(--panel);border:2px solid var(--failed);border-radius:8px;height:56px;display:flex;align-items:center;padding:0 16px;font-size:22px;">Priya</div>
+</div>
+<div class="note bad a" style="left:880px;top:296px;--d:10.2s;font-size:19px;width:320px;">Rejected: not a date.</div>
+`});
+
+/* 3. Keys, 28 to 44 */
+const k3=(c)=>c;
+scenes.push({id:'s3',start:28,end:44,html:`
+${head(3,6,'Keys','Keys: how a row is found')}
+<div class="tag a" style="left:96px;top:152px;--d:5.4s;">Primary key</div>
+<div class="tag a" style="left:620px;top:152px;--d:9.4s;">Alternate key</div>
+${T({x:80,y:184,w:1120,cols:'1.1fr 1fr 1.5fr',d:.6,
+ head:[A('Employee ID',4.4),'Name','Work email'],
+ rows:[
+  [`<span class="id a" style="--d:4.4s">a41c…07e2</span>${ov('s',5.6)}`,`Sam Lee${ov('w',1.6,2.6)}`,`<span class="em">sam.lee@example.com</span>${ov('s',9.6)}`],
+  [`<span class="id a" style="--d:4.4s">9d3b…51aa</span>${ov('s',5.6)}`,`Sam Lee${ov('w',1.6,2.6)}`,`<span class="em">s.lee@example.com</span>${ov('s',9.6)}`],
+  [`<span class="id a" style="--d:4.4s">c07e…2b90</span>${ov('s',5.6)}`,'Priya Nair',`<span class="em">priya.nair@example.com</span>${ov('s',9.6)}`]
+ ]})}
+<div class="abs a" style="left:80px;top:452px;width:1120px;height:56px;border:2px dashed var(--failed);border-radius:8px;background:var(--panel);display:flex;align-items:center;justify-content:space-between;padding:0 16px;--d:12.2s;">
+  <span style="font-size:22px;">New row: Priya Nair <span class="em mono" style="font-size:18px;margin-left:12px;">priya.nair@example.com</span></span>
+  <span class="note bad a" style="position:static;--d:13s;">Refused: email already in use</span>
+</div>
+`});
+
+/* 4. Relationships, 44 to 63 */
+scenes.push({id:'s4',start:44,end:63,html:`
+${head(4,6,'Relationships','Pointing, not copying')}
+<div class="tag tagsoft a" style="left:80px;top:238px;--d:.8s;">Employees</div>
+<div class="tag tagsoft a" style="left:680px;top:158px;--d:1.6s;">Expense claims</div>
+${T({x:80,y:270,w:400,cols:'1fr 1fr',d:.8,head:['ID','Name'],
+ rows:[{c:['<span class="id">c07e…2b90</span>','Priya Nair'],ov:ov('s',14.8)}]})}
+${T({x:680,y:190,w:520,cols:'1.1fr 1.3fr .8fr',d:1.6,
+ head:['Employee'+`<span class="ty a" style="--d:5.6s">Lookup</span>`,'Claim','Amount'],
+ rows:[
+  [A('<span class="id">c07e…2b90</span>',5.0),'Taxi to client','£18.40'],
+  [A('<span class="id">c07e…2b90</span>',5.0),'Train to Leeds','£64.20'],
+  [A('<span class="id">c07e…2b90</span>',5.0),'Hotel','£112.00'],
+  [A('<span class="id">c07e…2b90</span>',5.0),'Parking','£7.50']
+ ]})}
+<svg class="abs" style="left:0;top:0" width="1280" height="600" aria-hidden="true">
+  <path class="ln" style="--d:6.4s" d="M680 266 C 600 266, 560 346, 480 346"/>
+  <path class="ln" style="--d:6.7s" d="M680 322 C 600 322, 560 346, 480 346"/>
+  <path class="ln" style="--d:7.0s" d="M680 378 C 600 378, 560 346, 480 346"/>
+  <path class="ln" style="--d:7.3s" d="M680 434 C 600 434, 560 346, 480 346"/>
+</svg>
+<div class="note good a" style="left:680px;top:480px;--d:8s;font-size:18px;">Lookup column, also called a foreign key</div>
+<div class="note a" style="left:496px;top:300px;--d:10s;background:var(--paper);padding:0 6px;color:var(--ink);font-size:20px;font-weight:600;">1</div>
+<div class="note a" style="left:620px;top:236px;--d:10.4s;background:var(--paper);padding:0 6px;color:var(--ink);font-size:20px;font-weight:600;">many</div>
+`});
+
+/* 5. Change it once, 63 to 78 */
+scenes.push({id:'s5',start:63,end:78,html:`
+${head(5,6,'Normalising','Change it once')}
+<div class="tag tagsoft a" style="left:80px;top:158px;--d:.6s;">Employees</div>
+<div class="tag tagsoft a" style="left:640px;top:158px;--d:.8s;">Expense claims</div>
+${T({x:80,y:190,w:520,cols:'.8fr 1.4fr',d:.6,head:['ID','Work email'],
+ rows:[{c:['<span class="id">c07e…2b90</span>',`<span class="em swap"><span class="x" style="--d:2.4s">priya@example.com</span><span class="a em" style="--d:2.7s">priya.nair@example.com</span></span>`],ov:ov('g',2.8)}]})}
+${T({x:640,y:190,w:560,cols:'1fr 1.4fr',d:.8,head:['Claim','Email, via lookup'],
+ rows:[
+  ['Taxi to client',`<span class="em swap"><span class="x" style="--d:5.0s">priya@example.com</span><span class="a em" style="--d:5.3s">priya.nair@example.com</span></span>${ov('g',5.4)}`],
+  ['Train to Leeds',`<span class="em swap"><span class="x" style="--d:5.2s">priya@example.com</span><span class="a em" style="--d:5.5s">priya.nair@example.com</span></span>${ov('g',5.6)}`],
+  ['Hotel',`<span class="em swap"><span class="x" style="--d:5.4s">priya@example.com</span><span class="a em" style="--d:5.7s">priya.nair@example.com</span></span>${ov('g',5.8)}`],
+  ['Parking',`<span class="em swap"><span class="x" style="--d:5.6s">priya@example.com</span><span class="a em" style="--d:5.9s">priya.nair@example.com</span></span>${ov('g',6.0)}`]
+ ]})}
+<div class="callout a" style="left:80px;top:490px;width:1000px;--d:9.2s;"><span class="mono">Normalising</span>One fact, one place. Changes happen once, so the data cannot disagree with itself.</div>
+`});
+
+/* 6. Transactions, 78 to 97 */
+const steps=['Set claim to Approved','Create payment row','Update team budget'];
+const stL=(i,dDone,dUndo)=>i<2
+ ?`<div class="st"><span class="nm">${steps[i]}</span><span class="state"><span class="good a" style="--d:${dDone}s"><span class="x" style="--d:${dUndo}s">Done</span></span><span class="a" style="--d:${dUndo+.1}s;color:var(--ink-soft)">Undone</span></span></div>`
+ :`<div class="st"><span class="nm">${steps[i]}</span><span class="state"><span class="bad a" style="--d:7.0s">Failed</span></span></div>`;
+const stR=(i,d)=>`<div class="st"><span class="nm">${steps[i]}</span><span class="state"><span class="${i<2?'good':'bad'} a" style="--d:${d}s">${i<2?'Succeeded':'Failed'}</span></span></div>`;
+scenes.push({id:'s6',start:78,end:97,html:`
+${head(6,6,'Transactions','All or nothing')}
+<div class="panel a" style="left:80px;top:170px;width:540px;--d:.6s">
+  <div class="ph">As one transaction</div>
+  ${steps.map((s,i)=>`<div style="display:block">${stL(i,5.6+i*.4,8.2)}</div>`).join('')}
+  <div class="res"><span class="a good" style="--d:9.0s">Nothing changed.</span></div>
+</div>
+<div class="panel a" style="left:660px;top:170px;width:540px;--d:.8s">
+  <div class="ph">As three flow steps, by default</div>
+  ${steps.map((s,i)=>stR(i,10.4+i*.5)).join('')}
+  <div class="res"><span class="a warn" style="--d:12.2s">Claim says Approved. Budget is out.</span></div>
+</div>
+`});
+
+/* 7. Recap, 97 to 104 */
+scenes.push({id:'s7',start:97,end:104,html:`
+<div class="label a" style="--d:.2s">Run summary</div>
+<h2 class="a" style="--d:.3s">What to take away</h2>
+<div class="recap" style="top:170px;">
+  <div class="rc a" style="--d:.8s"><span class="mono">Table</span>Rows and columns, one kind of thing</div>
+  <div class="rc a" style="--d:1.4s"><span class="mono">Primary key</span>One ID per row, never empty, never repeated</div>
+  <div class="rc a" style="--d:2.0s"><span class="mono">Lookup</span>A column that points to another row’s ID</div>
+  <div class="rc a" style="--d:2.6s"><span class="mono">Normalising</span>Each fact stored once</div>
+</div>
+<div class="brand a" style="--d:3.6s">flow<span class="dot">&middot;</span>narrate</div>
+<div class="url a" style="--d:3.8s">flownarrate.com</div>
+`});
+
+document.getElementById('root').innerHTML=scenes.map(s=>`<section class="scene" id="${s.id}">${s.html}</section>`).join('');
+const CUES=window.CUES||[];
+window.setTime=function(t){
+  let active=null;
+  for(const s of scenes){
+    const el=document.getElementById(s.id);
+    const on=t>=s.start&&t<s.end;
+    el.style.display=on?'block':'none';
+    if(on)active=s;
+  }
+  if(active){
+    const root=document.getElementById(active.id);
+    const ms=(t-active.start)*1000;
+    for(const a of document.getAnimations()){
+      const tg=a.effect&&a.effect.target;
+      if(tg&&root.contains(tg)){a.pause();a.currentTime=ms;}
+    }
+  }
+  const c=CUES.find(c=>t>=c[0]&&t<c[1]);
+  document.getElementById('cap').textContent=c?c[2]:'';
+};
+window.ready=document.fonts.ready.then(()=>true);
+</script>
+</body>
+</html>
