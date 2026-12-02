@@ -6,7 +6,15 @@
     <atom:link href="https://www.flownarrate.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Automation, AI agents and business systems explained in plain English: the reasoning behind each step, not just the steps.</description>
     <language>en-gb</language>
-    <lastBuildDate>Wed, 02 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 15:00:00 +0000</lastBuildDate>
+    <item>
+      <title>The people side of DevOps: who gets the keys, and for how long</title>
+      <link>https://www.flownarrate.com/devops-people-access.html</link>
+      <guid isPermaLink="true">https://www.flownarrate.com/devops-people-access.html</guid>
+      <pubDate>Wed, 02 Dec 2026 15:00:00 +0000</pubDate>
+      <category>System Explainer</category>
+      <description>How people get into a Dataverse environment and what they can do: the four doors, Entra group teams, cumulative roles, admin elevation with PIM, and a leaver test for your key cupboard.</description>
+    </item>
     <item>
       <title>Agent or flow? Which steps should reason, and which should run the same way every time</title>
       <link>https://www.flownarrate.com/agent-or-flow-copilot-studio.html</link>
