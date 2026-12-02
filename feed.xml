@@ -13,7 +13,7 @@
       <guid isPermaLink="true">https://www.flownarrate.com/devops-people-access.html</guid>
       <pubDate>Wed, 02 Dec 2026 15:00:00 +0000</pubDate>
       <category>System Explainer</category>
-      <description>How people get into a Dataverse environment and what they can do: the four doors, Entra group teams, cumulative roles, admin elevation with PIM, and a leaver test for your key cupboard.</description>
+      <description>How people get into a Dataverse environment: four doors, Entra group teams, just-in-time admin roles with PIM, and a leaver test for your access.</description>
     </item>
     <item>
       <title>Agent or flow? Which steps should reason, and which should run the same way every time</title>
@@ -21,7 +21,7 @@
       <guid isPermaLink="true">https://www.flownarrate.com/agent-or-flow-copilot-studio.html</guid>
       <pubDate>Wed, 02 Dec 2026 09:00:00 +0000</pubDate>
       <category>System Explainer</category>
-      <description>How to decide which steps of a process belong to a Copilot Studio agent and which to a flow: five questions, a leave-request example, how a flow becomes a tool, and where it goes wrong.</description>
+      <description>Which steps should a Copilot Studio agent reason about, and which should a flow run the same way every time? Five questions, an example and common mistakes.</description>
     </item>
     <item>
       <title>Duplicate detection in Dataverse: what it checks, when it runs, and where it stays quiet</title>
@@ -29,7 +29,7 @@
       <guid isPermaLink="true">https://www.flownarrate.com/dataverse-duplicate-detection.html</guid>
       <pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate>
       <category>System Explainer</category>
-      <description>How Dataverse duplicate detection rules work: conditions, publishing and match codes, when the check runs, why code is suppressed by default, and which tables have rules out of the box.</description>
+      <description>How Dataverse duplicate detection works: rules, publishing, when it runs, and why the Web API and SDK skip it unless you set one header.</description>
     </item>
     <item>
       <title>DevOps for Dynamics 365: how a change reaches production, and who it signs in as</title>
@@ -37,7 +37,7 @@
       <guid isPermaLink="true">https://www.flownarrate.com/dynamics-365-devops-identity.html</guid>
       <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
       <category>System Explainer</category>
-      <description>Follow a Dynamics 365 integration change from development to production, and the three identities in it: the Dataverse application user, the Azure service connection, and the managed identity a function app uses with Service Bus.</description>
+      <description>Three identities in one Dynamics 365 integration change: the Dataverse application user, the Azure service connection and a function app’s managed identity.</description>
     </item>
     <item>
       <title>Filling in a whole Microsoft Form at once, with a pre-filled link</title>
