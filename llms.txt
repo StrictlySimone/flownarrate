@@ -4,6 +4,7 @@
 
 ## Posts
 
+- [The people side of DevOps: who gets the keys, and for how long](https://www.flownarrate.com/devops-people-access.html): How people get into a Dataverse environment and what they can do: the four doors, Entra group teams, cumulative security roles, just-in-time admin elevation with PIM, and a leaver test.
 - [Agent or flow? Which steps should reason, and which should run the same way every time](https://www.flownarrate.com/agent-or-flow-copilot-studio.html): A way to decide which steps of a process belong to a Copilot Studio agent and which to a flow, with a leave-request example, how a flow becomes a tool, and where it goes wrong.
 - [Duplicate detection in Dataverse: what it checks, when it runs, and where it stays quiet](https://www.flownarrate.com/dataverse-duplicate-detection.html): How Dataverse duplicate detection rules work: conditions, publishing and match codes, when the check runs, why the Web API and SDK suppress it by default, and which tables have default rules.
 - [DevOps for Dynamics 365: how a change reaches production, and who it signs in as](https://www.flownarrate.com/dynamics-365-devops-identity.html): Follows one Dynamics 365 change from development to production through solutions and pipelines, and the identities behind each stage: application users, service principals, expiring secrets and federated credentials.
