@@ -37,7 +37,7 @@
       <guid isPermaLink="true">https://www.flownarrate.com/dynamics-365-devops-identity.html</guid>
       <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
       <category>System Explainer</category>
-      <description>Follow one Dynamics 365 change from development to production through solutions and pipelines, and the identities that run it: application users, service principals, expiring secrets and federated credentials.</description>
+      <description>Follow a Dynamics 365 integration change from development to production, and the three identities in it: the Dataverse application user, the Azure service connection, and the managed identity a function app uses with Service Bus.</description>
     </item>
     <item>
       <title>Filling in a whole Microsoft Form at once, with a pre-filled link</title>
