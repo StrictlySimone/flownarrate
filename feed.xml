@@ -6,7 +6,31 @@
     <atom:link href="https://www.flownarrate.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Automation, AI agents and business systems explained in plain English: the reasoning behind each step, not just the steps.</description>
     <language>en-gb</language>
-    <lastBuildDate>Sun, 18 Oct 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Agent or flow? Which steps should reason, and which should run the same way every time</title>
+      <link>https://www.flownarrate.com/agent-or-flow-copilot-studio.html</link>
+      <guid isPermaLink="true">https://www.flownarrate.com/agent-or-flow-copilot-studio.html</guid>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 +0000</pubDate>
+      <category>System Explainer</category>
+      <description>How to decide which steps of a process belong to a Copilot Studio agent and which to a flow: five questions, a leave-request example, how a flow becomes a tool, and where it goes wrong.</description>
+    </item>
+    <item>
+      <title>Duplicate detection in Dataverse: what it checks, when it runs, and where it stays quiet</title>
+      <link>https://www.flownarrate.com/dataverse-duplicate-detection.html</link>
+      <guid isPermaLink="true">https://www.flownarrate.com/dataverse-duplicate-detection.html</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate>
+      <category>System Explainer</category>
+      <description>How Dataverse duplicate detection rules work: conditions, publishing and match codes, when the check runs, why code is suppressed by default, and which tables have rules out of the box.</description>
+    </item>
+    <item>
+      <title>DevOps for Dynamics 365: how a change reaches production, and who it signs in as</title>
+      <link>https://www.flownarrate.com/dynamics-365-devops-identity.html</link>
+      <guid isPermaLink="true">https://www.flownarrate.com/dynamics-365-devops-identity.html</guid>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
+      <category>System Explainer</category>
+      <description>Follow one Dynamics 365 change from development to production through solutions and pipelines, and the identities that run it: application users, service principals, expiring secrets and federated credentials.</description>
+    </item>
     <item>
       <title>Filling in a whole Microsoft Form at once, with a pre-filled link</title>
       <link>https://www.flownarrate.com/microsoft-forms-pre-filled-links.html</link>
