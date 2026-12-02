@@ -6,7 +6,15 @@
     <atom:link href="https://www.flownarrate.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Automation, AI agents and business systems explained in plain English: the reasoning behind each step, not just the steps.</description>
     <language>en-gb</language>
-    <lastBuildDate>Tue, 01 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Agent or flow? Which steps should reason, and which should run the same way every time</title>
+      <link>https://www.flownarrate.com/agent-or-flow-copilot-studio.html</link>
+      <guid isPermaLink="true">https://www.flownarrate.com/agent-or-flow-copilot-studio.html</guid>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 +0000</pubDate>
+      <category>System Explainer</category>
+      <description>How to decide which steps of a process belong to a Copilot Studio agent and which to a flow: five questions, a leave-request example, how a flow becomes a tool, and where it goes wrong.</description>
+    </item>
     <item>
       <title>Duplicate detection in Dataverse: what it checks, when it runs, and where it stays quiet</title>
       <link>https://www.flownarrate.com/dataverse-duplicate-detection.html</link>
