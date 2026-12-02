@@ -4,3 +4,4 @@ exclude:
   - anti-slop
   - DESIGN.md
   - scripts
+  - assets/brand/README.md

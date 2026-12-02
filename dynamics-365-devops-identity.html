@@ -293,6 +293,10 @@
   .st-name{font-family:var(--font-mono);font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);}
   .st-what{color:var(--ink);}
   .st-who{font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-soft);}
+  .pair{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:4px;}
+  .bchip{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:0.78rem;color:var(--ink);}
+  .bchip img{width:28px;height:28px;}
+  .pair .to{font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-soft);}
   .moods{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:8px 0 32px;}
   .mood{display:grid;gap:6px;justify-items:start;background:var(--panel);border:1px solid var(--ink);padding:16px;}
   .mood svg{width:44px;height:44px;color:var(--succeeded);}
@@ -467,19 +471,23 @@
       <li>
         <span class="st-name">1 The pipeline to Dataverse</span>
         <span class="st-what">An app registration in Microsoft Entra ID, linked to an application user in each Dataverse environment.</span>
+        <span class="pair"><span class="bchip"><img src="assets/brand/azure-devops.svg" alt="" width="28" height="28">Azure DevOps</span><span class="to">signs in to</span><span class="bchip"><img src="assets/brand/microsoft-dataverse.svg" alt="" width="28" height="28">Microsoft Dataverse</span></span>
         <span class="st-who">Needs: a Dataverse security role</span>
       </li>
       <li>
         <span class="st-name">2 The pipeline to Azure</span>
         <span class="st-what">A service connection in Azure DevOps, backed by an app registration or a managed identity.</span>
+        <span class="pair"><span class="bchip"><img src="assets/brand/azure-devops.svg" alt="" width="28" height="28">Azure DevOps</span><span class="to">signs in to</span><span class="bchip"><img src="assets/brand/azure-functions.svg" alt="" width="28" height="28">Azure Functions</span></span>
         <span class="st-who">Needs: an Azure role on the target resources</span>
       </li>
       <li class="st-end">
         <span class="st-name">3 The function app to Service Bus</span>
         <span class="st-what">The function app’s own managed identity, used while it runs, long after the deployment has finished.</span>
+        <span class="pair"><span class="bchip"><img src="assets/brand/azure-functions.svg" alt="" width="28" height="28">Azure Functions</span><span class="to">signs in to</span><span class="bchip"><img src="assets/brand/azure-service-bus.svg" alt="" width="28" height="28">Azure Service Bus</span></span>
         <span class="st-who">Needs: a Service Bus data role</span>
       </li>
     </ol>
+    <p class="icon-note" style="margin:16px 0 0;font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-soft);">Product icons are Microsoft’s official Azure and Power Platform icons, used as supplied.</p>
   </div>
 
   <h3>1. The pipeline to Dataverse</h3>
