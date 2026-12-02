@@ -293,6 +293,10 @@
   .st-name{font-family:var(--font-mono);font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);}
   .st-what{color:var(--ink);}
   .st-who{font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-soft);}
+  .pair{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:4px;}
+  .bchip{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:0.78rem;color:var(--ink);}
+  .bchip img{width:28px;height:28px;}
+  .pair .to{font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-soft);}
   svg{overflow:visible;display:block;max-width:100%;}
   .fc-node-text{font-family:var(--font-mono);font-size:11px;fill:var(--ink);}
   .fc-connector{stroke:var(--ink-soft);stroke-width:1.2;fill:none;}
@@ -437,11 +441,13 @@
       <li>
         <span class="st-name">1 Understand the request</span>
         <span class="st-what">“Can I take the Friday after next off?” The agent works out the dates and asks for anything missing.</span>
+        <span class="pair"><span class="bchip"><img src="assets/brand/microsoft-copilot-studio.svg" alt="" width="28" height="28">Microsoft Copilot Studio</span></span>
         <span class="st-who">Handled by: the agent</span>
       </li>
       <li>
         <span class="st-name">2 Check and record it</span>
         <span class="st-what">Validate the dates, check the balance and create the leave row. The same rules every time.</span>
+        <span class="pair"><span class="bchip"><img src="assets/brand/microsoft-copilot-studio.svg" alt="" width="28" height="28">Copilot Studio agent flow</span></span>
         <span class="st-who">Handled by: a flow, called as a tool</span>
       </li>
       <li>
@@ -452,9 +458,11 @@
       <li class="st-end">
         <span class="st-name">4 Tell the employee</span>
         <span class="st-what">The agent reads the flow’s answer and explains the outcome in plain language.</span>
+        <span class="pair"><span class="bchip"><img src="assets/brand/microsoft-copilot-studio.svg" alt="" width="28" height="28">Microsoft Copilot Studio</span></span>
         <span class="st-who">Handled by: the agent</span>
       </li>
     </ol>
+    <p class="icon-note" style="margin:16px 0 0;font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-soft);">Product icon is Microsoft’s official Copilot Studio icon, used as supplied.</p>
   </div>
   <p>Step one is language, so the agent does it. Step two is rules and a database write, so a flow does it. Notice that the agent never decides whether the leave is allowed. The flow tells it.</p>
 
