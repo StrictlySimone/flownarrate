@@ -3,7 +3,8 @@
 These are Microsoft's official icons, copied unchanged from the downloadable icon packs.
 
 - Azure DevOps, Azure Functions (the "Function Apps" icon) and Azure Service Bus: Azure architecture icons pack (V25).
-- Microsoft Dataverse: Microsoft Power Platform icons pack.
+- Microsoft Dataverse and Microsoft Copilot Studio: Microsoft Power Platform icons pack.
+- Used on a transparent background, with the full product name beside each icon.
 
 Microsoft permits these icons in architectural diagrams, training materials and documentation. Rules to keep:
 
