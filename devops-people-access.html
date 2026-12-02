@@ -293,6 +293,10 @@
   .st-name{font-family:var(--font-mono);font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);}
   .st-what{color:var(--ink);}
   .st-who{font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-soft);}
+  .pair{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:4px;}
+  .bchip{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:0.78rem;color:var(--ink);}
+  .bchip img{width:28px;height:28px;}
+  .pair .to{font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-soft);}
   svg{overflow:visible;display:block;max-width:100%;}
   .fc-node-text{font-family:var(--font-mono);font-size:11px;fill:var(--ink);}
   .fc-connector{stroke:var(--ink-soft);stroke-width:1.2;fill:none;}
@@ -435,9 +439,11 @@
       <li class="st-end">
         <span class="st-name">4 Role</span>
         <span class="st-what">At least one Dataverse security role, given directly or through a group team.</span>
+        <span class="pair"><span class="bchip"><img src="assets/brand/microsoft-dataverse.svg" alt="" width="28" height="28">Microsoft Dataverse</span></span>
         <span class="st-who">Controlled by: Dataverse</span>
       </li>
     </ol>
+    <p class="icon-note" style="margin:16px 0 0;font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-soft);">Product icon is Microsoft’s official Dataverse icon, used as supplied.</p>
   </div>
 
   <p>Notice that three of the four doors are managed in Entra, not in Dataverse. That matters for the next section.</p>
