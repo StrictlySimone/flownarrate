@@ -6,7 +6,23 @@
     <atom:link href="https://www.flownarrate.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Automation, AI agents and business systems explained in plain English: the reasoning behind each step, not just the steps.</description>
     <language>en-gb</language>
-    <lastBuildDate>Wed, 02 Dec 2026 15:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 10:00:00 +0000</lastBuildDate>
+    <item>
+      <title>OData filter queries in Power Automate: a cheat sheet with examples</title>
+      <link>https://www.flownarrate.com/odata-filter-query-cheat-sheet.html</link>
+      <guid isPermaLink="true">https://www.flownarrate.com/odata-filter-query-cheat-sheet.html</guid>
+      <pubDate>Thu, 03 Dec 2026 10:00:00 +0000</pubDate>
+      <category>System Explainer</category>
+      <description>A cheat sheet for OData filter queries in Power Automate: operators, text functions, null, lookups and dates, plus the mistakes that return nothing.</description>
+    </item>
+    <item>
+      <title>formatDateTime in Power Automate: formats, examples and the mistakes to avoid</title>
+      <link>https://www.flownarrate.com/power-automate-formatdatetime.html</link>
+      <guid isPermaLink="true">https://www.flownarrate.com/power-automate-formatdatetime.html</guid>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+      <category>System Explainer</category>
+      <description>How formatDateTime works in Power Automate: format strings with examples, the MM and mm mix-up, UTC versus local time, and a generator tool.</description>
+    </item>
     <item>
       <title>The people side of DevOps: who gets the keys, and for how long</title>
       <link>https://www.flownarrate.com/devops-people-access.html</link>
@@ -45,7 +61,7 @@
       <guid isPermaLink="true">https://www.flownarrate.com/microsoft-forms-pre-filled-links.html</guid>
       <pubDate>Sun, 18 Oct 2026 09:00:00 +0000</pubDate>
       <category>System Explainer</category>
-      <description>Pasting answers into a Microsoft Form one box at a time is slow with a screen reader. Pre-filled links load every answer at once. How the link works for each question type, the hidden space that silently blanks an answer, and a tool that lets an AI write the link.</description>
+      <description>How Microsoft Forms pre-filled links work for each question type, the hidden space that blanks an answer, and a tool that builds the link.</description>
     </item>
     <item>
       <title>Sending email from a mailbox nobody can sign in to</title>
@@ -53,7 +69,7 @@
       <guid isPermaLink="true">https://www.flownarrate.com/do-not-reply-mailbox-dataverse.html</guid>
       <pubDate>Fri, 02 Oct 2026 09:00:00 +0000</pubDate>
       <category>System Explainer</category>
-      <description>A shared Dataverse mailbox (do-not-reply, notifications, accounts) needs to send email, but no one signs into it. Two errors you'll hit setting this up, and the second one needs the Web API, not the UI.</description>
+      <description>How to send email from a shared Dataverse mailbox that nobody signs in to: the two errors you will hit, and why the second needs the Web API.</description>
     </item>
     <item>
       <title>An approval flow, narrated</title>
