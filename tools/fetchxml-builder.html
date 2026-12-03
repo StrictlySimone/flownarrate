@@ -16,18 +16,18 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23311847%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27monospace%27 font-size=%2718%27 font-weight=%27700%27 fill=%27%23EC4067%27 text-anchor=%27middle%27%3Efn%3C/text%3E%3C/svg%3E">
 <title>FetchXML builder for Dataverse and Dynamics 365: FlowNarrate</title>
-<meta name="description" content="Build FetchXML queries for Dataverse and Dynamics 365: columns, filter conditions, sort order and row limit. Free, and it runs entirely in your browser.">
+<meta name="description" content="What FetchXML is, plus a free builder for Dataverse and Dynamics 365 queries: columns, filters, sort order and row limit. Runs in your browser.">
 <link rel="canonical" href="https://www.flownarrate.com/tools/fetchxml-builder.html">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FlowNarrate">
 <meta property="og:title" content="FetchXML builder for Dataverse and Dynamics 365">
-<meta property="og:description" content="Build FetchXML queries for Dataverse and Dynamics 365: columns, filter conditions, sort order and row limit. Free, and it runs entirely in your browser.">
+<meta property="og:description" content="What FetchXML is, plus a free builder for Dataverse and Dynamics 365 queries: columns, filters, sort order and row limit. Runs in your browser.">
 <meta property="og:url" content="https://www.flownarrate.com/tools/fetchxml-builder.html">
 <meta property="og:image" content="https://www.flownarrate.com/images/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FetchXML builder for Dataverse and Dynamics 365">
-<meta name="twitter:description" content="Build FetchXML queries for Dataverse and Dynamics 365: columns, filter conditions, sort order and row limit. Free, and it runs entirely in your browser.">
+<meta name="twitter:description" content="What FetchXML is, plus a free builder for Dataverse and Dynamics 365 queries: columns, filters, sort order and row limit. Runs in your browser.">
 <meta name="twitter:image" content="https://www.flownarrate.com/images/og-card.png">
 <script type="application/ld+json">
 {
@@ -37,7 +37,7 @@
       "@type": "WebApplication",
       "name": "FetchXML builder",
       "url": "https://www.flownarrate.com/tools/fetchxml-builder.html",
-      "description": "Build FetchXML queries for Dataverse and Dynamics 365: columns, filter conditions, sort order and row limit. Free, and it runs entirely in your browser.",
+      "description": "What FetchXML is, plus a free builder for Dataverse and Dynamics 365 queries: columns, filters, sort order and row limit. Runs in your browser.",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Any (runs in the browser)",
       "isAccessibleForFree": true,
@@ -181,6 +181,9 @@
 
 <section>
   <div class="tool-guide">
+    <h2>What is FetchXML?</h2>
+    <p>FetchXML is the query language Dataverse and Dynamics 365 use to ask for rows from a table, written in XML. You say which table, which columns, which conditions and what order, and Dataverse sends back the matching rows. Advanced Find builds it for you behind the scenes, and you can also use it in a Power Automate flow, a report or a view. It can also join tables and group or count rows in a single query.</p>
+
     <h2>How to use it</h2>
     <ol>
       <li>Enter the table’s logical name, for example <code>incident</code> for Cases.</li>
