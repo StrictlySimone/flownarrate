@@ -2,15 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.flownarrate.com/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://www.flownarrate.com/blog.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://www.flownarrate.com/do-not-reply-mailbox-dataverse.html</loc>
     <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.flownarrate.com/power-automate-formatdatetime.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://www.flownarrate.com/odata-filter-query-cheat-sheet.html</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://www.flownarrate.com/devops-people-access.html</loc>
@@ -46,7 +54,7 @@
   </url>
   <url>
     <loc>https://www.flownarrate.com/tools.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://www.flownarrate.com/privacy.html</loc>
@@ -58,7 +66,7 @@
   </url>
   <url>
     <loc>https://www.flownarrate.com/tools/fetchxml-builder.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://www.flownarrate.com/tools/flow-error-handler.html</loc>
@@ -66,7 +74,7 @@
   </url>
   <url>
     <loc>https://www.flownarrate.com/tools/formatdatetime-generator.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://www.flownarrate.com/tools/html-email-table.html</loc>
@@ -78,7 +86,7 @@
   </url>
   <url>
     <loc>https://www.flownarrate.com/tools/odata-filter-query-builder.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://www.flownarrate.com/tools/parse-json-schema-generator.html</loc>
