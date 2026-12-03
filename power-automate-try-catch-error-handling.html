@@ -74,6 +74,29 @@
   /* Fallbacks scaled to the web fonts' metrics, so text barely moves when they swap in */
   @font-face{font-family:'Source Serif 4 Fallback';src:local('Times New Roman'),local('Liberation Serif');size-adjust:113.4%;ascent-override:91.4%;descent-override:29.5%;line-gap-override:0%;}
   @font-face{font-family:'JetBrains Mono Fallback';src:local('Courier New'),local('Liberation Mono');size-adjust:100%;ascent-override:102%;descent-override:30%;line-gap-override:0%;}
+  .flowchart{
+    border:1px solid var(--rule);
+    padding:28px 24px;
+    background:
+      linear-gradient(var(--rule) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size:22px 22px;
+    background-color: var(--panel);
+    margin:8px 0 32px;
+  }
+  .fc-label{
+    font-family:var(--font-mono);
+    font-size:0.7rem;color:var(--ink-soft);
+    text-transform:uppercase;letter-spacing:0.08em;
+    margin-bottom:20px;
+  }
+  .stages{list-style:none;margin:0;padding:0;max-width:640px;}
+  .stages li{position:relative;display:grid;gap:4px;background:var(--panel);border:1px solid var(--ink);padding:14px 16px;margin:0 0 24px;}
+  .stages li:not(:last-child)::after{content:"";position:absolute;left:24px;top:100%;height:24px;border-left:1.2px solid var(--ink-soft);}
+  .stages li.st-end{border-color:var(--ok);margin-bottom:0;}
+  .st-name{font-family:var(--font-mono);font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);}
+  .st-what{color:var(--ink);}
+  .st-who{font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-soft);}
 </style>
 <style>
   :root{
@@ -449,6 +472,52 @@ Condition:
 
   <h2>Retry first, catch second</h2>
   <p>Some errors go away if you wait: a service that’s briefly busy, or a request that was rate limited. Many actions let you set a <strong>Retry policy</strong> in their <strong>Settings</strong>. Microsoft prefers the exponential kind, which waits a little longer each time, over a fixed gap. Set it on the action that fails, and let <span class="mono">Catch</span> handle what’s still broken afterwards.</p>
+
+  <h2>One child flow for every failure</h2>
+  <p>Once you have more than a couple of flows, copying the same Catch actions into each one gets tedious. A tidier way is a single <strong>child flow</strong> that reports failures, and every parent flow calls it from its Catch scope. Change the message once and every flow gets it.</p>
+
+  <div class="flowchart">
+    <div class="fc-label">The child flow that reports failures</div>
+    <ol class="stages">
+      <li>
+        <span class="st-name">1 Manually trigger a flow</span>
+        <span class="st-what">Receives the details as text inputs: flow name, failed action, error, failure time, run link, impact, environment and, optionally, solution.</span>
+      </li>
+      <li>
+        <span class="st-name">2 Compose: README</span>
+        <span class="st-what">Holds the expressions the parent flow needs, so they travel with the flow.</span>
+      </li>
+      <li>
+        <span class="st-name">3 Scope: Error Handling</span>
+        <span class="st-what">Get Environment as Admin, then Post card in a chat or channel (Microsoft Teams), then Respond to a Power App or flow with the link to the message.</span>
+      </li>
+      <li class="st-end">
+        <span class="st-name">Result</span>
+        <span class="st-what">One Teams card with the flow name, impact, environment, failed action, time, a button to the run and the error details tucked away.</span>
+      </li>
+    </ol>
+  </div>
+
+  <figure>
+    <img loading="lazy" decoding="async" src="images/try-catch/child-flow-scope.webp" width="408" height="890" style="max-width:min(100%,360px)" alt="The child flow in the Power Automate designer. A Manually trigger a flow trigger, then a Compose action named README, then a scope named Error Handling that holds three actions: Get Environment as Admin, Post card in a chat or channel, and Respond to a Power App or flow.">
+    <figcaption>The child flow in the designer: a README note, then one scope holding the three actions.</figcaption>
+  </figure>
+
+  <p>In the parent flow, put the real work in the <span class="mono">Try</span> scope. After it, add <strong>Run a Child Flow</strong> and choose the reporting flow. Open its <strong>Configure run after</strong> and tick <strong>has failed</strong> and <strong>has timed out</strong>. Then fill in the inputs with these expressions, replacing <span class="mono">Scope</span> with the name of your Try scope:</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Expressions for the child flow inputs">
+    <table>
+      <thead><tr><th>Input</th><th>Expression</th></tr></thead>
+      <tbody>
+        <tr><td>Flow name</td><td><code>workflow()?['tags']?['flowDisplayName']</code></td></tr>
+        <tr><td>Failed action</td><td><code>first(result('Scope'))?['name']</code></td></tr>
+        <tr><td>Error details</td><td><code>string(first(result('Scope'))?['error'])</code></td></tr>
+        <tr><td>Failure time</td><td><code>utcNow()</code></td></tr>
+        <tr><td>Run link</td><td><code>concat('https://make.powerautomate.com/environments/', workflow()['tags']['environmentName'], '/flows/', workflow()['name'], '/runs/', workflow()['run']['name'])</code></td></tr>
+        <tr><td>Environment</td><td><code>workflow()['tags']['environmentName']</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Impact and solution name are typed in by hand. The error details have to arrive as a JSON string with a <span class="mono">code</span> and a <span class="mono">message</span>, because the card reads them out of it, and the error expression above gives you exactly that. <span class="mono">utcNow()</span> is the time the Catch ran, which is almost always the time of the failure. The card itself is an Adaptive Card, and the <a href="tools/adaptive-card-builder.html">Adaptive Card builder</a> can help you design one.</p>
 
   <h2>The traps</h2>
   <ol>
