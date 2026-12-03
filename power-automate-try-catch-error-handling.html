@@ -503,21 +503,21 @@ Condition:
     <figcaption>The child flow in the designer: a README note, then one scope holding the three actions.</figcaption>
   </figure>
 
-  <p>In the parent flow, put the real work in the <span class="mono">Try</span> scope. After it, add <strong>Run a Child Flow</strong> and choose the reporting flow. Open its <strong>Configure run after</strong> and tick <strong>has failed</strong> and <strong>has timed out</strong>. Then fill in the inputs with these expressions, replacing <span class="mono">Scope</span> with the name of your Try scope:</p>
+  <p>In the parent flow, put the real work in the <span class="mono">Try</span> scope. After it, add <strong>Run a Child Flow</strong> and choose the reporting flow. Open its <strong>Configure run after</strong> and tick <strong>has failed</strong> and <strong>has timed out</strong>. Before that call, add the <strong>Filter array</strong> from earlier inside <span class="mono">Catch</span>, so only the failed action is left. Then fill in the inputs with these expressions, using the name of your Filter array action in place of <span class="mono">Filter_array</span> if you renamed it:</p>
   <div class="table-wrap" tabindex="0" role="region" aria-label="Expressions for the child flow inputs">
     <table>
       <thead><tr><th>Input</th><th>Expression</th></tr></thead>
       <tbody>
         <tr><td>Flow name</td><td><code>workflow()?['tags']?['flowDisplayName']</code></td></tr>
-        <tr><td>Failed action</td><td><code>first(result('Scope'))?['name']</code></td></tr>
-        <tr><td>Error details</td><td><code>string(first(result('Scope'))?['error'])</code></td></tr>
+        <tr><td>Failed action</td><td><code>first(body('Filter_array'))?['name']</code></td></tr>
+        <tr><td>Error details</td><td><code>string(first(body('Filter_array'))?['error'])</code></td></tr>
         <tr><td>Failure time</td><td><code>utcNow()</code></td></tr>
         <tr><td>Run link</td><td><code>concat('https://make.powerautomate.com/environments/', workflow()['tags']['environmentName'], '/flows/', workflow()['name'], '/runs/', workflow()['run']['name'])</code></td></tr>
         <tr><td>Environment</td><td><code>workflow()['tags']['environmentName']</code></td></tr>
       </tbody>
     </table>
   </div>
-  <p>Impact and solution name are typed in by hand. The error details have to arrive as a JSON string with a <span class="mono">code</span> and a <span class="mono">message</span>, because the card reads them out of it, and the error expression above gives you exactly that. <span class="mono">utcNow()</span> is the time the Catch ran, which is almost always the time of the failure. The card itself is an Adaptive Card, and the <a href="tools/adaptive-card-builder.html">Adaptive Card builder</a> can help you design one.</p>
+  <p>It’s tempting to use <span class="mono">first(result('Scope'))</span> instead. That returns the first action in the scope, which isn’t always the one that failed, so filter first. Impact and solution name are typed in by hand. The error details have to arrive as a JSON string with a <span class="mono">code</span> and a <span class="mono">message</span>, because the card reads them out of it, and the error expression above gives you exactly that. <span class="mono">utcNow()</span> is the time the Catch ran, which is almost always the time of the failure. The card itself is an Adaptive Card, and the <a href="tools/adaptive-card-builder.html">Adaptive Card builder</a> can help you design one.</p>
 
   <h2>The traps</h2>
   <ol>

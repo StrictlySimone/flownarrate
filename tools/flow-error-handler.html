@@ -176,7 +176,8 @@
       <li>Put the actions that do the work inside a scope, for example one named Try scope.</li>
       <li>Enter its name as it appears in expressions: spaces become underscores, so Try scope is <code>Try_scope</code>.</li>
       <li>Add a second scope after it, open Configure run after, and tick the same statuses you chose here.</li>
-      <li>Inside the Catch scope, send an email or Teams message using the error expression and notification body.</li>
+      <li>Inside the Catch scope, add a Filter array action first. For From, use the expression <code>result('Try_scope')</code> (your scope’s name), and for the condition use <code>item()?['status']</code> is equal to <code>Failed</code>. This keeps only the action that failed, so the error expression reads the right one.</li>
+      <li>Then send an email or Teams message using the error expression and notification body.</li>
     </ol>
     <figure class="ms-shot">
       <img src="../images/microsoft-learn/catch-scope-run-after.png" width="914" height="726" style="max-width:min(100%,640px)" alt="The settings of a Catch scope in Power Automate. Run After is set so that Catch runs only when the Try scope has failed. Beside it, the flow shows the Try scope followed by the Catch scope." loading="lazy">
