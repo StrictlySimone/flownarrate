@@ -195,6 +195,70 @@
   </div>
 </section>
 
+<section>
+  <div class="tool-guide">
+    <h2>FetchXML, with examples</h2>
+    <p>A FetchXML query has one <code>fetch</code> root and one <code>entity</code>, the logical name of the table. Inside it, <code>attribute</code> elements choose the columns to return, <code>filter</code> and <code>condition</code> elements choose the rows, <code>order</code> sorts them and <code>link-entity</code> joins a related table.</p>
+
+    <h3>Filter on one value</h3>
+    <p>This returns the name of every account in Redmond.</p>
+    <pre class="mermaid-code" tabindex="0">&lt;fetch&gt;
+  &lt;entity name='account'&gt;
+    &lt;attribute name='name' /&gt;
+    &lt;filter type='and'&gt;
+      &lt;condition attribute='address1_city'
+        operator='eq'
+        value='Redmond' /&gt;
+    &lt;/filter&gt;
+  &lt;/entity&gt;
+&lt;/fetch&gt;</pre>
+
+    <h3>Match any of several values</h3>
+    <p>The <code>in</code> operator takes several <code>value</code> elements and replaces three separate <code>eq</code> conditions inside an <code>or</code> filter.</p>
+    <pre class="mermaid-code" tabindex="0">&lt;fetch&gt;
+  &lt;entity name='account'&gt;
+    &lt;attribute name='name' /&gt;
+    &lt;attribute name='address1_city' /&gt;
+    &lt;filter type='and'&gt;
+      &lt;condition attribute='address1_city'
+        operator='in'&gt;
+        &lt;value&gt;Redmond&lt;/value&gt;
+        &lt;value&gt;Seattle&lt;/value&gt;
+        &lt;value&gt;Bellevue&lt;/value&gt;
+      &lt;/condition&gt;
+    &lt;/filter&gt;
+  &lt;/entity&gt;
+&lt;/fetch&gt;</pre>
+
+    <h3>Include related rows</h3>
+    <p>This returns contacts that have no parent account, or whose parent account has no fax number. The condition names the linked table’s alias, so it applies after the outer join.</p>
+    <pre class="mermaid-code" tabindex="0">&lt;fetch&gt;
+  &lt;entity name='contact'&gt;
+    &lt;attribute name='fullname' /&gt;
+    &lt;filter&gt;
+      &lt;condition entityname='a'
+        attribute='fax'
+        operator='null' /&gt;
+    &lt;/filter&gt;
+    &lt;link-entity name='account'
+      from='accountid'
+      to='parentcustomerid'
+      link-type='outer'
+      alias='a' /&gt;
+  &lt;/entity&gt;
+&lt;/fetch&gt;</pre>
+
+    <h3>Things worth knowing</h3>
+    <ul>
+      <li>The <code>type</code> of a <code>filter</code> decides whether all (<code>and</code>) or any (<code>or</code>) of its conditions must be met. The default is <code>and</code>.</li>
+      <li>Some operators need no value at all, such as <code>null</code>. Operators that compare several values, such as <code>in</code>, use <code>value</code> elements.</li>
+      <li>A query can hold up to 500 <code>condition</code> and <code>link-entity</code> elements in total. Beyond that, Dataverse returns <code>TooManyConditionsInQuery</code>, and the <code>in</code> operator can shorten the query.</li>
+      <li>Name the columns you need rather than asking for all of them. Microsoft doesn’t recommend <code>all-attributes</code> for most cases.</li>
+      <li>For a simple filter on a single table, the <a href="../odata-filter-query-cheat-sheet.html">OData filter query cheat sheet</a> may be quicker.</li>
+    </ul>
+  </div>
+</section>
+
 <section style="border-bottom:none;">
   <div class="section-head">
     <div>
