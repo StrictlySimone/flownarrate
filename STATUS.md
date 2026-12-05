@@ -9,15 +9,15 @@ Last updated: 2026-12-05. Repo-only (excluded from the published site).
 
 ## On the branch, not merged
 Branch `ccr-8cf3223e-cqjyaj`. Nothing below is linked from any page.
-- `assets/video/logo/`: Flow, Narrate and Karaoke wordmark animations, and `flownarrate-qr.svg` and `.png`.
+- `assets/video/logo/`: Flow, Narrate and Karaoke wordmark animations, `flownarrate-qr.svg` and `.png`, and `ideas/` with twelve more animations (all end on the wordmark, `flownarrate.com` and the QR code).
 - `scripts/logo/`: source to rebuild them.
 - `WORKLOG.md`, `STATUS.md` and the `_config.yml` exclude lines.
 
 Merging needs Simone to confirm and name flownarrate.com.
 
 ## Waiting on Simone
-1. Pick a favourite (or ask for changes) from: Flow, Narrate, Karaoke. No faces (photo or cartoon): decided 2026-12-05.
-2. Whether to add an end card with the QR (it points at the homepage) to the chosen wordmark animation.
+1. Pick favourites (or ask for changes) from the three wordmark animations and the twelve in `ideas/`. No faces (photo or cartoon): decided 2026-12-05.
+2. Trade mark: decide whether to run a search and file (UK first). See `WORKLOG.md`.
 3. Which editor she uses, in case WebM with transparency does not import. A ProRes or PNG-sequence export can be added.
 4. Sound: none yet. A short sting could be added.
 
@@ -35,6 +35,6 @@ Merging needs Simone to confirm and name flownarrate.com.
 Needs Node with Playwright, ffmpeg, and for the QR the Python package `segno`.
 1. `cd scripts/logo`, then render frames (step 3) into `f-<concept>-<theme>/`.
 2. Encode with ffmpeg: MP4 `-c:v libx264 -pix_fmt yuv420p -crf 14`, transparent WebM `-c:v libvpx-vp9 -pix_fmt yuva420p -b:v 0 -crf 24 -auto-alt-ref 0` (use the `forlight` and `fordark` frames).
-3. Wordmark concepts: `node render-wordmark.js A,B,C light,dark,forlight,fordark all`.
+3. Wordmark concepts: `node render-wordmark.js A,B,C light,dark,forlight,fordark all`. Idea animations: `node render-ideas.js S1,S2 light,dark,forlight,fordark all` (frames go to `i-<scene>-<theme>/`, encode as above).
 4. QR: `segno.make('https://www.flownarrate.com/', error='h')`, saved with border 4, dark `#16161D`, light `#F6F5F1`.
-Delete the `f-*` frame folders afterwards.
+Delete the `f-*` and `i-*` frame folders afterwards. The QR matrix is embedded in `ideas.htm`.
