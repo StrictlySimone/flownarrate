@@ -16,6 +16,7 @@ Branch `ccr-8cf3223e-cqjyaj`. Nothing below is linked from any page.
 Merging needs Simone to confirm and name flownarrate.com.
 
 ## Waiting on Simone
+0. Rejected 2026-12-05: ideas 1, 9 and 12 (files still in `assets/video/logo/ideas/`; delete if she confirms). Direction: liquid carries the flow, so the next round should use liquid.
 1. Pick favourites (or ask for changes) from the three wordmark animations and the twelve in `ideas/`. No faces (photo or cartoon): decided 2026-12-05.
 2. Trade mark: decide whether to run a search and file (UK first). See `WORKLOG.md`.
 3. Which editor she uses, in case WebM with transparency does not import. A ProRes or PNG-sequence export can be added.

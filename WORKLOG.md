@@ -8,6 +8,8 @@ Simone asked for at least ten ideas, built, with no faces. Rules she set: each m
 
 Built twelve, all 1920x1080 at 30fps, 5.6s, ending on the same lockup (`flow·narrate`, `flownarrate.com`, QR code with "Scan to visit"): 1 Glasses (gaze reads the word), 2 Headband ribbon, 3 Curl, 4 Pearl, 5 Caption cue, 6 Voice to type, 7 Mic pop, 8 Audio description bar, 9 Flow chart, 10 Run status (uses the site's `--ok`, `--warning` and `--succeeded` colours), 11 Pipe, 12 Browser. Each has light and dark MP4 and transparent WebM for light and dark footage. Files are in `assets/video/logo/ideas/`, with `flownarrate-ideas-overview.png` as a contact sheet.
 
+**Simone's feedback on the twelve ideas.** Rejected: 1 Glasses, 9 Flow chart, 12 Browser. Kept for now: 2, 3, 4, 5, 6, 7, 8, 10, 11. Her direction: the flow should be a liquid ("liquid carries flow"). Idea 11 (Pipe) and the plum fills in 2, 3 and 10 are the closest so far. Next round should lean on liquid: ink or paint pouring, a drop falling into water, liquid filling the letters, a wave level rising inside the word. Still no faces.
+
 Bug caught while checking frames: helper functions reset alpha, so shapes meant to fade stayed on screen (flow chart, run status, browser). Fixed by multiplying the current alpha.
 
 Also answered: what the name means to someone who knows nothing about the site, and whether to register a trade mark (UK). Summary of the advice: not legal advice, search the UK, EU and US registers first, register the word mark in classes 41 and 42 (and 9 if it applies), use the TM symbol until registered, and book a trade mark attorney's check.
