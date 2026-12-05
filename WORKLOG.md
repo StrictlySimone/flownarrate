@@ -26,13 +26,13 @@ Newest first. Repo-only: listed in `_config.yml` `exclude`, so it is never publi
 **Animated logos (on branch, not merged)**
 - `3108c8c` Three wordmark concepts: Flow (dot streams in on a wave), Narrate (voice waveform collapses into the dot), Karaoke (bouncing ball reads the word). 1920x1080, 30fps. MP4 light and dark, transparent WebM for light and dark footage, static PNGs.
 - Photo-based concepts (avatar lockup, voice ring, dot opens into a photo) were built and shown, then dropped: Simone does not want real photos used. They were never committed.
-- Cartoon concepts: an original illustrated character (round red-brown glasses, plum headband, long dark curls, pearl earrings) based on Simone's features, not on any existing character. Two versions: `cartoon` (5.4s intro) and `cartoon-endcard` (7.2s, adds a QR tile). Timing is inspired by classic squash-and-stretch ball bounces; nothing is copied from any studio's characters, logos or shapes.
+- Cartoon concepts: an original illustrated character was built (two versions, one with a QR end card). Simone said it looked nothing like her, so it was removed. A flat vector cartoon drawn from a description is not a reliable likeness; do not retry without a different approach and her agreement.
 - QR code to `https://www.flownarrate.com/` (error correction H), SVG and PNG, ink on paper. Decoded back to the URL in a test, and again from the final frame of the end card in light and dark.
 
 **Decisions and rules to remember**
 - Every absolute URL uses `https://www.flownarrate.com` (QR included).
 - antislop mode for this session was "After" (audit the finished copy, then fix chosen numbers).
-- Anything with Simone's face is not committed or published without her say-so. Pushing publishes it.
+- No faces: no real photos and no cartoon of Simone. Anything with her face is not committed or published without her say-so. Pushing publishes it.
 - Pixar's name and look are only a reference for timing. Do not use any Pixar character, lamp, logo or sound.
 - No bookings, TikTok or Instagram wording anywhere (see `CLAUDE.md`).
 
