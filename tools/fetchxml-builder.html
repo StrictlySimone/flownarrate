@@ -16,18 +16,18 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23311847%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27monospace%27 font-size=%2718%27 font-weight=%27700%27 fill=%27%23EC4067%27 text-anchor=%27middle%27%3Efn%3C/text%3E%3C/svg%3E">
 <title>FetchXML builder for Dataverse and Dynamics 365: FlowNarrate</title>
-<meta name="description" content="What FetchXML is, plus a free builder for Dataverse and Dynamics 365 queries: columns, filters, sort order and row limit. Runs in your browser.">
+<meta name="description" content="Free FetchXML (Fetch XML) builder for Dataverse and Dynamics 365: set columns, filters, sort order and row limit, then copy the query. Includes what FetchXML is.">
 <link rel="canonical" href="https://www.flownarrate.com/tools/fetchxml-builder.html">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FlowNarrate">
 <meta property="og:title" content="FetchXML builder for Dataverse and Dynamics 365">
-<meta property="og:description" content="What FetchXML is, plus a free builder for Dataverse and Dynamics 365 queries: columns, filters, sort order and row limit. Runs in your browser.">
+<meta property="og:description" content="Free FetchXML (Fetch XML) builder for Dataverse and Dynamics 365: set columns, filters, sort order and row limit, then copy the query. Includes what FetchXML is.">
 <meta property="og:url" content="https://www.flownarrate.com/tools/fetchxml-builder.html">
 <meta property="og:image" content="https://www.flownarrate.com/images/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FetchXML builder for Dataverse and Dynamics 365">
-<meta name="twitter:description" content="What FetchXML is, plus a free builder for Dataverse and Dynamics 365 queries: columns, filters, sort order and row limit. Runs in your browser.">
+<meta name="twitter:description" content="Free FetchXML (Fetch XML) builder for Dataverse and Dynamics 365: set columns, filters, sort order and row limit, then copy the query. Includes what FetchXML is.">
 <meta name="twitter:image" content="https://www.flownarrate.com/images/og-card.png">
 <script type="application/ld+json">
 {
@@ -37,7 +37,7 @@
       "@type": "WebApplication",
       "name": "FetchXML builder",
       "url": "https://www.flownarrate.com/tools/fetchxml-builder.html",
-      "description": "What FetchXML is, plus a free builder for Dataverse and Dynamics 365 queries: columns, filters, sort order and row limit. Runs in your browser.",
+      "description": "Free FetchXML (Fetch XML) builder for Dataverse and Dynamics 365: set columns, filters, sort order and row limit, then copy the query. Includes what FetchXML is.",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Any (runs in the browser)",
       "isAccessibleForFree": true,
@@ -124,7 +124,7 @@
     <svg class="tool-hero-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8V6"/><path d="M5 12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8"/></svg>
     <div class="status-line">Free · runs entirely in your browser</div>
     <h1>D365 FetchXML builder</h1>
-    <p class="sub" style="max-width:600px;margin-bottom:14px;">FetchXML is Dataverse’s own query language, the same one Advanced Find uses behind the scenes. Enter the table’s logical name, the columns you want and your conditions, and copy a query you can use in a flow, a report or Advanced Find.</p>
+    <p class="sub" style="max-width:600px;margin-bottom:14px;">FetchXML (also written Fetch XML) is Dataverse’s own query language, the same one Advanced Find uses behind the scenes. Enter the table’s logical name, the columns you want and your conditions, and copy a query you can use in a flow, a report or Advanced Find.</p>
   </div>
 </section>
 
@@ -250,6 +250,19 @@
       alias='a' /&gt;
   &lt;/entity&gt;
 &lt;/fetch&gt;</pre>
+
+    <h3>Common operators</h3>
+    <table class="ref-table">
+      <thead><tr><th scope="col">Condition</th><th scope="col">Matches rows where</th></tr></thead>
+      <tbody>
+        <tr><td><code>operator='eq' value='Redmond'</code></td><td>the column equals Redmond (<code>ne</code> for not equal)</td></tr>
+        <tr><td><code>operator='gt' value='500'</code></td><td>the column is greater than 500 (<code>ge</code>, <code>lt</code> and <code>le</code> work the same way)</td></tr>
+        <tr><td><code>operator='like' value='%smith%'</code></td><td>the column contains smith, with <code>%</code> as the wildcard</td></tr>
+        <tr><td><code>operator='begins-with' value='INV-'</code></td><td>the column starts with INV-</td></tr>
+        <tr><td><code>operator='null'</code></td><td>the column is empty (<code>not-null</code> for a value)</td></tr>
+        <tr><td><code>operator='last-x-days' value='7'</code></td><td>a date falls in the last 7 days</td></tr>
+      </tbody>
+    </table>
 
     <h3>Things worth knowing</h3>
     <ul>
