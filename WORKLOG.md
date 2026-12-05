@@ -2,6 +2,16 @@
 
 Newest first. Repo-only: listed in `_config.yml` `exclude`, so it is never published.
 
+## 2026-12-05 (later): twelve idea animations
+
+Simone asked for at least ten ideas, built, with no faces. Rules she set: each must say `flownarrate.com`, and something must flow and something must narrate.
+
+Built twelve, all 1920x1080 at 30fps, 5.6s, ending on the same lockup (`flow·narrate`, `flownarrate.com`, QR code with "Scan to visit"): 1 Glasses (gaze reads the word), 2 Headband ribbon, 3 Curl, 4 Pearl, 5 Caption cue, 6 Voice to type, 7 Mic pop, 8 Audio description bar, 9 Flow chart, 10 Run status (uses the site's `--ok`, `--warning` and `--succeeded` colours), 11 Pipe, 12 Browser. Each has light and dark MP4 and transparent WebM for light and dark footage. Files are in `assets/video/logo/ideas/`, with `flownarrate-ideas-overview.png` as a contact sheet.
+
+Bug caught while checking frames: helper functions reset alpha, so shapes meant to fade stayed on screen (flow chart, run status, browser). Fixed by multiplying the current alpha.
+
+Also answered: what the name means to someone who knows nothing about the site, and whether to register a trade mark (UK). Summary of the advice: not legal advice, search the UK, EU and US registers first, register the word mark in classes 41 and 42 (and 9 if it applies), use the TM symbol until registered, and book a trade mark attorney's check.
+
 ## 2026-12-05: search review, tool page fixes, mobile fixes, animated logos
 
 **Why.** Simone asked whether the site needs a redesign. Three Search Console exports (13 Oct to 3 Dec 2026) were read first.
