@@ -9,18 +9,17 @@ Last updated: 2026-12-05. Repo-only (excluded from the published site).
 
 ## On the branch, not merged
 Branch `ccr-8cf3223e-cqjyaj`. Nothing below is linked from any page.
-- `assets/video/logo/`: Flow, Narrate and Karaoke wordmark animations; cartoon intro and cartoon end card with QR; `flownarrate-qr.svg` and `.png`.
+- `assets/video/logo/`: Flow, Narrate and Karaoke wordmark animations, and `flownarrate-qr.svg` and `.png`.
 - `scripts/logo/`: source to rebuild them.
 - `WORKLOG.md`, `STATUS.md` and the `_config.yml` exclude lines.
 
 Merging needs Simone to confirm and name flownarrate.com.
 
 ## Waiting on Simone
-1. Pick a favourite (or ask for changes) from: Flow, Narrate, Karaoke, Cartoon, Cartoon end card.
-2. Cartoon likeness: which features to change (glasses, hair, headband, skin tone, outfit).
-3. Whether the end card should carry the QR (it points at the homepage).
-4. Which editor she uses, in case WebM with transparency does not import. A ProRes or PNG-sequence export can be added.
-5. Sound: none yet. A short sting could be added.
+1. Pick a favourite (or ask for changes) from: Flow, Narrate, Karaoke. No faces (photo or cartoon): decided 2026-12-05.
+2. Whether to add an end card with the QR (it points at the homepage) to the chosen wordmark animation.
+3. Which editor she uses, in case WebM with transparency does not import. A ProRes or PNG-sequence export can be added.
+4. Sound: none yet. A short sting could be added.
 
 ## Next steps
 - Re-export Search Console around 2 to 16 Jan 2027 and compare with the 5 Dec exports (clicks, impressions, position on the OData, formatDateTime and FetchXML pages; mobile CTR).
@@ -34,8 +33,8 @@ Merging needs Simone to confirm and name flownarrate.com.
 
 ## Rebuilding the logo assets
 Needs Node with Playwright, ffmpeg, and for the QR the Python package `segno`.
-1. `cd scripts/logo` then `node render-cartoon.js G,H light,dark,forlight,fordark all` writes PNG frames into `h-<concept>-<theme>/`.
+1. `cd scripts/logo`, then render frames (step 3) into `f-<concept>-<theme>/`.
 2. Encode with ffmpeg: MP4 `-c:v libx264 -pix_fmt yuv420p -crf 14`, transparent WebM `-c:v libvpx-vp9 -pix_fmt yuva420p -b:v 0 -crf 24 -auto-alt-ref 0` (use the `forlight` and `fordark` frames).
 3. Wordmark concepts: `node render-wordmark.js A,B,C light,dark,forlight,fordark all`.
 4. QR: `segno.make('https://www.flownarrate.com/', error='h')`, saved with border 4, dark `#16161D`, light `#F6F5F1`.
-Delete the `h-*` and `f-*` frame folders afterwards.
+Delete the `f-*` frame folders afterwards.
