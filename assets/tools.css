@@ -600,6 +600,8 @@ label:not(.check-label):has(> input[type="checkbox"], > input[type="radio"]){dis
   section:not(.hero), .hero[style*="max-width:none"]{padding-left:calc((100% - 1240px) / 2);padding-right:calc((100% - 1240px) / 2);}
 }
 
+.pf-skip{display:none;}
+.expr-field select{text-overflow:ellipsis;}
 /* Phones: the tool should be reachable without scrolling past a tall header,
    and fields must be 16px or iPhone Safari zooms the page when one is tapped. */
 @media (max-width:640px), (pointer:coarse){
@@ -617,4 +619,6 @@ label:not(.check-label):has(> input[type="checkbox"], > input[type="radio"]){dis
   .hero + section{padding-top:32px;}
   .hero + section .section-head{margin-bottom:16px;}
   .hero + section .section-head p{display:none;}
+  .pf-skip{display:block;margin-top:0 !important;margin-bottom:0 !important;}
+  .pf-skip a{display:inline-flex;align-items:center;min-height:44px;}
 }
