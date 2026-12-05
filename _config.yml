@@ -1,5 +1,6 @@
 # GitHub Pages settings. Files listed here stay in the repo but are not published to the website.
 exclude:
+  - scheduled
   - CLAUDE.md
   - anti-slop
   - DESIGN.md
