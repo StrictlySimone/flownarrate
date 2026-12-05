@@ -1,0 +1,74 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'JB';font-weight:400 600;src:url(jetbrains-mono-latin.woff2) format('woff2');}
+html,body{margin:0;background:transparent}canvas{display:block}
+</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const W=1920,H=1080,F=150,T=3.8,cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, eo=x=>1-Math.pow(1-x,3), lerp=(a,b,t)=>a+(a===undefined?0:(b-a))*t;
+const TXT='flow·narrate';
+let M;
+async function init(){await document.fonts.load('600 150px JB');ctx.font='600 '+F+'px JB';
+ const a=ctx.measureText('M').width, x0=(W-a*12)/2, base=595;
+ const d=ctx.measureText('·');const r=(d.actualBoundingBoxLeft+d.actualBoundingBoxRight)/2;
+ const cyDot=base-(d.actualBoundingBoxAscent-d.actualBoundingBoxDescent)/2;
+ M={a,x0,base,r,cyDot,cx:i=>x0+a*(i+.5),cap:ctx.measureText('f').actualBoundingBoxAscent};}
+function ch(i,color,alpha,dy=0,sc=1){ if(alpha<=0)return;ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.font='600 '+F+'px JB';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+ ctx.translate(M.cx(i),M.base+dy);ctx.scale(sc,sc);ctx.fillText(TXT[i],0,0);ctx.restore();}
+function dot(x,y,r,color,alpha=1){ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.restore();}
+function rr(x,y,w,h,color,alpha){ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=color;const r=Math.min(w,h)/2;ctx.beginPath();ctx.roundRect(x-w/2,y-h/2,w,h,r);ctx.fill();ctx.restore();}
+function ring(x,y,r,color,alpha,lw){ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();ctx.restore();}
+
+function A(t,C){ // flow: a dot streams in on a wave, letters appear as it passes
+ const fx=M.cx(4),fy=M.cyDot;
+ const pos=tt=>{const p=eio(cl((tt-.35)/1.15));const x=-40+(fx+40)*p;const y=fy+130*Math.sin(p*Math.PI*3)*(1-p);return{x,y,p}};
+ const reach=[];for(let i=0;i<4;i++){let tr=T;for(let s=0;s<=T;s+=.005){if(pos(s).x>=M.cx(i)){tr=s;break}}reach.push(tr)}
+ for(let i=0;i<4;i++){const u=eo(cl((t-reach[i])/.28));ch(i,C.ink,u,(1-u)*18)}
+ for(let j=0;j<7;j++){const u=eo(cl((t-(1.8+.12*j))/.3));ch(5+j,C.ink,u,(1-u)*18)}
+ // trail
+ if(t>.35){let prev=null;for(let k=0;k<=36;k++){const q=pos(Math.max(0,t-k*.014));if(prev&&q.p<1){ctx.save();ctx.globalAlpha=(1-k/36)*.55;ctx.strokeStyle=C.plum;ctx.lineWidth=M.r*1.5*(1-k/36);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(prev.x,prev.y);ctx.lineTo(q.x,q.y);ctx.stroke();ctx.restore()}prev=q}}
+ const p=pos(t),land=1.5;
+ if(t>=.3){let r=M.r;if(t>land&&t<land+.3){r*=1+.7*Math.sin(Math.PI*(t-land)/.3)}dot(p.x,p.y,r,C.plum)}
+ if(t>land&&t<land+.7){const u=(t-land)/.7;ring(fx,fy,M.r+u*70,C.plum,(1-u)*.7,5)}
+}
+function B(t,C){ // narrate: a voice waveform collapses into the dot, then words are spoken outward
+ const fx=M.cx(4),fy=M.cyDot,n=9,sp=34,bw=M.r*1.5;
+ const env=eo(cl((t-.3)/.5));const u=eio(cl((t-1.75)/.5));
+ if(t>=.3){for(let k=0;k<n;k++){const off=(k-(n-1)/2);const shape=Math.exp(-off*off/10);
+  const wob=.5+.5*Math.sin(t*11+k*1.1)*Math.cos(t*4.3+k*.7);
+  let h=M.r*2+env*230*shape*wob*(t<1.75?1:Math.max(0,1-u*1.2));
+  const x0=W/2+off*sp, x=x0+(fx-x0)*u;
+  const centre=k===(n-1)/2;const w=bw+(M.r*2-bw)*u;h=h+(M.r*2-h)*u;
+  rr(x,fy,w,Math.max(h,w),C.plum,centre?1:1-u*.9*1)}}
+ for(let i=0;i<4;i++){const u2=eo(cl((t-(2.0+.1*(3-i)))/.3));ch(i,C.ink,u2,(1-u2)*14)}
+ for(let j=0;j<7;j++){const u2=eo(cl((t-(2.0+.1*j))/.3));ch(5+j,C.ink,u2,(1-u2)*14)}
+ if(t>2.0&&t<2.6){const q=(t-2.0)/.6;ring(fx,fy,M.r+q*120,C.plum,(1-q)*.6,4)}
+}
+function Cc(t,C){ // karaoke: a bouncing ball reads the word, then lands as the dot
+ const fx=M.cx(4),fy=M.cyDot,topY=M.base-M.cap-70;
+ const fade=eo(cl((t-.2)/.5));
+ const t0=.9,hop=.26;
+ const lit=[];for(let i=0;i<4;i++)lit.push(t0+hop*(i+1));
+ for(let i=0;i<4;i++){const u=eo(cl((t-lit[i])/.18));ctx.save();ch(i,u>0?C.ink:C.soft,fade,0,1+.06*Math.sin(Math.PI*cl((t-lit[i])/.25)));ctx.restore();
+  if(u>0&&u<1)ch(i,C.ink,fade*u,0,1+.06*Math.sin(Math.PI*cl((t-lit[i])/.25)))}
+ for(let j=0;j<7;j++){const ts=2.3+.1*j;const u=eo(cl((t-ts)/.2));ch(5+j,C.soft,fade*(1-u),0);ch(5+j,C.ink,fade*u,0)}
+ // ball
+ const xs=[M.cx(0)-150,M.cx(0),M.cx(1),M.cx(2),M.cx(3),fx];
+ const ys=[topY,topY,topY,topY,topY,fy];
+ const tl=[t0,t0+hop,t0+2*hop,t0+3*hop,t0+4*hop,t0+5*hop];
+ let bx,by;
+ if(t<t0){const u=eo(cl((t-.4)/(t0-.4)));bx=xs[0]-120+(xs[0]-(xs[0]-120))*u;by=topY-260+260*u;bx=xs[0]-120*(1-u)-0;}
+ else{let k=0;while(k<5&&t>tl[k+1])k++;if(k>=5){bx=fx;by=fy}else{const u=cl((t-tl[k])/hop);bx=xs[k]+(xs[k+1]-xs[k])*u;const arc=Math.sin(Math.PI*u)*95;by=ys[k]+(ys[k+1]-ys[k])*(k===4?eo(u):0)-arc}}
+ const land=tl[5];let sx=1,sy=1;
+ if(t>land&&t<land+.3){const q=Math.sin(Math.PI*(t-land)/.3);sy=1-.28*q;sx=1+.28*q}
+ if(t>.4){ctx.save();ctx.translate(bx,by);ctx.scale(sx,sy);dot(0,0,M.r*1.15*(t>land?1/1.15:1)+ (t>land?0:0),C.plum);ctx.restore()}
+ if(t>land&&t<land+.7){const q=(t-land)/.7;ring(fx,fy,M.r+q*70,C.plum,(1-q)*.7,5)}
+}
+const THEMES={light:{bg:'#F6F5F1',ink:'#16161D',plum:'#A01A7D',soft:'rgba(22,22,29,.22)'},
+ dark:{bg:'#141418',ink:'#EEEDE8',plum:'#E58AC8',soft:'rgba(238,237,232,.24)'},
+ forlight:{bg:null,ink:'#16161D',plum:'#A01A7D',soft:'rgba(22,22,29,.22)'},
+ fordark:{bg:null,ink:'#EEEDE8',plum:'#E58AC8',soft:'rgba(238,237,232,.24)'}};
+function draw(concept,t,theme){const C=THEMES[theme];ctx.clearRect(0,0,W,H);if(C.bg){ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H)}
+ ({A,B,C:Cc}[concept])(t,C)}
+window.ready=init();window.draw=draw;window.T=T;
+</script></body></html>
