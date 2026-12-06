@@ -47,6 +47,9 @@ The site speaks the language of a flow's run history: "Run summary", "Succeeded"
 - Motion: hover colour changes and a short theme fade only, switched off under `prefers-reduced-motion`.
 - Every control is at least 44px tall, and keyboard focus is a visible plum outline.
 - On phones the menu button shows the word "Menu" next to the icon, and sections use 48px of vertical padding instead of 72px.
+- Tool pages on phones (Dec 2026, from Search Console: mobile had a third of impressions and almost no clicks): the header is compacted (smaller icon, tighter spacing, no tagline above the tool) so the first field sits inside the first screen. Fields are 16px on phones and touch screens, or iPhone Safari zooms the page when one is tapped. Dropdown labels stay under about 23 characters in the mono font so the closed select never truncates, and selects use the same mono face as the text fields.
+- Breadcrumb and footer links are at least 44px wide as well as tall.
+- The Microsoft Forms builder has a long "Before you start" section above the tool, so on phones a "Skip to the builder" link sits under its heading. Dropdown options use the function name plus a few words, and `text-overflow:ellipsis` covers the rare closed-state overflow.
 
 ## Screenshots
 

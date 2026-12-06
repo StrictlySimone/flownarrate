@@ -125,7 +125,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .expr-field select{
   width:100%;
   padding:12px;
-  font-family:var(--font-serif);
+  font-family:var(--font-mono);
   font-size:1rem;
   border:1px solid var(--ink);
   background:var(--paper);
@@ -185,8 +185,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   cursor:pointer;
 }
 .filter-row .remove-row:hover{border-color:var(--failed);color:var(--failed);}
+.filter-row-3{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px;}
 @media(max-width:640px){
-  .filter-row{grid-template-columns:1fr;}
+  .filter-row, .filter-row-3{grid-template-columns:1fr;}
 }
 
 nav{
@@ -585,7 +586,8 @@ textarea:focus-visible, summary:focus-visible, [tabindex="-1"]:focus-visible{
 
 /* Touch targets: every control is at least 44px tall on any screen */
 .brand, nav ul li a, footer a, .breadcrumb a{display:inline-flex;align-items:center;min-height:44px;}
-footer a{min-width:24px;justify-content:center;}
+footer a{min-width:44px;justify-content:center;}
+.breadcrumb a{min-width:44px;}
 .nav-toggle{min-width:44px;min-height:44px;align-items:center;}
 .theme-toggle, .copy-btn{min-height:44px;}
 summary{padding:12px 0;}
@@ -596,4 +598,27 @@ label:not(.check-label):has(> input[type="checkbox"], > input[type="radio"]){dis
 /* On very wide screens keep the content block capped and centred, like the home page */
 @media (min-width:1352px){
   section:not(.hero), .hero[style*="max-width:none"]{padding-left:calc((100% - 1240px) / 2);padding-right:calc((100% - 1240px) / 2);}
+}
+
+.pf-skip{display:none;}
+.expr-field select{text-overflow:ellipsis;}
+/* Phones: the tool should be reachable without scrolling past a tall header,
+   and fields must be 16px or iPhone Safari zooms the page when one is tapped. */
+@media (max-width:640px), (pointer:coarse){
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea{font-size:16px !important;}
+}
+@media (max-width:640px){
+  nav{padding-top:12px;padding-bottom:12px;}
+  .hero{padding-top:20px;}
+  .hero-text{padding-top:0;}
+  .breadcrumb{margin-bottom:4px;}
+  .tool-hero-icon{width:28px;height:28px;margin-bottom:8px;}
+  .status-line{margin-bottom:10px;}
+  .hero h1{font-size:clamp(1.9rem, 8vw, 2.1rem);}
+  .hero p.sub{margin-top:12px;font-size:1rem;line-height:1.5;}
+  .hero + section{padding-top:32px;}
+  .hero + section .section-head{margin-bottom:16px;}
+  .hero + section .section-head p{display:none;}
+  .pf-skip{display:block;margin-top:0 !important;margin-bottom:0 !important;}
+  .pf-skip a{display:inline-flex;align-items:center;min-height:44px;}
 }

@@ -16,18 +16,18 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23311847%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27monospace%27 font-size=%2718%27 font-weight=%27700%27 fill=%27%23EC4067%27 text-anchor=%27middle%27%3Efn%3C/text%3E%3C/svg%3E">
 <title>OData filter query builder and syntax examples: FlowNarrate</title>
-<meta name="description" content="Build OData filter queries for SharePoint Get items and Dataverse List rows, with examples for eq, and/or, startswith, contains, null and dates.">
+<meta name="description" content="Free OData filter query builder for SharePoint Get items and Dataverse List rows, with syntax examples for eq, and/or, contains, startswith, null and dates.">
 <link rel="canonical" href="https://www.flownarrate.com/tools/odata-filter-query-builder.html">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FlowNarrate">
 <meta property="og:title" content="OData filter query builder and syntax examples for Power Automate">
-<meta property="og:description" content="Build OData filter queries for SharePoint Get items and Dataverse List rows, with examples for eq, and/or, startswith, contains, null and dates.">
+<meta property="og:description" content="Free OData filter query builder for SharePoint Get items and Dataverse List rows, with syntax examples for eq, and/or, contains, startswith, null and dates.">
 <meta property="og:url" content="https://www.flownarrate.com/tools/odata-filter-query-builder.html">
 <meta property="og:image" content="https://www.flownarrate.com/images/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OData filter query builder and syntax examples for Power Automate">
-<meta name="twitter:description" content="Build OData filter queries for SharePoint Get items and Dataverse List rows, with examples for eq, and/or, startswith, contains, null and dates.">
+<meta name="twitter:description" content="Free OData filter query builder for SharePoint Get items and Dataverse List rows, with syntax examples for eq, and/or, contains, startswith, null and dates.">
 <meta name="twitter:image" content="https://www.flownarrate.com/images/og-card.png">
 <script type="application/ld+json">
 {
@@ -37,7 +37,7 @@
       "@type": "WebApplication",
       "name": "OData filter query builder",
       "url": "https://www.flownarrate.com/tools/odata-filter-query-builder.html",
-      "description": "Build OData filter queries for SharePoint Get items and Dataverse List rows, with examples for eq, and/or, startswith, contains, null and dates.",
+      "description": "Free OData filter query builder for SharePoint Get items and Dataverse List rows, with syntax examples for eq, and/or, contains, startswith, null and dates.",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Any (runs in the browser)",
       "isAccessibleForFree": true,
@@ -140,8 +140,8 @@
     <div class="expr-field">
       <label for="odata-logic">Combine conditions with</label>
       <select id="odata-logic" onchange="updateOdataQuery()">
-        <option value="and">AND: every condition must be true</option>
-        <option value="or">OR: any condition can be true</option>
+        <option value="and">AND: all must match</option>
+        <option value="or">OR: any can match</option>
       </select>
     </div>
 
@@ -174,6 +174,19 @@
 
 <section>
   <div class="tool-guide">
+    <h2>What is an OData filter query?</h2>
+    <p>An OData filter query is a short condition that tells SharePoint or Dataverse which rows to return, such as <code>Status eq 'Open'</code>. Power Automate sends it to the data source, so only the matching rows come back. A query can also use these options:</p>
+    <table class="ref-table">
+      <thead><tr><th scope="col">Query option</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>$filter</code></td><td>Returns only the rows that match your conditions</td></tr>
+        <tr><td><code>$select</code></td><td>Returns only the columns you name</td></tr>
+        <tr><td><code>$orderby</code></td><td>Sorts the rows, for example <code>Created desc</code></td></tr>
+        <tr><td><code>$top</code></td><td>Limits how many rows come back</td></tr>
+        <tr><td><code>$expand</code></td><td>Includes columns from a related table (Dataverse)</td></tr>
+      </tbody>
+    </table>
+
     <h2>How to use it</h2>
     <ol>
       <li>Add your conditions and choose whether they combine with AND or OR.</li>
