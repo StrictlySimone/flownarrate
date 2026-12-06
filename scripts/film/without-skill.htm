@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>@font-face{font-family:'JB';font-weight:400 600;src:url(jetbrains-mono-latin.woff2) format('woff2')}html,body{margin:0}canvas{display:block}</style></head><body><canvas id="c" width="1920" height="1080"></canvas><script src="common.js"></script><script>
+// Version A: the usual way. A flowchart that builds up node by node.
+const N=[ // id,label,x,y,w,h,diamond,appear
+['s','Claim submitted',230,430,300,90,0,.6],['d','Over threshold?',620,430,300,150,1,2.2],
+['f','Finance director approves',1020,250,400,90,0,4.4],['m','Manager approves',1020,610,400,90,0,5.4],
+['w','Reply in 48h?',1380,430,300,150,1,8.0],['u','Update record, notify',1700,260,340,90,0,10],['r','Send reminder',1380,780,300,90,0,12.6]];
+const E=[['s','d',1.4],['d','f',4.0],['d','m',5.0],['f','w',7.0],['m','w',7.4],['w','u',9.5],['w','r',12.2],['r','w',13.2]];
+const by=Object.fromEntries(N.map(n=>[n[0],n]));
+function anchor(n,dx,dy){const [,,x,y,w,h]=n;return Math.abs(dx)>Math.abs(dy)?[x+Math.sign(dx)*w/2,y]:[x,y+Math.sign(dy)*h/2]}
+function draw(t){ctx.clearRect(0,0,W,H);ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);
+ txt('Expense claim approval',W/2,110,44,C.ink);
+ for(const [a,b,t0] of E){const A=by[a],B=by[b],u=eo(P(t,t0,t0+.6));if(u<=0)continue;const [x1,y1]=anchor(A,B[2]-A[2],B[3]-A[3]),[x2,y2]=anchor(B,A[2]-B[2],A[3]-B[3]);
+  ctx.save();ctx.strokeStyle=C.soft;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(lerp(x1,x2,u),lerp(y1,y2,u));ctx.stroke();ctx.restore()}
+ for(const [id,lab,x,y,w,h,dia,t0] of N){const u=eo(P(t,t0,t0+.5));if(u<=0)continue;ctx.save();ctx.globalAlpha=u;ctx.translate(x,y);ctx.scale(.94+.06*u,.94+.06*u);
+  ctx.fillStyle=C.tile;ctx.strokeStyle=id==='r'?C.warn:id==='u'?C.ok:C.ink;ctx.lineWidth=4;
+  if(dia){ctx.beginPath();ctx.moveTo(0,-h/2);ctx.lineTo(w/2,0);ctx.lineTo(0,h/2);ctx.lineTo(-w/2,0);ctx.closePath()}else rr(-w/2,-h/2,w,h,14);ctx.fill();ctx.stroke();
+  ctx.font='600 26px JB';ctx.fillStyle=C.ink;ctx.textAlign='center';const parts=lab.length>20&&!dia?[lab.slice(0,lab.lastIndexOf(' ')),lab.slice(lab.lastIndexOf(' ')+1)]:[lab];
+  parts.forEach((p,i)=>ctx.fillText(p,0,8+(i-(parts.length-1)/2)*30));ctx.restore()}
+ txt('yes',820,330,24,C.soft,'center',400,P(t,4.2,4.6));txt('no',820,560,24,C.soft,'center',400,P(t,5.2,5.6));
+ const caps=[[.4,4,['An expense claim comes in.','The amount decides who approves it.']],[4,8,['Over the set amount, it goes to the','finance director. Under it, the manager.']],[8,12.4,['Whoever approves it updates the record','and tells the submitter.']],[12.4,16.4,['No reply in 48 hours? A reminder,','never an auto-approve.']]];
+ for(const [a,b,l] of caps){const al=Math.min(P(t,a,a+.4),1-P(t,b-.3,b));if(al>0)caption(l,al)}
+ if(t>16.4){const k=P(t,16.4,17),k2=P(t,16.4,16.9);ctx.save();ctx.globalAlpha=1;ctx.fillStyle=C.bg;ctx.globalAlpha=k;ctx.fillRect(0,0,W,H);ctx.restore();lockup(P(t,16.9,19))}}
+window.draw=draw;</script></body></html>
