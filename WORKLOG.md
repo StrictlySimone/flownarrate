@@ -87,3 +87,8 @@ Also answered: what the name means to someone who knows nothing about the site, 
 **Coffee shop and coalesce remade with make-the-film (2026-12-06)**
 - Both are in the private `planning` repo, branch `videos`: `flownarrate/videos/compare-dataverse-keys/` and `compare-coalesce/` (each has `toolkit/` = her existing video, `skill/` = the remake; shared code in `compare-shared/`). With the salon one, all three videos now have a toolkit-vs-skill pair. Overlap audit clean on all three; sound not heard.
 - Waiting on her: which method she prefers; whether to try HyperFrames for a third version.
+
+**Video method decision (2026-12-06)**
+- Third version of the salon duplicate detection video made with HyperFrames (`planning` repo, `videos` branch, `compare-duplicate-detection/hyperframes/`). Simone did not like it: the layers and layout looked bad. She prefers the make-the-film (skill) versions.
+- Default for future video work: the make-the-film method (canvas scene, overlap audit, soft SFX). Do not use HyperFrames unless she asks. Recorded in `.claude/skills/flownarrate-video/SKILL.md`.
+- Open: whether to redo any other videos, and whether the skill versions replace the toolkit ones.
