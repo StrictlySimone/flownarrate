@@ -74,3 +74,7 @@ Also answered: what the name means to someone who knows nothing about the site, 
 - When she says "the other skill" or "the HTML thing", she means that toolkit, not make-the-film.
 - 2026-12-06: built `flownarrate/videos/compare-duplicate-detection/` on the `videos` branch (`toolkit/` = her existing salon video, `skill/` = make-the-film remake). Waiting on which she prefers; if the skill one, redo the coffee shop video the same way.
 - She also asked for other popular video skills (searched with SearchSkills; see the chat).
+
+**Video notes saved as a skill (2026-12-06)**
+- Added `.claude/skills/flownarrate-video/SKILL.md`: where her videos live, HyperFrames (her words; the Halloween video's metadata says `hyperframes_version=0.8.214`), what is installed, and her checks (no accidental overlaps, must make sense, captions clear). Read it before any video work.
+- My own skill-version duplicate detection video had some overlaps too (stickers on the card edge around 10 to 13s, stamp over names). Re-check it with the new list before she judges it.
