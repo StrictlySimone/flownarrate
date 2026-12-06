@@ -56,10 +56,15 @@ Also answered: what the name means to someone who knows nothing about the site, 
 
 **Liquid animations (2026-12-06, on branch, not merged)**
 - Built the six liquid ideas as 13 to 18: ink pour, rising liquid, drop into water, pouring into letters, wave line, liquid dot. Goo filter (blur plus alpha threshold) makes the plum liquid merge. Each runs 5.2s, ends on `flow·narrate.com` (the `.com` fades in after the wordmark), no QR and no repeated domain line.
-- Files in `assets/video/logo/ideas/`: light and dark MP4, transparent WebM for light and dark footage, plus `flownarrate-ideas-liquid-overview.png`. Source: `scripts/logo/liquid.htm` and `render-liquid.js`.
+- Files in `assets/video/logo/liquid/` (own folder with a README; moved out of `ideas/`): light and dark MP4, transparent WebM for light and dark footage, plus `flownarrate-ideas-liquid-overview.png`. Source: `scripts/logo/liquid.htm` and `render-liquid.js`.
 - Fixed before rendering: the liquid dot in 18 settled larger than the wordmark dot; it now lands at the exact size.
 
 **make-the-film skill and comparison (2026-12-06, on branch, not merged)**
 - Added the make-the-film skill (Apache-2.0, from the public repo JamesDimachkie/make-the-film) to `.claude/skills/make-the-film/` (`SKILL.md`, `TOOLING.md`, `LICENSE`). Read, not executed. The folder is hidden so Pages never publishes it.
 - Made one 20s explainer ("expense claim approval", from the approval-flow post) twice for comparison: `assets/video/compare/without-skill/` and `with-skill/`. Both decode cleanly, 600 frames, 20.0s, audio about -21 LUFS with -3 dB peak. I could not listen to the sound. Source in `scripts/film/`.
 - Note: these MP4s sit under `assets/`, so they are published at their URLs once merged, though nothing links to them.
+
+**Next time, talk about (2026-12-06)**
+- Which of the six liquid animations (`assets/video/logo/liquid/`) and the earlier ones she likes; possible tweaks: lighter water band in 15, smoother wave in 17.
+- The compare folder: `assets/video/compare/with-skill` vs `without-skill`. She meant a different skill (an HTML-based video one) used for her coffee shop and data videos, kept in a "videos" repo I could not find. Need the repo link or the skill name, then redo the explainer a third way in a new folder.
+- Still not merged to `main`: all logo work, compare videos, logs. Needs her confirmation naming flownarrate.com.
