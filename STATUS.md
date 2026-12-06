@@ -16,6 +16,7 @@ Branch `ccr-8cf3223e-cqjyaj`. Nothing below is linked from any page.
 Merging needs Simone to confirm and name flownarrate.com.
 
 ## Waiting on Simone
+000. Her other videos are in the private `planning` repo, branch `videos` (see WORKLOG.md). Compare `flownarrate/videos/compare-duplicate-detection/toolkit` vs `skill` there and say which she prefers.
 00. Compare `assets/video/compare/with-skill` and `without-skill` (same 20s explainer, two methods) and say which you prefer.
 0. Rejected 2026-12-05 and deleted: ideas 1, 9 and 12. Direction: liquid carries the flow, so the next round should use liquid. Ending: `.com` after the wordmark, no QR yet.
 1. Pick favourites (or ask for changes) from the three wordmark animations and the nine in `ideas/` and the six in `liquid/`. No faces (photo or cartoon): decided 2026-12-05.
