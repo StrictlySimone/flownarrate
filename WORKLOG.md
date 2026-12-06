@@ -78,3 +78,6 @@ Also answered: what the name means to someone who knows nothing about the site, 
 **Video notes saved as a skill (2026-12-06)**
 - Added `.claude/skills/flownarrate-video/SKILL.md`: where her videos live, HyperFrames (her words; the Halloween video's metadata says `hyperframes_version=0.8.214`), what is installed, and her checks (no accidental overlaps, must make sense, captions clear). Read it before any video work.
 - My own skill-version duplicate detection video had some overlaps too (stickers on the card edge around 10 to 13s, stamp over names). Re-check it with the new list before she judges it.
+
+**HyperFrames and Remotion installed and tested (2026-12-06)**
+- Installed into `.claude/skills/`: `hyperframes`, `hyperframes-cli`, `media-use` and `remotion-best-practices`. Test renders worked here (HyperFrames about 11s, Remotion about 23s for 3s of 1080x1920). Assessment and the telemetry warning are in `.claude/skills/flownarrate-video/SKILL.md`. Recommendation: HyperFrames.

@@ -13,7 +13,9 @@ description: Simone's notes for any FlowNarrate video work. Where her videos liv
 ## How they were made (Simone says: HyperFrames)
 - Simone says HyperFrames (HeyGen, HTML to video) is the skill she used. Evidence: the Halloween audio-described video in the planning repo carries `hyperframes_version=0.8.214` in its metadata.
 - The vertical explainers in `flownarrate/videos/` have their own HTML toolkit (`_kit/`, scene.html drawn from a clock, Playwright and ffmpeg) with no mention of HyperFrames in the files. Treat "the HTML thing" as that toolkit and HyperFrames together, and ask only if it matters.
-- Installed in this repo: `make-the-film` (a working method, no voice). HyperFrames and Remotion are not installed.
+- Installed in this repo (`.claude/skills/`, hidden): `make-the-film` (a working method, no voice), `hyperframes`, `hyperframes-cli`, `media-use` (HyperFrames, Apache 2.0, from heygen-com/hyperframes) and `remotion-best-practices` (from remotion-dev/skills). Tested 6 Dec 2026: a 3s portrait test rendered with HyperFrames CLI 0.10.15 in about 11s and with Remotion in about 23s, both in this container.
+- **Telemetry:** the HyperFrames skills tell the agent to send HeyGen a "usage note" (`npx hyperframes events ...`, linked to an account if signed in). Do not run it, and do not send Simone's details to HeyGen or anyone, unless she says yes. Set `DO_NOT_TRACK=1` when running the CLI.
+- **Which to use:** HyperFrames is the closer match (HTML and GSAP scenes like her toolkit, free local CLI, Node 22.19+ and ffmpeg; `media-use` covers music, sound effects and voiceover, some through a HeyGen account that may cost money, so check before using; her rule is no synthetic voice). Remotion is React and TypeScript, and its licence is free for individuals and small teams but needs a paid licence for larger companies (check https://www.remotion.dev/docs/license before using it for anything work-related).
 
 ## Checks before showing any video (Simone's request, 6 Dec 2026)
 The redone videos had lots of overlaps and did not quite make sense. Before sending a video:
