@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  (function(){
+    try {
+      var saved = localStorage.getItem('flownarrate-theme');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch(e) { /* localStorage unavailable, fall back to OS preference via CSS */ }
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23311847%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27monospace%27 font-size=%2718%27 font-weight=%27700%27 fill=%27%23EC4067%27 text-anchor=%27middle%27%3Efn%3C/text%3E%3C/svg%3E">
+<title>Power Automate try catch: handle errors with scopes | FlowNarrate</title>
+<meta name="description" content="Power Automate has no try catch block, so you build one with scopes and Configure run after. Set it up, read the error with result(), and add a retry.">
+<link rel="canonical" href="https://www.flownarrate.com/power-automate-try-catch-error-handling.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowNarrate">
+<meta property="og:title" content="Try and catch in Power Automate: handle errors with scopes and run after">
+<meta property="og:description" content="Power Automate has no try catch block, so you build one with scopes and Configure run after. Set it up, read the error with result(), and add a retry.">
+<meta property="og:url" content="https://www.flownarrate.com/power-automate-try-catch-error-handling.html">
+<meta property="og:image" content="https://www.flownarrate.com/images/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Try and catch in Power Automate: handle errors with scopes and run after">
+<meta name="twitter:description" content="How to build try, catch and finally in Power Automate with scopes, read the real error with result(), and avoid the traps.">
+<meta name="twitter:image" content="https://www.flownarrate.com/images/og-card.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Try and catch in Power Automate: handle errors with scopes and run after",
+  "description": "Power Automate has no try catch block, so you build one with scopes and Configure run after. Set it up, read the error with result(), and add a retry.",
+  "url": "https://www.flownarrate.com/power-automate-try-catch-error-handling.html",
+  "mainEntityOfPage": "https://www.flownarrate.com/power-automate-try-catch-error-handling.html",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "image": "https://www.flownarrate.com/images/og-card.png",
+  "inLanguage": "en-GB",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.flownarrate.com/#simone",
+    "name": "Simone Palmer-Thompson",
+    "url": "https://www.flownarrate.com/#about",
+    "jobTitle": "CRM Specialist and Microsoft Certified Trainer",
+    "sameAs": [
+      "https://linkedin.com/in/sptgb",
+      "https://learn.microsoft.com/en-us/users/simone-9570/credentials/8634052aba38a50b",
+      "https://www.credly.com/badges/e900c514-fc7d-4693-a6ac-f1e89821d690",
+      "https://learn.microsoft.com/en-us/users/simone-9570/credentials/cf951fd73e10f53"
+    ]
+  },
+  "publisher": {
+    "@id": "https://www.flownarrate.com/#simone"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://www.flownarrate.com/blog.html",
+    "name": "FlowNarrate"
+  }
+}
+</script>
+<link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/source-serif-4-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+  @font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/source-serif-4-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+  @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/jetbrains-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+  @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/jetbrains-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+  /* Fallbacks scaled to the web fonts' metrics, so text barely moves when they swap in */
+  @font-face{font-family:'Source Serif 4 Fallback';src:local('Times New Roman'),local('Liberation Serif');size-adjust:113.4%;ascent-override:91.4%;descent-override:29.5%;line-gap-override:0%;}
+  @font-face{font-family:'JetBrains Mono Fallback';src:local('Courier New'),local('Liberation Mono');size-adjust:100%;ascent-override:102%;descent-override:30%;line-gap-override:0%;}
+  .flowchart{
+    border:1px solid var(--rule);
+    padding:28px 24px;
+    background:
+      linear-gradient(var(--rule) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size:22px 22px;
+    background-color: var(--panel);
+    margin:8px 0 32px;
+  }
+  .fc-label{
+    font-family:var(--font-mono);
+    font-size:0.7rem;color:var(--ink-soft);
+    text-transform:uppercase;letter-spacing:0.08em;
+    margin-bottom:20px;
+  }
+  .stages{list-style:none;margin:0;padding:0;max-width:640px;}
+  .stages li{position:relative;display:grid;gap:4px;background:var(--panel);border:1px solid var(--ink);padding:14px 16px;margin:0 0 24px;}
+  .stages li:not(:last-child)::after{content:"";position:absolute;left:24px;top:100%;height:24px;border-left:1.2px solid var(--ink-soft);}
+  .stages li.st-end{border-color:var(--ok);margin-bottom:0;}
+  .st-name{font-family:var(--font-mono);font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);}
+  .st-what{color:var(--ink);}
+  .st-who{font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-soft);}
+</style>
+<style>
+  :root{
+    --font-serif: 'Source Serif 4','Source Serif 4 Fallback',serif;
+    --font-mono: 'JetBrains Mono','JetBrains Mono Fallback',monospace;
+    --paper: #F6F5F1;
+    --band: #EFEDE6;
+    --ok: #1F7A4D;
+    --panel: #FFFFFF;
+    --ink: #16161D;
+    --ink-soft: #4A4A55;
+    --rule: #D9D6CC;
+    --succeeded: #A01A7D;
+    --warning: #B54708;
+    --failed: #9E3B32;
+    --code-bg: #1A1A17;
+    --code-ink: #E8E6D8;
+    --code-ok: #6CC495;
+  }
+  [data-theme="dark"]{
+    --shot-shadow: 0 8px 28px rgba(0,0,0,.55);
+    --paper: #141418;
+    --band: #1B1B21;
+    --ok: #6CC495;
+    --panel: #1B1B21;
+    --ink: #EEEDE8;
+    --ink-soft: #B4B2BD;
+    --rule: #34343E;
+    --succeeded: #E58AC8;
+    --warning: #F0A35E;
+    --failed: #E2564A;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --shot-shadow: 0 8px 28px rgba(0,0,0,.55);
+      --paper: #141418;
+    --band: #1B1B21;
+    --ok: #6CC495;
+      --panel: #1B1B21;
+      --ink: #EEEDE8;
+      --ink-soft: #B4B2BD;
+      --rule: #34343E;
+      --succeeded: #E58AC8;
+      --warning: #F0A35E;
+      --failed: #E2564A;
+    }
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{overflow-x:clip;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-serif);
+    font-size:18px;
+    line-height:1.7;
+    overflow-x:clip;
+    width:100%;
+  }
+  .mono{font-family:var(--font-mono);}
+  a{color:var(--succeeded);}
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--succeeded);
+    outline-offset:2px;
+  }
+  .skip-link{
+    position:absolute;left:12px;top:-200px;
+    background:var(--ink);color:var(--paper);
+    padding:12px 20px;z-index:100;
+    font-family:var(--font-mono);font-size:0.85rem;
+    text-decoration:none;
+  }
+  .skip-link:focus{top:12px;}
+
+  nav{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:28px 56px;
+    border-bottom:1px solid var(--rule);
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .brand{
+    font-family:var(--font-mono);
+    font-size:1rem;font-weight:600;
+    letter-spacing:0.02em;
+    white-space:nowrap;
+    text-decoration:none;
+    color:var(--ink);
+  }
+  .brand .dot{color:var(--succeeded);}
+  nav ul{display:flex;gap:36px;list-style:none;}
+  nav ul li a{
+    font-family:var(--font-mono);
+    font-size:0.8rem;text-decoration:none;color:var(--ink-soft);
+    text-transform:uppercase;letter-spacing:0.06em;
+  }
+  nav ul li a:hover{color:var(--ink);}
+  .nav-toggle{
+    display:none;
+    align-items:center;
+    gap:12px;
+    font-family:var(--font-mono);font-size:0.8rem;color:var(--ink);
+    text-transform:uppercase;letter-spacing:0.06em;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:8px;
+  }
+  .nav-toggle-bars{display:flex;flex-direction:column;gap:4px;}
+  .nav-toggle-bars span{
+    display:block;
+    width:22px;
+    height:2px;
+    background:var(--ink);
+  }
+  @media(max-width:680px){
+    .nav-toggle{display:flex;}
+    nav{flex-wrap:nowrap;}
+    #nav-links{
+      display:none;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:16px;
+      width:100%;
+      position:absolute;
+      top:100%;
+      left:0;
+      background:var(--paper);
+      border-bottom:1px solid var(--rule);
+      padding:20px 24px;
+      z-index:50;
+    }
+    #nav-links.open{display:flex;}
+    nav{position:relative;}
+  }
+  .theme-toggle{
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    color:var(--ink-soft);
+    background:none;
+    border:1px solid var(--rule);
+    padding:8px 12px;
+    cursor:pointer;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .theme-toggle:hover{color:var(--ink);border-color:var(--ink-soft);}
+  body{transition:background-color .15s ease, color .15s ease;}
+  @media (prefers-reduced-motion: reduce){ body{transition:none;} }
+
+  article{
+    max-width:680px;
+    margin:0 auto;
+    padding:64px 24px 100px;
+  }
+  .meta{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    margin-bottom:20px;
+  }
+  h1{
+    font-weight:500;
+    font-size:clamp(1.9rem, 4vw, 2.6rem);
+    line-height:1.2;
+    letter-spacing:-0.01em;
+    margin-bottom:36px;
+  }
+  h2{
+    font-weight:500;
+    font-size:1.4rem;
+    margin:44px 0 16px;
+  }
+  h3{
+    font-weight:600;
+    font-size:1.05rem;
+    margin:28px 0 12px;
+    font-family:var(--font-mono);
+    color:var(--succeeded);
+  }
+  p{margin-bottom:20px;color:var(--ink);}
+  ul, ol{margin:0 0 20px 24px;}
+  li{margin-bottom:12px;color:var(--ink);}
+  .callout{
+    border-left:3px solid var(--succeeded);
+    background:var(--panel);
+    padding:20px 24px;
+    margin:0 0 28px;
+    font-size:0.98rem;
+    color:var(--ink-soft);
+  }
+  .callout strong{color:var(--ink);}
+
+  .mermaid-toggle{margin-top:20px;border-top:1px dashed var(--rule);padding-top:16px;}
+  .mermaid-toggle summary{
+    font-family:var(--font-mono);
+    font-size:0.76rem;color:var(--succeeded);
+    cursor:pointer;
+  }
+  .code-block{
+    margin-top:12px;
+    background:var(--code-bg);
+    color:var(--code-ink);
+    padding:16px 20px;
+    font-family:var(--font-mono);
+    font-size:0.76rem;
+    line-height:1.6;
+    overflow-x:auto;
+    white-space:pre;
+  }
+  .copy-btn{
+    margin-top:12px;
+    font-family:var(--font-mono);
+    font-size:0.75rem;
+    background:none;
+    border:1px solid var(--ink);
+    color:var(--ink);
+    padding:8px 16px;
+    cursor:pointer;
+  }
+  .copy-btn:hover{background:var(--ink);color:var(--paper);}
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+
+  .verified-note{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--succeeded);
+    margin-bottom:12px;
+  }
+
+  .post-contact{margin-top:48px;}
+  .back{
+    display:inline-block;
+    margin-top:48px;
+    font-family:var(--font-mono);
+    font-size:0.85rem;
+    text-decoration:none;
+    color:var(--ink-soft);
+    border-top:1px solid var(--rule);
+    padding-top:20px;
+  }
+  .back:hover{color:var(--ink);}
+
+  .footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;}
+  button:active{transform:translateY(1px);}
+  button:disabled{color:var(--ink-soft);cursor:not-allowed;}
+  h1,h2,h3{text-wrap:balance;}
+  footer{
+    padding:36px 56px;
+    border-top:1px solid var(--rule);
+    display:flex;justify-content:space-between;
+    font-family:var(--font-mono);
+    font-size:0.75rem;color:var(--ink-soft);
+    flex-wrap:wrap;gap:12px;
+  }
+
+  @media(max-width:768px){
+    article{padding:52px 24px 80px;}
+    body{font-size:17px;}
+  }
+  @media(max-width:640px){
+    nav, footer{padding-left:24px;padding-right:24px;}
+    article{padding-top:40px;padding-left:20px;padding-right:20px;}
+    nav ul{gap:20px;}
+    h1{font-size:1.7rem;}
+  }
+
+  figure{margin:8px 0 32px;}
+  :root{--shot-shadow: 0 1px 2px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.10);}
+  figure img{display:block;max-width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;box-shadow:var(--shot-shadow);}
+  figcaption{font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-soft);margin-top:8px;}
+  .table-wrap{overflow-x:auto;margin:0 0 28px;}
+  .table-wrap:focus-visible{outline:2px solid var(--succeeded);outline-offset:2px;}
+  table{border-collapse:collapse;width:100%;font-size:0.92rem;}
+  th, td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--rule);vertical-align:top;}
+  th{font-family:var(--font-mono);font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-soft);font-weight:500;}
+  td code, li code, p code{font-family:var(--font-mono);font-size:0.86em;}
+  td code{white-space:nowrap;}
+  .ok{color:var(--ok);} .bad{color:var(--failed);}
+  .code-block .ok{color:var(--code-ok);}
+  .draft-note{border:1px dashed var(--warning);padding:16px 20px;margin:0 0 28px;font-family:var(--font-mono);font-size:0.78rem;line-height:1.6;color:var(--ink-soft);}
+  .draft-note b{color:var(--warning);text-transform:uppercase;letter-spacing:0.06em;}
+  /* Touch targets: every control is at least 44px tall on any screen */
+  .brand, nav ul li a, footer a{display:inline-flex;align-items:center;min-height:44px;}
+  footer a{min-width:24px;justify-content:center;}
+  .nav-toggle{min-width:44px;min-height:44px;align-items:center;}
+  .theme-toggle, .copy-btn{min-height:44px;}
+  summary{padding:12px 0;}
+</style>
+<link rel="alternate" type="application/rss+xml" title="FlowNarrate" href="https://www.flownarrate.com/feed.xml">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav>
+  <a href="/" class="brand">flow<span class="dot">·</span>narrate</a>
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav()">
+    <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>Menu
+  </button>
+  <ul id="nav-links">
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="tools.html">Tools</a></li>
+    <li><a href="video.html">Video</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><button type="button" id="theme-toggle" class="theme-toggle" onclick="toggleTheme()">Dark</button></li>
+  </ul>
+</nav>
+
+<main id="main">
+<article>
+  <div class="meta">System Explainer · <time datetime="2026-12-03">3 Dec 2026</time></div>
+  <h1>Try and catch in Power Automate: handle errors with scopes and run after</h1>
+
+  <p>Power Automate has no try and catch block. You build one from two things it does have: a <strong>Scope</strong>, which groups actions into one block, and <strong>Configure run after</strong>, which says when an action is allowed to run. This guide sets up the pattern, shows how to read the real error, and covers the traps. It follows Microsoft’s documentation, linked at the end.</p>
+
+  <h2>The idea in one picture</h2>
+  <p>Three scopes, one after the other. <span class="mono">Catch</span> runs only if <span class="mono">Try</span> failed, was skipped or timed out. <span class="mono">Finally</span> is for clean-up.</p>
+  <pre class="code-block" tabindex="0">Trigger
+Try (Scope)
+  your real actions
+Catch (Scope)
+  runs if Try fails
+Finally (Scope)
+  runs every time</pre>
+  <p>If every action in <span class="mono">Try</span> works, the scope is marked <strong>Succeeded</strong> and <span class="mono">Catch</span> never runs. If one action fails, the scope is marked <strong>Failed</strong>, the rest of the actions inside it are skipped, and <span class="mono">Catch</span> takes over.</p>
+
+  <h2>Set it up</h2>
+  <ol>
+    <li>Add a <strong>Scope</strong> action under the trigger, rename it <span class="mono">Try</span>, and drag your real actions into it.</li>
+    <li>Add a second Scope below it and rename it <span class="mono">Catch</span>. Open its <strong>...</strong> menu, choose <strong>Configure run after</strong>, and tick <strong>has failed</strong>, <strong>is skipped</strong> and <strong>has timed out</strong>. Leave <strong>is successful</strong> unticked.</li>
+    <li>Add a third Scope, rename it <span class="mono">Finally</span>, open <strong>Configure run after</strong> and tick all four boxes. It has to run after <span class="mono">Catch</span>, and <span class="mono">Catch</span> is skipped whenever <span class="mono">Try</span> works, so it needs every box ticked.</li>
+  </ol>
+  <p>Microsoft’s own example, in the SAP playbook, names the scopes <span class="mono">Try</span>, <span class="mono">Catch</span> and <span class="mono">Finally</span> and ticks the same boxes.</p>
+
+  <div class="table-wrap" tabindex="0" role="region" aria-label="The four run after settings">
+    <table>
+      <thead><tr><th>Run after setting</th><th>The action before it…</th></tr></thead>
+      <tbody>
+        <tr><td>is successful</td><td>finished without errors. This is the default.</td></tr>
+        <tr><td>has failed</td><td>ran and returned an error.</td></tr>
+        <tr><td>is skipped</td><td>never ran, because something before it failed.</td></tr>
+        <tr><td>has timed out</td><td>took longer than its time limit.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Find out what actually went wrong</h2>
+  <p>A catch that only says “something failed” isn’t much help at 9am. The <span class="mono">result()</span> function returns the results of the actions inside a scope, so you can pull out the one that failed.</p>
+  <ol>
+    <li>Inside <span class="mono">Catch</span>, add a <strong>Filter array</strong> action.</li>
+    <li>For <strong>From</strong>, use the expression <span class="mono">result('Try')</span>. The name in quotes is your scope’s name, with spaces written as underscores if you used any.</li>
+    <li>For the condition, choose the expression <span class="mono">item()?['status']</span>, <strong>is equal to</strong>, <span class="mono">Failed</span>.</li>
+  </ol>
+  <pre class="code-block" tabindex="0">From:
+  result('Try')
+Condition:
+  item()?['status']
+  is equal to
+  Failed</pre>
+  <p>The filtered array holds one item for each failed action, with its name, status and outputs. Add a <strong>Compose</strong> after it and run a test once, so you can see exactly what Power Automate gives you. Then put the parts you want into your email, Teams message or log.</p>
+  <div class="callout"><strong>The catch to <span class="mono">result()</span>:</strong> it only reports the actions at the top level of the scope. Microsoft’s documentation says it doesn’t return actions nested deeper, such as the ones inside a Condition or a Switch. If a failure is hiding inside a branch, look at the Condition or Switch action’s own entry.</div>
+
+  <h2>Link straight to the failed run</h2>
+  <p>The <span class="mono">workflow()</span> function describes the run you’re in, including the environment, the flow and the run it belongs to. Microsoft shows how to use it to build a link to the run with a Compose action, so the email you send can open the failed run directly. Microsoft also warns about overdoing it: too many logging actions and too many alerts make a flow slower and noisier, so log what you’ll actually use.</p>
+
+  <h2>Make the run show as failed</h2>
+  <p>When <span class="mono">Catch</span> deals with an error and finishes cleanly, the run can still look like a success in the run history, and nobody notices. If the failure matters, finish <span class="mono">Catch</span> with a <strong>Terminate</strong> action set to <strong>Failed</strong>, with a short message saying why. Microsoft recommends this for critical errors, because it stops the flow and keeps the failure visible.</p>
+
+  <h2>Retry first, catch second</h2>
+  <p>Some errors go away if you wait: a service that’s briefly busy, or a request that was rate limited. Many actions let you set a <strong>Retry policy</strong> in their <strong>Settings</strong>. Microsoft prefers the exponential kind, which waits a little longer each time, over a fixed gap. Set it on the action that fails, and let <span class="mono">Catch</span> handle what’s still broken afterwards.</p>
+
+  <h2>One child flow for every failure</h2>
+  <p>Once you have more than a couple of flows, copying the same Catch actions into each one gets tedious. A tidier way is a single <strong>child flow</strong> that reports failures, and every parent flow calls it from its Catch scope. Change the message once and every flow gets it.</p>
+
+  <div class="flowchart">
+    <div class="fc-label">The child flow that reports failures</div>
+    <ol class="stages">
+      <li>
+        <span class="st-name">1 Manually trigger a flow</span>
+        <span class="st-what">Receives the details as text inputs: flow name, failed action, error, failure time, run link, impact, environment and, optionally, solution.</span>
+      </li>
+      <li>
+        <span class="st-name">2 Compose: README</span>
+        <span class="st-what">Holds the expressions the parent flow needs, so they travel with the flow.</span>
+      </li>
+      <li>
+        <span class="st-name">3 Scope: Error Handling</span>
+        <span class="st-what">Get Environment as Admin, then Post card in a chat or channel (Microsoft Teams), then Respond to a Power App or flow with the link to the message.</span>
+      </li>
+      <li class="st-end">
+        <span class="st-name">Result</span>
+        <span class="st-what">One Teams card with the flow name, impact, environment, failed action, time, a button to the run and the error details tucked away.</span>
+      </li>
+    </ol>
+  </div>
+
+  <figure>
+    <img loading="lazy" decoding="async" src="images/try-catch/child-flow-scope.webp" width="408" height="890" style="max-width:min(100%,360px)" alt="The child flow in the Power Automate designer. A Manually trigger a flow trigger, then a Compose action named README, then a scope named Error Handling that holds three actions: Get Environment as Admin, Post card in a chat or channel, and Respond to a Power App or flow.">
+    <figcaption>The child flow in the designer: a README note, then one scope holding the three actions.</figcaption>
+  </figure>
+
+  <p>In the parent flow, put the real work in the <span class="mono">Try</span> scope. After it, add <strong>Run a Child Flow</strong> and choose the reporting flow. Open its <strong>Configure run after</strong> and tick <strong>has failed</strong> and <strong>has timed out</strong>. Before that call, add the <strong>Filter array</strong> from earlier inside <span class="mono">Catch</span>, so only the failed action is left. Then fill in the inputs with these expressions, using the name of your Filter array action in place of <span class="mono">Filter_array</span> if you renamed it:</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Expressions for the child flow inputs">
+    <table>
+      <thead><tr><th>Input</th><th>Expression</th></tr></thead>
+      <tbody>
+        <tr><td>Flow name</td><td><code>workflow()?['tags']?['flowDisplayName']</code></td></tr>
+        <tr><td>Failed action</td><td><code>first(body('Filter_array'))?['name']</code></td></tr>
+        <tr><td>Error details</td><td><code>string(first(body('Filter_array'))?['error'])</code></td></tr>
+        <tr><td>Failure time</td><td><code>utcNow()</code></td></tr>
+        <tr><td>Run link</td><td><code>concat('https://make.powerautomate.com/environments/', workflow()['tags']['environmentName'], '/flows/', workflow()['name'], '/runs/', workflow()['run']['name'])</code></td></tr>
+        <tr><td>Environment</td><td><code>workflow()['tags']['environmentName']</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>It’s tempting to use <span class="mono">first(result('Scope'))</span> instead. That returns the first action in the scope, which isn’t always the one that failed, so filter first. Impact and solution name are typed in by hand. The error details have to arrive as a JSON string with a <span class="mono">code</span> and a <span class="mono">message</span>, because the card reads them out of it, and the error expression above gives you exactly that. <span class="mono">utcNow()</span> is the time the Catch ran, which is almost always the time of the failure. The card itself is an Adaptive Card, and the <a href="tools/adaptive-card-builder.html">Adaptive Card builder</a> can help you design one.</p>
+
+  <h2>The traps</h2>
+  <ol>
+    <li><strong>The error says <span class="mono">ActionFailed</span>, not what failed.</strong> “An action failed. No dependent actions succeeded” is what a failed scope reports. Open the scope and find the action inside it that failed first.</li>
+    <li><strong>Everything in the Try scope after the failure is skipped.</strong> That’s the point, but remember it when you test: later steps not running doesn’t mean they’re broken.</li>
+    <li><strong>Sensitive data in the error.</strong> Failed actions can carry the data they were sent. If an action handles a secret or personal details, turn on <strong>Secure inputs</strong> and <strong>Secure outputs</strong> in its settings, so the error doesn’t copy it into a log or an email.</li>
+    <li><strong>Forgetting to test it.</strong> Make something fail on purpose, such as a <strong>Get item</strong> with an ID that doesn’t exist, and check that <span class="mono">Catch</span> runs and says something useful.</li>
+  </ol>
+
+  <h2>Build the settings without typing them</h2>
+  <p>The <a href="tools/flow-error-handler.html">flow error handler generator</a> writes the run after settings, the error expression and a notification body for a Try and Catch pattern. It runs in your browser, and nothing you enter is sent anywhere.</p>
+
+  <h2>Useful Microsoft Learn pages</h2>
+  <ul>
+    <li><a href="https://learn.microsoft.com/power-automate/guidance/coding-guidelines/error-handling" target="_blank" rel="noopener">Use robust error handling</a></li>
+    <li><a href="https://learn.microsoft.com/power-automate/scopes" target="_blank" rel="noopener">Use scopes to organize actions in cloud flows</a></li>
+    <li><a href="https://learn.microsoft.com/azure/logic-apps/error-exception-handling" target="_blank" rel="noopener">Handle workflow errors and exceptions (the result() function, with Filter array)</a></li>
+    <li><a href="https://learn.microsoft.com/power-automate/troubleshoot-flow-errors" target="_blank" rel="noopener">Troubleshoot cloud flow errors</a></li>
+    <li><a href="https://learn.microsoft.com/power-automate/error-reference" target="_blank" rel="noopener">Cloud flow error code reference</a></li>
+    <li><a href="https://learn.microsoft.com/training/modules/error-handling/" target="_blank" rel="noopener">Training: best practices for error handling in Power Automate flows</a></li>
+  </ul>
+
+  <p class="post-contact">Working through something like this and want a second pair of eyes? <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">Message me on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+
+  <a href="/" class="back">&larr; Back to FlowNarrate</a>
+</article>
+</main>
+
+
+<footer>
+  <div><a href="/" style="color:inherit;">flownarrate.com</a> &middot; &copy; <span id="copyright-year"></span></div>
+  <div class="footer-links"><a href="privacy.html" style="color:inherit;">Privacy</a> <a href="feed.xml" style="color:inherit;">RSS</a> <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener" style="color:inherit;">LinkedIn</a> <span>AB-100 Certified</span> <span>Microsoft Certified Trainer</span></div>
+</footer>
+
+<script>
+  function copyBlock(sourceId, statusId){
+    const text = document.getElementById(sourceId).textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      document.getElementById(statusId).textContent = 'Copied to clipboard';
+    }).catch(() => {
+      document.getElementById(statusId).textContent = 'Copy failed, select the text manually';
+    });
+  }
+
+  function currentTheme(){
+    var attr = document.documentElement.getAttribute("data-theme");
+    if (attr) return attr;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  function syncThemeButton(){
+    var btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+    var theme = currentTheme();
+    btn.textContent = theme === "dark" ? "Light" : "Dark";
+  }
+
+  function toggleTheme(){
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("flownarrate-theme", next); } catch(e) { /* ignore */ }
+    syncThemeButton();
+  }
+
+  function toggleNav(){
+    var links = document.getElementById('nav-links');
+    var btn = document.getElementById('nav-toggle');
+    var isOpen = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+
+  document.querySelectorAll('#nav-links a').forEach(function(link){
+    link.addEventListener('click', function(){
+      var links = document.getElementById('nav-links');
+      var btn = document.getElementById('nav-toggle');
+      links.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  var yearEl = document.getElementById('copyright-year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  syncThemeButton();
+</script>
+</body>
+</html>
