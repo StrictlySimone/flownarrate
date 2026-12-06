@@ -2,6 +2,10 @@
 
 Newest first. Repo-only: listed in `_config.yml` `exclude`, so it is never published.
 
+## 2026-12-06: ending changed, rejected ideas removed
+
+Simone's note: the ending repeated the name (`flow·narrate` and `flownarrate.com` underneath), and the QR code is not needed yet. Changed: no domain line and no QR. After `flow·narrate` finishes, `.com` appears right after it in the soft ink colour, so the wordmark completes the address (`flow·narrate.com`). The whole line is centred. Ideas 1, 9 and 12 were rejected and deleted; the nine kept ideas were re-rendered (5.2s each, 36 video files plus the overview sheet in `assets/video/logo/ideas/`). The old versions with the QR are in git history. The QR files (`assets/video/logo/flownarrate-qr.svg` and `.png`) stay for later use, and the renderer still holds the QR matrix.
+
 ## 2026-12-05 (later): twelve idea animations
 
 Simone asked for at least ten ideas, built, with no faces. Rules she set: each must say `flownarrate.com`, and something must flow and something must narrate.
