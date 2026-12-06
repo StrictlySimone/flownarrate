@@ -458,7 +458,7 @@ function updateErrorHandler(){
   const runAfter = { runAfter: { [scope]: statuses.length ? statuses : ['Failed'] } };
   document.getElementById('eh-runafter').textContent = JSON.stringify(runAfter, null, 2);
 
-  const errorExpr = `coalesce(result('${scope}')[0]?['error']?['message'], 'Unknown error in ${scope}')`;
+  const errorExpr = `coalesce(first(body('Filter_array'))?['error']?['message'], 'Unknown error in ${scope}')`;
   document.getElementById('eh-error').textContent = errorExpr;
 
   const message = `The flow failed in "${scope}".\\n\\nError: @{${errorExpr}}\\nRun: @{workflow()?['run']?['name']}`;

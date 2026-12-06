@@ -6,7 +6,15 @@
     <atom:link href="https://www.flownarrate.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Automation, AI agents and business systems explained in plain English: the reasoning behind each step, not just the steps.</description>
     <language>en-gb</language>
-    <lastBuildDate>Thu, 03 Dec 2026 10:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 11:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Try and catch in Power Automate: handle errors with scopes and run after</title>
+      <link>https://www.flownarrate.com/power-automate-try-catch-error-handling.html</link>
+      <guid isPermaLink="true">https://www.flownarrate.com/power-automate-try-catch-error-handling.html</guid>
+      <pubDate>Thu, 03 Dec 2026 11:00:00 +0000</pubDate>
+      <category>System Explainer</category>
+      <description>Build try, catch and finally with scopes and Configure run after, read the real error with result(), and avoid the traps.</description>
+    </item>
     <item>
       <title>OData filter queries in Power Automate: a cheat sheet with examples</title>
       <link>https://www.flownarrate.com/odata-filter-query-cheat-sheet.html</link>
