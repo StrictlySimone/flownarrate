@@ -38,7 +38,7 @@
   "url": "https://www.flownarrate.com/odata-filter-query-cheat-sheet.html",
   "mainEntityOfPage": "https://www.flownarrate.com/odata-filter-query-cheat-sheet.html",
   "datePublished": "2026-12-03",
-  "dateModified": "2026-12-03",
+  "dateModified": "2026-12-05",
   "image": "https://www.flownarrate.com/images/og-card.png",
   "inLanguage": "en-GB",
   "author": {
@@ -397,6 +397,7 @@
   <h2>How a filter works</h2>
   <p>Each condition is a column, an operator and a value. Dataverse checks every row against your expression and returns only the rows where it’s true. A row isn’t returned if the expression is false, or if the result is null, or if you don’t have read access to it.</p>
   <pre class="code-block" tabindex="0">statuscode eq 1</pre>
+  <p>If you’d rather not write the syntax by hand, the <a href="tools/odata-filter-query-builder.html">OData filter query builder</a> turns simple rows into a filter you can paste in.</p>
   <p>In the Dataverse List rows action, type only the expression. Microsoft is explicit that filter expressions can’t contain <span class="mono">$filter=</span>, because that only applies when you call the API directly.</p>
 
   <h2>Comparing values</h2>
@@ -444,6 +445,7 @@ not contains(name,'sample')
       </tbody>
     </table>
   </div>
+  <p>To show a date in a readable format afterwards, see <a href="power-automate-formatdatetime.html">formatDateTime in Power Automate</a>.</p>
   <p>Write <span class="mono">null</span> without quotes. In quotes it means the word “null”.</p>
 
   <h2>The mistakes that return nothing, or an error</h2>

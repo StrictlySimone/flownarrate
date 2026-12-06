@@ -38,7 +38,7 @@
   "url": "https://www.flownarrate.com/power-automate-formatdatetime.html",
   "mainEntityOfPage": "https://www.flownarrate.com/power-automate-formatdatetime.html",
   "datePublished": "2026-12-03",
-  "dateModified": "2026-12-03",
+  "dateModified": "2026-12-05",
   "image": "https://www.flownarrate.com/images/og-card.png",
   "inLanguage": "en-GB",
   "author": {
@@ -392,7 +392,7 @@
   <div class="meta">System Explainer · <time datetime="2026-12-03">3 Dec 2026</time></div>
   <h1>formatDateTime in Power Automate: formats, examples and the mistakes to avoid</h1>
 
-  <p>formatDateTime turns a timestamp into text you can read. It’s one of the first expressions most people reach for, and the one most likely to give you a date that looks right and is wrong. This guide covers the format strings you’ll use most, then the mistakes behind nearly every “why is my date wrong?” moment. It follows Microsoft’s documentation, linked at the end.</p>
+  <p>formatDateTime turns a timestamp into text you can read. It’s one of the first expressions most people reach for, and the one most likely to give you a date that looks right and is wrong. This guide covers the format strings you’ll use most, then the mistakes behind nearly every “why is my date wrong?” moment. It follows Microsoft’s documentation, linked at the end. To skip the typing, the <a href="tools/formatdatetime-generator.html">formatDateTime generator</a> builds the expression for you.</p>
 
   <h2>What formatDateTime needs</h2>
   <p>The function takes two things: the <strong>timestamp</strong> you want to format and a <strong>format string</strong> that says how to show it. You can add a locale as a third value, which is useful for day and month names in another language.</p>
@@ -437,7 +437,7 @@ formatDateTime(triggerBody()?['date'], 'MM/dd/yyyy')</pre>
   </ol>
   <pre class="code-block" tabindex="0">formatDateTime(convertTimeZone(utcNow(), 'UTC', 'GMT Standard Time'), 'dd/MM/yyyy HH:mm')
 formatDateTime(parseDateTime('14/08/2026', 'en-GB'), 'yyyy-MM-dd')</pre>
-  <p>The first shows the current UK time (GMT Standard Time is the Windows name for UK time, including summer time). The second reads a UK-style date and writes it as <span class="mono">2026-08-14</span>. Microsoft’s own time zone example uses the same pattern with Eastern Standard Time.</p>
+  <p>The first shows the current UK time (GMT Standard Time is the Windows name for UK time, including summer time). The second reads a UK-style date and writes it as <span class="mono">2026-08-14</span>. Microsoft’s own time zone example uses the same pattern with Eastern Standard Time. To filter rows by a date rather than display one, see the <a href="odata-filter-query-cheat-sheet.html">OData filter query cheat sheet</a>.</p>
 
   <h2>A few recipes</h2>
   <div class="table-wrap" tabindex="0" role="region" aria-label="Common formatDateTime recipes">

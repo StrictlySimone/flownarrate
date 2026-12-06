@@ -140,7 +140,7 @@
     <div class="expr-field">
       <label for="filter-target">Output for</label>
       <select id="filter-target" onchange="updateFilterOutput()">
-        <option value="powerfx">Power Fx (Filter formula in an app)</option>
+        <option value="powerfx">Power Fx Filter formula</option>
         <option value="trigger">Power Automate trigger condition</option>
       </select>
     </div>
@@ -153,8 +153,8 @@
     <div class="expr-field">
       <label for="filter-logic">Combine conditions with</label>
       <select id="filter-logic" onchange="updateFilterOutput()">
-        <option value="And">AND: every condition must be true</option>
-        <option value="Or">OR: any condition can be true</option>
+        <option value="And">AND: all must match</option>
+        <option value="Or">OR: any can match</option>
       </select>
     </div>
 
