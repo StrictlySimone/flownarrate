@@ -81,3 +81,5 @@ Also answered: what the name means to someone who knows nothing about the site, 
 
 **HyperFrames and Remotion installed and tested (2026-12-06)**
 - Installed into `.claude/skills/`: `hyperframes`, `hyperframes-cli`, `media-use` and `remotion-best-practices`. Test renders worked here (HyperFrames about 11s, Remotion about 23s for 3s of 1080x1920). Assessment and the telemetry warning are in `.claude/skills/flownarrate-video/SKILL.md`. Recommendation: HyperFrames.
+
+**Voices note (2026-12-06):** explained how Peter Griffin and South Park style voices are made (voice cloning) and why not to use them; researched commercial-use terms for text-to-speech. Saved in `.claude/skills/flownarrate-video/SKILL.md` under "Voices". Rule stays: no synthetic voice unless Simone changes it.

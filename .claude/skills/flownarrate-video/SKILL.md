@@ -24,3 +24,11 @@ The redone videos had lots of overlaps and did not quite make sense. Before send
 3. **Captions.** Clear of characters and stickers, three lines at most, bottom area free of anything important.
 4. **Check the delivered file**, not the source: decode it, take frames from it, check length and sound level.
 5. Say plainly what was not checked (for example, that the sound was not heard).
+
+## Voices (researched 6 Dec 2026; check current terms before relying on any of this)
+- Current rule: no synthetic voice. Simone records her own voice (`voiceover-script.md`, then `add-voiceover.sh` in the planning repo's videos folder). Changing the rule is her call.
+- Do not use cloned voices of real people or cartoon characters (Peter Griffin, South Park and similar). Those tutorials use voice cloning of copyrighted characters and actors; it risks takedowns, platform action and legal trouble, and does not fit a professional site.
+- If she ever reconsiders: use a paid plan whose terms say commercial use is allowed, a stock voice (not a clone), keep the terms and receipt, and say in the description that the voice is AI.
+- ElevenLabs (from its help centre): the free plan has no commercial licence and needs credit to "elevenlabs.io" or "11.ai" in the title; audio made during a paid subscription can be used commercially subject to its service terms; its music tool has separate terms that also bar free-plan commercial use. Murf says its paid plans include commercial rights including YouTube (its own claim). Microsoft Azure, Google Cloud and Amazon Polly were not checked.
+- YouTube allows and can monetise AI narration; its concern is mass-produced, repetitive or template uploads. Sponsored or paid work counts as commercial use for most licences.
+- HyperFrames `media-use` can make voiceover, some of it through a HeyGen account that may cost money. Ask first.
