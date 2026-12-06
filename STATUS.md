@@ -9,7 +9,7 @@ Last updated: 2026-12-05. Repo-only (excluded from the published site).
 
 ## On the branch, not merged
 Branch `ccr-8cf3223e-cqjyaj`. Nothing below is linked from any page.
-- `assets/video/logo/`: Flow, Narrate and Karaoke wordmark animations, `flownarrate-qr.svg` and `.png`, and `ideas/` with nine more animations (2 to 8, 10 and 11; all end on `flow·narrate.com`, no QR for now).
+- `assets/video/logo/`: Flow, Narrate and Karaoke wordmark animations, `flownarrate-qr.svg` and `.png`, and `ideas/` with fifteen more animations (2 to 8, 10, 11 and the liquid set 13 to 18; all end on `flow·narrate.com`, no QR for now).
 - `scripts/logo/`: source to rebuild them.
 - `WORKLOG.md`, `STATUS.md` and the `_config.yml` exclude lines.
 
@@ -17,7 +17,7 @@ Merging needs Simone to confirm and name flownarrate.com.
 
 ## Waiting on Simone
 0. Rejected 2026-12-05 and deleted: ideas 1, 9 and 12. Direction: liquid carries the flow, so the next round should use liquid. Ending: `.com` after the wordmark, no QR yet.
-1. Pick favourites (or ask for changes) from the three wordmark animations and the nine in `ideas/`. No faces (photo or cartoon): decided 2026-12-05.
+1. Pick favourites (or ask for changes) from the three wordmark animations and the fifteen in `ideas/` (13 to 18 are the liquid ones). No faces (photo or cartoon): decided 2026-12-05.
 2. Trade mark: decide whether to run a search and file (UK first). See `WORKLOG.md`.
 3. Which editor she uses, in case WebM with transparency does not import. A ProRes or PNG-sequence export can be added.
 4. Sound: none yet. A short sting could be added.
@@ -36,6 +36,6 @@ Merging needs Simone to confirm and name flownarrate.com.
 Needs Node with Playwright, ffmpeg, and for the QR the Python package `segno`.
 1. `cd scripts/logo`, then render frames (step 3) into `f-<concept>-<theme>/`.
 2. Encode with ffmpeg: MP4 `-c:v libx264 -pix_fmt yuv420p -crf 14`, transparent WebM `-c:v libvpx-vp9 -pix_fmt yuva420p -b:v 0 -crf 24 -auto-alt-ref 0` (use the `forlight` and `fordark` frames).
-3. Wordmark concepts: `node render-wordmark.js A,B,C light,dark,forlight,fordark all`. Idea animations: `node render-ideas.js S1,S2 light,dark,forlight,fordark all` (frames go to `i-<scene>-<theme>/`, encode as above).
+3. Wordmark concepts: `node render-wordmark.js A,B,C light,dark,forlight,fordark all`. Liquid set: `node render-liquid.js S1,S2 light,dark,forlight,fordark all` (frames go to `frames/l-<scene>-<theme>/`; delete afterwards). Idea animations: `node render-ideas.js S1,S2 light,dark,forlight,fordark all` (frames go to `i-<scene>-<theme>/`, encode as above).
 4. QR: `segno.make('https://www.flownarrate.com/', error='h')`, saved with border 4, dark `#16161D`, light `#F6F5F1`.
 Delete the `f-*` and `i-*` frame folders afterwards. The QR matrix is embedded in `ideas.htm`.

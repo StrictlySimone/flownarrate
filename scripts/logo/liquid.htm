@@ -1,0 +1,110 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'JB';font-weight:400 600;src:url(jetbrains-mono-latin.woff2) format('woff2');}
+html,body{margin:0;background:transparent}canvas{display:block}
+</style></head><body><svg width="0" height="0" style="position:absolute"><filter id="goo" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/></filter></svg><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Twelve original wordmark animations. Every one ends on flow·narrate, flownarrate.com and a QR code.
+const W=1920,H=1080,F=120,ctx=document.getElementById('c').getContext('2d');
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t;
+const eo=x=>1-Math.pow(1-x,3),ei=x=>x*x*x,eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const TXT='flow·narrate',DOM='flownarrate.com',T=5.2,TT={};for(let i=1;i<=12;i++)TT['S'+i]=T;
+const TH={light:{bg:'#F6F5F1',ink:'#16161D',soft:'#4A4A55',plum:'#A01A7D',ok:'#1F7A4D',warn:'#B54708',tile:'#FFFFFF',qrTile:'#F6F5F1',qr:'#16161D',cream:'#F1DDE9',frame:'#9A3A2A'},
+ dark:{bg:'#141418',ink:'#EEEDE8',soft:'#B4B2BD',plum:'#E58AC8',ok:'#6CC495',warn:'#F0A35E',tile:'#1E1E26',qrTile:'#F6F5F1',qr:'#16161D',cream:'#F1DDE9',frame:'#D9695A'}};
+TH.forlight={...TH.light,bg:null};TH.fordark={...TH.dark,bg:null};
+let M,QR,X0=330,L={};
+async function init(){await document.fonts.load('600 120px JB');await document.fonts.load('500 40px JB');ctx.font='600 '+F+'px JB';
+ const a=ctx.measureText('M').width,d=ctx.measureText('·');
+ M={a,r:(d.actualBoundingBoxLeft+d.actualBoundingBoxRight)/2,base:560};M.cyDot=M.base-(d.actualBoundingBoxAscent-d.actualBoundingBoxDescent)/2;
+ X0=(W-16*a)/2;M.cx=i=>X0+a*(i+.5);M.DX=M.cx(4);M.W=a*12;M.mid=X0+a*6;M.xh=ctx.measureText('x').actualBoundingBoxAscent;
+ QR=[[1,1,1,1,1,1,1,0,0,0,0,1,1,1,1,0,1,1,1,1,1,0,1,0,1,0,1,1,1,1,1,1,1],[1,0,0,0,0,0,1,0,0,1,0,1,1,0,0,0,0,1,0,0,1,1,1,0,1,0,1,0,0,0,0,0,1],[1,0,1,1,1,0,1,0,1,1,1,1,0,0,1,1,1,0,1,1,1,1,0,1,1,0,1,0,1,1,1,0,1],[1,0,1,1,1,0,1,0,1,0,0,0,0,0,1,1,0,1,0,1,0,1,0,1,1,0,1,0,1,1,1,0,1],[1,0,1,1,1,0,1,0,0,1,1,0,1,0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,1,1,1,0,1],[1,0,0,0,0,0,1,0,0,0,1,1,0,1,1,1,0,1,0,0,0,1,0,0,1,0,1,0,0,0,0,0,1],[1,1,1,1,1,1,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1],[0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0],[0,0,0,1,1,0,1,1,0,0,0,0,1,0,0,1,1,0,1,0,1,0,0,1,1,0,0,0,0,1,1,0,0],[0,0,0,1,0,1,0,0,1,0,0,1,1,1,1,0,0,1,1,1,1,0,1,1,1,1,0,1,1,0,1,1,0],[1,0,1,0,0,0,1,1,1,1,1,0,1,0,0,1,1,1,1,1,0,1,0,1,0,1,0,1,0,0,1,1,1],[1,1,0,1,1,1,0,1,0,0,1,0,0,0,1,1,1,1,0,0,1,0,0,1,0,0,1,1,1,0,1,1,1],[0,1,1,1,0,0,1,1,0,1,0,1,0,1,1,0,0,1,1,0,1,1,1,1,1,0,1,1,1,0,0,0,1],[1,1,0,1,1,0,0,1,0,1,0,0,0,0,1,0,1,0,1,0,1,1,1,1,0,1,0,0,0,1,0,1,0],[1,0,0,0,0,0,1,1,1,1,0,1,1,1,0,0,0,0,0,0,1,0,0,0,1,1,0,1,1,1,1,0,0],[1,1,1,1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,1,0,0,0,0,0,1,1,0,1,0,1,0,1],[1,0,0,1,0,0,1,1,0,1,0,1,0,0,0,1,0,0,0,0,1,0,0,0,0,1,1,1,1,1,0,1,0],[0,1,1,1,1,0,0,0,0,1,1,0,1,0,0,1,1,1,0,1,1,0,1,0,1,1,1,1,1,1,0,0,1],[0,0,1,1,0,1,1,1,0,0,1,1,0,1,0,0,1,0,0,0,0,0,0,1,0,0,0,1,0,1,1,0,1],[0,1,1,1,1,1,0,0,1,0,1,1,1,1,1,1,0,0,1,1,1,0,1,1,1,1,0,0,0,1,1,0,0],[1,0,1,0,0,0,1,0,1,1,0,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1,1,0,1,0,0,1],[1,0,1,1,0,1,0,0,0,1,1,1,0,0,1,0,0,0,0,1,1,0,1,0,1,0,1,0,1,1,1,0,0],[1,0,0,0,0,1,1,1,1,0,0,0,1,1,1,1,0,1,0,0,0,0,0,1,0,0,1,0,1,0,0,1,1],[1,0,1,1,1,1,0,0,1,0,1,0,0,1,1,0,1,1,0,0,1,0,0,1,1,0,0,1,1,0,1,0,1],[1,1,0,1,1,1,1,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,1,1,1,1,1,1,0,0,0,0],[0,0,0,0,0,0,0,0,1,1,0,1,0,0,1,0,0,1,1,1,1,1,0,0,1,0,0,0,1,0,1,0,0],[1,1,1,1,1,1,1,0,1,1,0,1,0,0,0,1,1,0,0,1,0,0,0,1,1,0,1,0,1,0,0,0,0],[1,0,0,0,0,0,1,0,0,1,0,1,0,1,1,0,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,0],[1,0,1,1,1,0,1,0,1,0,1,0,1,0,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,0,0,1,0],[1,0,1,1,1,0,1,0,1,0,0,1,0,1,0,0,0,1,0,1,1,1,1,1,1,1,0,1,0,0,0,1,0],[1,0,1,1,1,0,1,0,0,1,0,1,1,1,1,0,1,1,0,0,1,0,1,0,1,0,0,0,1,0,0,1,1],[1,0,0,0,0,0,1,0,0,1,1,0,0,0,0,1,0,0,1,1,0,0,1,0,0,0,1,0,0,0,1,1,1],[1,1,1,1,1,1,1,0,0,1,0,1,1,0,1,0,1,0,1,1,0,0,0,1,1,1,1,0,1,0,1,0,0]];}
+const dot=(x,y,r,c,al=1,sx=1,sy=1)=>{ctx.save();ctx.globalAlpha*=al;ctx.fillStyle=c;ctx.translate(x,y);ctx.scale(sx,sy);ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();ctx.restore()};
+const ring=(x,y,r,c,al,lw)=>{ctx.save();ctx.globalAlpha*=al;ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();ctx.restore()};
+function Ltr(i,C,u,dy=0,sc=1){if(i===4||u<=0)return;ctx.save();ctx.globalAlpha=u;ctx.fillStyle=C.ink;ctx.font='600 '+F+'px JB';ctx.textAlign='center';ctx.translate(M.cx(i),M.base+dy);ctx.scale(sc,sc);ctx.fillText(TXT[i],0,0);ctx.restore()}
+function reveal(t,C,times,dur=.28,rise=18){for(let i=0;i<12;i++){if(i===4)continue;const u=eo(cl((t-times[i])/dur));Ltr(i,C,u,(1-u)*rise)}}
+const mix=(c1,c2,t)=>{const p=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));const a=p(c1),b=p(c2);return '#'+a.map((v,i)=>Math.round(lerp(v,b[i],t)).toString(16).padStart(2,'0')).join('')};
+function rrect(x,y,w,h,r,fill,stroke,lw,al=1){ctx.save();ctx.globalAlpha*=al;ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke()}ctx.restore()}
+function line(x1,y1,x2,y2,c,lw,al=1,cap='round'){ctx.save();ctx.globalAlpha*=al;ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.lineCap=cap;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore()}
+const finalDot=(C,al=1)=>dot(M.DX,M.cyDot,M.r,C.plum,al);
+
+// shared ending: .com completes the address after flow·narrate
+function ending(t,C){const ch=['.','c','o','m'];
+ for(let k=0;k<4;k++){const u=eo(cl((t-(3.95+.1*k))/.3));if(u<=0)continue;ctx.save();ctx.globalAlpha=u;ctx.fillStyle=C.soft;ctx.font='600 '+F+'px JB';ctx.textAlign='center';ctx.fillText(ch[k],M.cx(12+k),M.base+(1-u)*16);ctx.restore()}}
+
+
+// ---- liquid helpers
+const OA=document.createElement('canvas');OA.width=W;OA.height=H;const oa=OA.getContext('2d');
+const OB=document.createElement('canvas');OB.width=W;OB.height=H;const ob=OB.getContext('2d');
+function goo(fn,color,al=1){oa.clearRect(0,0,W,H);oa.fillStyle=color;fn(oa);ctx.save();ctx.globalAlpha*=al;ctx.filter='url(#goo)';ctx.drawImage(OA,0,0);ctx.restore()}
+const circ=(g,x,y,r)=>{if(r<=0)return;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+function letters(g,color,al=1){g.fillStyle=color;g.font='600 '+F+'px JB';g.textAlign='center';g.globalAlpha=al;for(let i=0;i<12;i++){if(i===4)continue;g.fillText(TXT[i],M.cx(i),M.base)}g.globalAlpha=1}
+function masked(color,maskFn){ob.clearRect(0,0,W,H);ob.globalCompositeOperation='source-over';letters(ob,color);ob.globalCompositeOperation='destination-in';ob.fillStyle='#000';maskFn(ob);ob.globalCompositeOperation='source-over';ctx.drawImage(OB,0,0)}
+// stream of liquid circles from (x,y0) to (x,y1) with a gentle wobble
+function stream(g,x,y0,y1,r,t){const n=Math.max(2,Math.ceil((y1-y0)/9));for(let k=0;k<=n;k++){const y=y0+(y1-y0)*k/n;circ(g,x+Math.sin(y*.03+t*9)*3.5,y,r)}}
+
+// ---- 1. Ink pour: a stream of plum ink pours in, pools, then settles into the dot
+function L1(t,C){const DX=M.DX,DY=M.cyDot;
+ const head=t<1?lerp(-40,DY,Math.pow(cl((t-.3)/.7),1.6)):DY;
+ const tail=t<2?-40:lerp(-40,DY,Math.pow(cl((t-2.0)/.5),2));
+ const feed=t<2.5;
+ const rb=t<1?0:(t<2.5?lerp(12,52,eo(cl((t-1)/1.0))):lerp(52,M.r,eio(cl((t-2.5)/.7))));
+ const sr=t<2?18:lerp(18,6,cl((t-2)/.5));
+ if(t>.3){goo(g=>{if(t<2.55&&tail<head)stream(g,DX,tail,head,sr,t);circ(g,DX,DY,rb)},C.plum)}
+ if(t>=1&&t<1.9){const u=(t-1)/.9;ring(DX,DY,40+u*70,C.plum,(1-u)*.5,4)}
+ if(t>=2.5){const u=(t-2.5)/.8;if(u<1)ring(DX,DY,M.r+u*110,C.plum,(1-u)*.6,5)}
+ const times=[];for(let i=0;i<12;i++)times[i]=2.55+Math.abs(M.cx(i)-DX)/700;reveal(t,C,times,.3,12);
+}
+// ---- 2. Rising liquid: plum liquid fills the letters, then drains to ink
+function L2(t,C){const lvTop=M.base-105,lvBot=M.base+16;
+ const ghost=eo(cl((t-.2)/.4));ob.clearRect(0,0,W,H);ctx.save();letters(ctx,C.ink,ghost*.16*(1-eio(cl((t-2.7)/.5))));ctx.restore();
+ const lv=lerp(lvBot,lvTop,eio(cl((t-.5)/1.9))),amp=9*(1-eio(cl((t-2.1)/.5)));
+ const col=mix(C.plum,C.ink,eio(cl((t-2.5)/.8)));
+ if(t>.5){masked(col,g=>{g.beginPath();g.moveTo(X0-30,lvBot+40);for(let x=X0-30;x<=X0+M.W+30;x+=8)g.lineTo(x,lv+amp*Math.sin(x/46+t*7));g.lineTo(X0+M.W+30,lvBot+40);g.closePath();g.fill()})}
+ const du=back(cl((t-2.2)/.4));if(du>0)dot(M.DX,M.cyDot,M.r*du,C.plum);
+ if(t>2.2&&t<2.9){const u=(t-2.2)/.7;ring(M.DX,M.cyDot,M.r+u*60,C.plum,(1-u)*.6,4)}
+}
+// ---- 3. Drop into water: a drop lands, ripples lift the letters, a droplet jumps up as the dot
+function L3(t,C){const ys=M.base+36,DX=M.DX,DY=M.cyDot,tI=1.0,v=560;
+ const disp=x=>{const d=Math.abs(x-DX),el=t-tI;if(el<=0||d>v*el)return 0;return 24*Math.exp(-d/520)*Math.exp(-el*.9)*Math.sin((d-v*el)/34)};
+ ctx.save();ctx.beginPath();ctx.moveTo(0,H);for(let x=0;x<=W;x+=8)ctx.lineTo(x,ys+disp(x));ctx.lineTo(W,H);ctx.closePath();ctx.fillStyle=C.plum;ctx.globalAlpha=.1;ctx.fill();ctx.restore();
+ ctx.save();ctx.strokeStyle=C.plum;ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();for(let x=0;x<=W;x+=8){const y=ys+disp(x);x?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();ctx.restore();
+ const times=[];for(let i=0;i<12;i++)times[i]=tI+Math.abs(M.cx(i)-DX)/v;
+ for(let i=0;i<12;i++){if(i===4)continue;const u=eo(cl((t-times[i])/.4));Ltr(i,C,u,(1-u)*26+(u<1?0:0))}
+ if(t<tI){const y=lerp(-60,ys-18,Math.pow(cl((t-.3)/.7),1.8));const st=1+.5*cl((t-.3)/.7);ctx.save();ctx.translate(DX,y);ctx.scale(1/Math.sqrt(st),st);ctx.fillStyle=C.plum;ctx.beginPath();ctx.arc(0,0,24,0,7);ctx.fill();ctx.restore()}
+ else{const u=cl((t-tI-.12)/.55);if(t>tI+.12){const y=lerp(ys,DY,eo(u));dot(DX,y,lerp(14,M.r,eio(u)),C.plum)}if(t>tI&&t<tI+.5){const q=(t-tI)/.5;ring(DX,ys,18+q*70,C.plum,(1-q)*.7,5)}}
+}
+// ---- 4. Pouring into letters: liquid pours across the word and drains to ink behind it
+function L4(t,C){const DY=M.cyDot,x1=X0+M.W+30,xf=lerp(X0-40,x1,eio(cl((t-.5)/2.4))),xi=lerp(X0-320,x1+60,eio(cl((t-.9)/2.6)));
+ const wav=(x,t)=>6*Math.sin(x/30+t*8);
+ if(t>.5){masked(C.plum,g=>{g.beginPath();g.rect(0,0,xf,H);g.fill()});masked(C.ink,g=>{g.beginPath();g.rect(0,0,xi,H);g.fill()})}
+ const du=back(cl((t-(.5+2.4*eio(0)))/.4));let dt=3;for(let s=.5;s<=3;s+=.01){if(lerp(X0-40,x1,eio(cl((s-.5)/2.4)))>=M.DX){dt=s;break}}
+ const du2=back(cl((t-dt)/.35));if(du2>0)dot(M.DX,DY,M.r*du2,C.plum);
+ const on=t<3.0,tail=t<2.9?-40:lerp(-40,M.base-100,Math.pow(cl((t-2.9)/.3),2));
+ if(t>.5&&t<3.25)goo(g=>{stream(g,xf,tail,M.base-95,13,t);circ(g,xf,M.base-95,18)},C.plum);
+}
+// ---- 5. Wave: a liquid snake carries the letters across and ends as the dot
+function L5(t,C){const DX=M.DX,DY=M.cyDot,x1=X0+M.W+70;
+ const hx=lerp(-80,x1,eio(cl((t-.3)/2.6)));const amp=110*(1-eio(cl((t-1.9)/1.1)));
+ const yf=(x,tt)=>DY+amp*Math.sin(x/120-tt*3);
+ const times=[];for(let i=0;i<12;i++){let tt=3.2;for(let s=.3;s<=2.9;s+=.01){if(lerp(-80,x1,eio(cl((s-.3)/2.6)))>=M.cx(i)-30){tt=s;break}}times[i]=tt}
+ reveal(t,C,times,.3,18);
+ const conv=eio(cl((t-3.0)/.6)),N=28;
+ goo(g=>{for(let k=0;k<N;k++){const bx=hx-k*30;let x=bx,y=yf(bx,t),r=lerp(32,11,k/N);
+   x=lerp(x,DX,conv);y=lerp(y,DY,conv);r=lerp(r,M.r*.55,conv);if(t<3.6)circ(g,x,y,r)}
+  if(t>=3.6)circ(g,DX,DY,M.r)},C.plum);
+ if(t>=3.0&&t<3.6){const u=(t-3.0)/.6;ring(DX,DY,M.r+u*70,C.plum,(1-u)*.5,4)}
+}
+// ---- 6. Liquid dot: a droplet splits and merges as the words are spoken
+function L6(t,C){const DX=M.DX,DY=M.cyDot,beats=[.7,1.3,1.9,2.5];
+ const grow=back(cl((t-.3)/.4));let sp=0,bp=0;for(const b of beats){if(t>=b&&t<b+.6){const u=(t-b)/.6;sp=Math.max(sp,Math.sin(Math.PI*u));bp=Math.max(bp,Math.sin(Math.PI*u))}}
+ const R=lerp(0,34,grow)*(1+.25*bp);
+ if(t>.3&&t<3.0)goo(g=>{circ(g,DX,DY,R*(1-.1*sp));for(const sd of [-1,1]){circ(g,DX+sd*sp*190,DY,R*.62*Math.min(1,sp*2.5));circ(g,DX+sd*sp*105,DY-sp*22,R*.42*Math.min(1,sp*2.5))}},C.plum);
+ const sh=eio(cl((t-3.0)/.6));if(t>=3.0&&t<3.7){goo(g=>circ(g,DX,DY,lerp(34,M.r+3,sh)),C.plum)}if(t>=3.7)dot(DX,DY,M.r,C.plum)
+ const times=[];for(let i=0;i<12;i++)times[i]=.8+Math.abs(M.cx(i)-DX)/440;reveal(t,C,times,.3,12);
+ for(const b of beats){if(t>b&&t<b+.6){const u=(t-b)/.6;ring(DX,DY,30+u*160,C.plum,(1-u)*.4,4)}}
+}
+const SC=[L1,L2,L3,L4,L5,L6];
+function draw(c,t,theme){const C=TH[theme];ctx.clearRect(0,0,W,H);if(C.bg){ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H)}
+ ctx.save();SC[+c.slice(1)-1](t,C);ctx.restore();ending(t,C)}
+window.ready=init();window.draw=draw;window.TT=TT;
+</script></body></html>

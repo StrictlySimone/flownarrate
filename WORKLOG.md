@@ -53,3 +53,8 @@ Also answered: what the name means to someone who knows nothing about the site, 
 - No bookings, TikTok or Instagram wording anywhere (see `CLAUDE.md`).
 
 **Source for the logos.** `scripts/logo/` holds the page that draws each animation and the Playwright script that renders frames. See `STATUS.md` for how to rebuild.
+
+**Liquid animations (2026-12-06, on branch, not merged)**
+- Built the six liquid ideas as 13 to 18: ink pour, rising liquid, drop into water, pouring into letters, wave line, liquid dot. Goo filter (blur plus alpha threshold) makes the plum liquid merge. Each runs 5.2s, ends on `flow·narrate.com` (the `.com` fades in after the wordmark), no QR and no repeated domain line.
+- Files in `assets/video/logo/ideas/`: light and dark MP4, transparent WebM for light and dark footage, plus `flownarrate-ideas-liquid-overview.png`. Source: `scripts/logo/liquid.htm` and `render-liquid.js`.
+- Fixed before rendering: the liquid dot in 18 settled larger than the wordmark dot; it now lands at the exact size.
