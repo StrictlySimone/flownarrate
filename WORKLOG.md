@@ -95,4 +95,3 @@ Also answered: what the name means to someone who knows nothing about the site, 
 
 **Logo sound (2026-12-06)**
 - Added `assets/video/logo/liquid-with-sound/` (ideas 13 to 18, light and dark MP4, quiet sound at -20 dB peak) and `scripts/logo/make-liquid-sfx.py`. Sound not heard; timings from motion analysis. Simone said the video sound effects were a bit loud, so these are deliberately quieter; check with her.
-- Simone mentioned "Jimmy never turned up": unclear what this refers to; ask next time.
