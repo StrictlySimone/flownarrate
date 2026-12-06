@@ -68,3 +68,9 @@ Also answered: what the name means to someone who knows nothing about the site, 
 - Which of the six liquid animations (`assets/video/logo/liquid/`) and the earlier ones she likes; possible tweaks: lighter water band in 15, smoother wave in 17.
 - The compare folder: `assets/video/compare/with-skill` vs `without-skill`. She meant a different skill (an HTML-based video one) used for her coffee shop and data videos, kept in a "videos" repo I could not find. Need the repo link or the skill name, then redo the explainer a third way in a new folder.
 - Still not merged to `main`: all logo work, compare videos, logs. Needs her confirmation naming flownarrate.com.
+
+**Where Simone's other videos are (read this first when she mentions videos)**
+- Her explainer videos (coffee shop = `dataverse-keys-explained`, hair salon = `duplicate-detection-explained`, `coalesce-explained`, and others) are NOT in this repo. They live in the private repo `StrictlySimone/planning`, branch `videos`, folder `flownarrate/videos/`. They are made with her own HTML toolkit (`_kit/`: `scene.html` drawn from a clock, rendered with Playwright and ffmpeg), vertical 1080x1920, dark and cartoony (`STYLE.md`). Attach the repo with `add_repo`, then `git fetch --depth=1 origin videos`.
+- When she says "the other skill" or "the HTML thing", she means that toolkit, not make-the-film.
+- 2026-12-06: built `flownarrate/videos/compare-duplicate-detection/` on the `videos` branch (`toolkit/` = her existing salon video, `skill/` = make-the-film remake). Waiting on which she prefers; if the skill one, redo the coffee shop video the same way.
+- She also asked for other popular video skills (searched with SearchSkills; see the chat).
