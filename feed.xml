@@ -6,7 +6,15 @@
     <atom:link href="https://www.flownarrate.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Automation, AI agents and business systems explained in plain English: the reasoning behind each step, not just the steps.</description>
     <language>en-gb</language>
-    <lastBuildDate>Thu, 03 Dec 2026 11:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Connection references and environment variables: one solution, different settings in each environment</title>
+      <link>https://www.flownarrate.com/connection-references-environment-variables.html</link>
+      <guid isPermaLink="true">https://www.flownarrate.com/connection-references-environment-variables.html</guid>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 +0000</pubDate>
+      <category>System Explainer</category>
+      <description>What a connection reference and an environment variable each hold, how import treats them, and how a deployment settings file fills them in for a pipeline.</description>
+    </item>
     <item>
       <title>Try and catch in Power Automate: handle errors with scopes and run after</title>
       <link>https://www.flownarrate.com/power-automate-try-catch-error-handling.html</link>
