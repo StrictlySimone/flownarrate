@@ -16,25 +16,25 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23311847%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27monospace%27 font-size=%2718%27 font-weight=%27700%27 fill=%27%23EC4067%27 text-anchor=%27middle%27%3Efn%3C/text%3E%3C/svg%3E">
 <title>DevOps access: who gets the keys, and for how long | FlowNarrate</title>
-<meta name="description" content="How people get into a Dataverse environment: four doors, Entra group teams, just-in-time admin roles with PIM, and a leaver test for your access.">
+<meta name="description" content="How people get into a Dataverse environment: four doors, Entra group teams, just-in-time admin roles with PIM, and a leaver task for your access.">
 <link rel="canonical" href="https://www.flownarrate.com/devops-people-access.html">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FlowNarrate">
 <meta property="og:title" content="The people side of DevOps: who gets the keys, and for how long">
-<meta property="og:description" content="How people get into a Dataverse environment: four doors, Entra group teams, just-in-time admin roles with PIM, and a leaver test for your access.">
+<meta property="og:description" content="How people get into a Dataverse environment: four doors, Entra group teams, just-in-time admin roles with PIM, and a leaver task for your access.">
 <meta property="og:url" content="https://www.flownarrate.com/devops-people-access.html">
 <meta property="og:image" content="https://www.flownarrate.com/images/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The people side of DevOps: who gets the keys, and for how long">
-<meta name="twitter:description" content="Four doors into a Dataverse environment, Entra group teams, just-in-time admin access and a leaver test for your key cupboard.">
+<meta name="twitter:description" content="Four doors into a Dataverse environment, Entra group teams, just-in-time admin access and a leaver task for your key cupboard.">
 <meta name="twitter:image" content="https://www.flownarrate.com/images/og-card.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "The people side of DevOps: who gets the keys, and for how long",
-  "description": "How people get into a Dataverse environment: four doors, Entra group teams, just-in-time admin roles with PIM, and a leaver test for your access.",
+  "description": "How people get into a Dataverse environment: four doors, Entra group teams, just-in-time admin roles with PIM, and a leaver task for your access.",
   "url": "https://www.flownarrate.com/devops-people-access.html",
   "mainEntityOfPage": "https://www.flownarrate.com/devops-people-access.html",
   "datePublished": "2026-12-08",
@@ -61,6 +61,26 @@
     "@type": "Blog",
     "@id": "https://www.flownarrate.com/blog.html",
     "name": "FlowNarrate"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@type": "VideoObject",
+  "name": "Who has the keys to your production environment?",
+  "description": "The people side of DevOps told as a hotel: four doors, group-based keys, keys that add up, just-in-time admin access and the leaver task.",
+  "thumbnailUrl": "https://www.flownarrate.com/assets/video/devops-people-access-explained-poster.jpg",
+  "contentUrl": "https://www.flownarrate.com/assets/video/devops-people-access-explained.mp4",
+  "uploadDate": "2026-12-10",
+  "duration": "PT1M43S",
+  "inLanguage": "en-GB",
+  "accessibilityFeature": [
+    "captions",
+    "transcript"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Simone Palmer-Thompson"
   }
 }
 </script>
@@ -381,6 +401,13 @@
   figure{margin:8px 0 32px;}
   figure img{display:block;max-width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;box-shadow:var(--shot-shadow);background:var(--shot-bg);}
   figcaption{font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-soft);margin-top:8px;}
+  .video-frame{margin:8px 0 12px;}
+  .video-frame video{display:block;width:100%;max-width:360px;height:auto;aspect-ratio:9/16;margin:0 auto;border:1px solid var(--rule);border-radius:8px;background:var(--paper);}
+  .video-note{font-size:0.95rem;color:var(--ink-soft);}
+  .transcript-line{margin-bottom:12px;}
+  details.transcript{margin:0 0 32px;}
+  details.transcript > summary{font-family:var(--font-mono);font-size:0.85rem;cursor:pointer;}
+  details.transcript > summary:focus-visible{outline:2px solid var(--succeeded);outline-offset:2px;}
   /* Touch targets: every control is at least 44px tall on any screen */
   .brand, nav ul li a, footer a{display:inline-flex;align-items:center;min-height:44px;}
   footer a{min-width:24px;justify-content:center;}
@@ -415,6 +442,47 @@
 
   <p>My earlier DevOps post was about the identities that aren’t people: the application user a pipeline signs in as. This one is about the identities that are. Picture the keys to your production environment as a key cupboard. In a lot of teams that cupboard has the same three problems: too many keys, nobody is sure who holds which, and one key labelled <span class="mono">System Administrator</span> that opens everything.</p>
   <p>This post is a tidy-up of that cupboard. It follows Microsoft’s documentation, linked at the end, and the same warning applies as before: these pages change, so check the current version in your tenant.</p>
+
+  <figure class="video-frame">
+    <video controls preload="metadata" playsinline poster="/assets/video/devops-people-access-explained-poster.jpg" aria-describedby="video-note">
+      <source src="/assets/video/devops-people-access-explained.mp4" type="video/mp4">
+      <p>Your browser cannot play this video. <a href="/assets/video/devops-people-access-explained.mp4">Download the video</a> or read the <a href="#transcript">transcript</a>.</p>
+    </video>
+  </figure>
+  <p class="video-note" id="video-note">The same story in 1 minute 43 seconds, as a hotel with a key called Devon. The video does not play by itself, and the captions are built into the picture. <a href="#transcript">Skip to the transcript</a>.</p>
+  <details class="transcript" id="transcript">
+    <summary>Transcript</summary>
+    <p class="transcript-line">Who has the keys to your production environment, and for how long?</p>
+    <p class="transcript-line">Think of a hotel.</p>
+    <p class="transcript-line">To reach a room, you pass four doors.</p>
+    <p class="transcript-line">The street door is your sign-in, an enabled account in Microsoft Entra.</p>
+    <p class="transcript-line">Reception checks you hold a licence.</p>
+    <p class="transcript-line">The lift only stops at floors your security group is linked to.</p>
+    <p class="transcript-line">And the room key is a Dataverse security role.</p>
+    <p class="transcript-line">Miss any one of the four, and you can’t get in.</p>
+    <p class="transcript-line">Handing every guest their own key is a mess.</p>
+    <p class="transcript-line">So give keys by booking.</p>
+    <p class="transcript-line">Make an Entra group, make a Dataverse group team from it, and give the team the role.</p>
+    <p class="transcript-line">Join the group, get the key.</p>
+    <p class="transcript-line">Leave the group, and you lose it the next time you sign in to the environment.</p>
+    <p class="transcript-line">Keys add up.</p>
+    <p class="transcript-line">A second key card opens everything either card opens, and never takes access away.</p>
+    <p class="transcript-line">So when someone changes team, take the old role away too.</p>
+    <p class="transcript-line">Admins are different.</p>
+    <p class="transcript-line">Power Platform and Dynamics 365 admins are no longer made System Administrator for you.</p>
+    <p class="transcript-line">They elevate themselves, and every elevation is logged.</p>
+    <p class="transcript-line">With Privileged Identity Management, an admin is eligible, activates the role when needed, and it ends when the time runs out.</p>
+    <p class="transcript-line">Like signing out the master key for an hour.</p>
+    <p class="transcript-line">Where the hotel stops: a key card expires at checkout by itself.</p>
+    <p class="transcript-line">In Dataverse, only if you set it up that way.</p>
+    <p class="transcript-line">So try the leaver task.</p>
+    <p class="transcript-line">If someone left today, what would still work for them?</p>
+    <p class="transcript-line">Four doors.</p>
+    <p class="transcript-line">Groups, not people.</p>
+    <p class="transcript-line">Keys add up.</p>
+    <p class="transcript-line">Admin keys, just in time.</p>
+    <p class="transcript-line">More at flownarrate.com.</p>
+  </details>
 
   <h2>Four doors, in order</h2>
   <p>Before anyone can do anything in a Dataverse environment, they have to get through four doors. Missing any one of them is the reason behind most “I can’t see the environment” messages.</p>
@@ -476,7 +544,7 @@
     <li>Anyone who needs elevated access for a one-off fix activates it, does the fix and lets it expire.</li>
   </ul>
 
-  <h2>The leaver test</h2>
+  <h2>The leaver task</h2>
   <p>A good way to check your key cupboard is to imagine someone leaving today, and ask:</p>
   <ol>
     <li>Which Entra groups are they in, and what does each one give them?</li>
