@@ -60,6 +60,12 @@ The site speaks the language of a flow's run history: "Run summary", "Succeeded"
 - `video.html` uses the browser's own player with no autoplay or loop, the captions burned into the picture (no separate captions file, so nobody sees them twice), and the transcript (audio description marked in text) open by default under the player.
 - It uses the page palette only. No motion beyond the player's own controls.
 
+## Seasonal extras, December 2026
+
+- Homepage only. The lights glow a few times, then stay lit; with reduced motion they never move. They are hidden from screen readers.
+- One button turns the decorations off, and the choice is saved in the browser.
+- Music never starts by itself. The tunes are out of copyright and played as notes in the browser, so there is no recording to license.
+
 ## Hallmark audit, November 2026
 
 I ran Hallmark's checker (github.com/Nutlope/hallmark) on every page. It counts many of the site's deliberate choices as failures, so I fixed what was a real tell and recorded what I kept.
