@@ -61,7 +61,8 @@ The headline is "Most flows get built. Fewer get explained." Beside it, the home
 
 ## Video page
 
-- `video.html` uses the browser's own player with no autoplay or loop, the captions burned into the picture (no separate captions file, so nobody sees them twice), and the transcript (audio description marked in text) open by default under the player.
+- `video.html` uses the browser's own player with no autoplay or loop, the captions burned into the picture (no separate captions file, so nobody sees them twice), and the transcript open by default under the player.
+- The site has one video at a time (Simone, Dec 2026). It sits on `video.html` and on the post it belongs to, using the same file.
 - A computer-generated voice is described as one on the page, and never speaks as Simone in the first person.
 - It uses the page palette only. No motion beyond the player's own controls.
 
