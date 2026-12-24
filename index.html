@@ -327,6 +327,7 @@
     display:grid;grid-template-columns:24px 190px minmax(0,1fr) auto;gap:8px 24px;align-items:baseline;
     padding:24px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit;
   }
+  .season-note{padding:12px 24px;background:var(--band);border-bottom:1px solid var(--rule);text-align:center;text-wrap:balance;}
   .post-list a:hover .post-title{color:var(--succeeded);}
   .post-row-icon{width:24px;height:24px;color:var(--succeeded);align-self:center;}
   .post-format{font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--succeeded);}
@@ -393,6 +394,12 @@
 </nav>
 
 <main id="main">
+
+<p class="season-note" id="season-note" hidden>Merry Crimbo from FlowNarrate. Thank you for reading this year.</p>
+<script>
+  // Shown until the end of 1 January 2027 on the visitor's clock. Inline, so the page doesn't jump when it appears.
+  if (new Date() < new Date(2027, 0, 2)) document.getElementById('season-note').hidden = false;
+</script>
 
 <section class="hero">
   <div class="hero-text">
