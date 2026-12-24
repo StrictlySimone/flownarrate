@@ -33,6 +33,10 @@ Do all of these in the same commit as the post itself.
 4. **`sitemap.xml`**: add a `<url>` entry, and update `<lastmod>` for `tools.html`.
 5. **`llms.txt`**: add it to the `## Tools` list.
 
+## Seasonal extras
+
+The homepage has a greeting, decorations and music for Christmas 2026 and New Year. They stop showing after 1 January 2027 on the visitor's clock. To remove the code: delete `assets/season/`, and in `index.html` the `season.css` link, the inline script after it, `.lights`, the `.season-note` section and the `season.js` script. Then take the decorations sentence out of `privacy.html`.
+
 ## Keeping the XML files current
 
 `sitemap.xml` and `feed.xml` (the RSS feed) must always match the site. Check both whenever you add, rename, edit or remove a page.

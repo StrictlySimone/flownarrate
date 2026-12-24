@@ -1,0 +1,22 @@
+/* Homepage only, until the end of 1 January 2027. To remove: see "Seasonal extras" in CLAUDE.md */
+.season-note,.lights,.season-note .ny,.newyear .season-note .xmas{display:none;}
+.season .season-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 28px;padding:8px 24px;background:var(--band);border-bottom:1px solid var(--rule);}
+.newyear .season-note .ny{display:block;}
+.season-note p{font-weight:600;padding:6px 0;text-align:center;text-wrap:balance;}
+.season-extras{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px;}
+.season-note button{font:500 1rem/1.2 var(--font-serif);min-height:44px;background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer;}
+.season-note button:hover{color:var(--succeeded);text-decoration-thickness:2px;}
+.decorated .lights{display:block;position:relative;height:42px;pointer-events:none;}
+.lights::before,.lights::after{content:"";position:absolute;inset:0;background-repeat:repeat-x;background-size:240px 42px;}
+.lights::before{background-image:url(lights-a.svg);}
+.lights::after{background-image:url(lights-b.svg);}
+.newyear .lights::before{background-image:url(newyear-a.svg);}
+.newyear .lights::after{background-image:url(newyear-b.svg);}
+/* A few slow glows, then the lights stay lit: nothing keeps moving */
+@media(prefers-reduced-motion:no-preference){
+  .lights::before{animation:glow 1.6s ease-in-out 3;}
+  .lights::after{animation:glow 1.6s .8s ease-in-out 2;}
+}
+@keyframes glow{50%{opacity:.35;}}
+/* The buttons keep their own row on smaller screens, so a longer song name can't push the page down */
+@media(max-width:1099px){.season-extras{flex-basis:100%;}}

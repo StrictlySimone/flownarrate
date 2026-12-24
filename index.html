@@ -327,7 +327,6 @@
     display:grid;grid-template-columns:24px 190px minmax(0,1fr) auto;gap:8px 24px;align-items:baseline;
     padding:24px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit;
   }
-  .season-note{padding:12px 24px;background:var(--band);border-bottom:1px solid var(--rule);text-align:center;text-wrap:balance;}
   .post-list a:hover .post-title{color:var(--succeeded);}
   .post-row-icon{width:24px;height:24px;color:var(--succeeded);align-self:center;}
   .post-format{font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--succeeded);}
@@ -374,11 +373,25 @@
   .theme-toggle{min-height:44px;}
 </style>
 <link rel="alternate" type="application/rss+xml" title="FlowNarrate" href="https://www.flownarrate.com/feed.xml">
+<link rel="stylesheet" href="/assets/season/season.css">
+<script>
+  // Seasonal extras, by the visitor's own date: Christmas to the end of Boxing Day, New Year to the end of 1 January 2027.
+  // Inline, so the page doesn't jump when they appear.
+  (function(){
+    var now = new Date(), root = document.documentElement, saved = null;
+    if (now >= new Date(2027, 0, 2)) return;
+    root.classList.add('season');
+    if (now >= new Date(2026, 11, 27)) root.classList.add('newyear');
+    try { saved = localStorage.getItem('flownarrate-decorations'); } catch(e) { /* storage unavailable: decorations stay on */ }
+    if (saved !== 'off') root.classList.add('decorated');
+  })();
+</script>
 </head>
 <body>
 
 <a href="#main" class="skip-link">Skip to content</a>
 
+<div class="lights" aria-hidden="true"></div>
 <nav>
   <a href="/" class="brand">flow<span class="dot">·</span>narrate</a>
   <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav()">
@@ -395,11 +408,16 @@
 
 <main id="main">
 
-<p class="season-note" id="season-note" hidden>Merry Christmas and a Happy New Year from FlowNarrate. Thank you for reading this year.</p>
-<script>
-  // Shown until the end of 1 January 2027 on the visitor's clock. Inline, so the page doesn't jump when it appears.
-  if (new Date() < new Date(2027, 0, 2)) document.getElementById('season-note').hidden = false;
-</script>
+<section class="season-note" aria-label="Seasonal greeting">
+  <p class="xmas">Merry Christmas and a Happy New Year from FlowNarrate. Thank you for reading this year.</p>
+  <p class="ny">Happy New Year from FlowNarrate.</p>
+  <div class="season-extras">
+    <button type="button" id="carol">Play music</button>
+    <button type="button" id="next">Next song</button>
+    <span class="sr-only" id="song" role="status"></span>
+    <button type="button" id="decor">Turn decorations off</button>
+  </div>
+</section>
 
 <section class="hero">
   <div class="hero-text">
@@ -598,5 +616,6 @@
   syncThemeButton();
 </script>
 
+<script src="/assets/season/season.js" defer></script>
 </body>
 </html>
