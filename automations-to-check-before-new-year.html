@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  (function(){
+    try {
+      var saved = localStorage.getItem('flownarrate-theme');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch(e) { /* localStorage unavailable, fall back to OS preference via CSS */ }
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23311847%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27monospace%27 font-size=%2718%27 font-weight=%27700%27 fill=%27%23EC4067%27 text-anchor=%27middle%27%3Efn%3C/text%3E%3C/svg%3E">
+<title>Five automations to check before New Year | FlowNarrate</title>
+<meta name="description" content="Some automations stop without anyone noticing, and January is a bad time to find out. Five things to check in Power Automate, where to look and what to do.">
+<link rel="canonical" href="https://www.flownarrate.com/automations-to-check-before-new-year.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowNarrate">
+<meta property="og:title" content="Five automations to check before New Year">
+<meta property="og:description" content="Some automations stop without anyone noticing, and January is a bad time to find out. Five things to check in Power Automate, where to look and what to do.">
+<meta property="og:url" content="https://www.flownarrate.com/automations-to-check-before-new-year.html">
+<meta property="og:image" content="https://www.flownarrate.com/images/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Five automations to check before New Year">
+<meta name="twitter:description" content="Some automations stop without anyone noticing, and January is a bad time to find out. Five things to check in Power Automate, where to look and what to do.">
+<meta name="twitter:image" content="https://www.flownarrate.com/images/og-card.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Five automations to check before New Year",
+  "description": "Some automations stop without anyone noticing, and January is a bad time to find out. Five things to check in Power Automate, where to look and what to do.",
+  "url": "https://www.flownarrate.com/automations-to-check-before-new-year.html",
+  "mainEntityOfPage": "https://www.flownarrate.com/automations-to-check-before-new-year.html",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "image": "https://www.flownarrate.com/images/og-card.png",
+  "inLanguage": "en-GB",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.flownarrate.com/#simone",
+    "name": "Simone Palmer-Thompson",
+    "url": "https://www.flownarrate.com/#about",
+    "jobTitle": "CRM Specialist and Microsoft Certified Trainer",
+    "sameAs": [
+      "https://linkedin.com/in/sptgb",
+      "https://learn.microsoft.com/en-us/users/simone-9570/credentials/8634052aba38a50b",
+      "https://www.credly.com/badges/e900c514-fc7d-4693-a6ac-f1e89821d690",
+      "https://learn.microsoft.com/en-us/users/simone-9570/credentials/cf951fd73e10f53"
+    ]
+  },
+  "publisher": {
+    "@id": "https://www.flownarrate.com/#simone"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://www.flownarrate.com/blog.html",
+    "name": "FlowNarrate"
+  }
+}
+</script>
+<link rel="preload" href="/assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/rss+xml" title="FlowNarrate" href="https://www.flownarrate.com/feed.xml">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav>
+  <a href="/" class="brand">flow<span class="dot">·</span>narrate</a>
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav()">
+    <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>Menu
+  </button>
+  <ul id="nav-links">
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="tools.html">Tools</a></li>
+    <li><a href="video.html">Video</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><button type="button" id="theme-toggle" class="theme-toggle" onclick="toggleTheme()">Dark</button></li>
+  </ul>
+</nav>
+
+<main id="main">
+<article>
+<header class="page-top">
+  <div class="page-top-in">
+    <div>
+    <div class="meta">System Explainer · <time datetime="2026-12-24">24 Dec 2026</time></div>
+  <h1>Five automations to check before New Year</h1>
+    </div>
+    <div class="block" aria-hidden="true"><svg viewBox="0 0 24 24" width="104" height="104" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="15.500" rx="2"/><path d="M3.500 10h17M8.500 3v4M15.500 3v4M9 15l2.200 2.200L15.500 13"/></svg></div>
+  </div>
+</header>
+<div class="reading">
+<div class="prose">
+  <p>Some automations stop without anyone noticing. The office is quiet, nobody looks, and in the second week of January someone asks why the report never came.</p>
+  <p>These are the five I’d check before switching off for New Year. The examples use Power Automate, but the questions work for any system that runs by itself.</p>
+
+  <figure class="video-frame">
+    <video controls preload="none" playsinline poster="/assets/video/automations-to-check-before-new-year-poster.jpg" aria-describedby="video-note">
+      <source src="/assets/video/automations-to-check-before-new-year.mp4" type="video/mp4">
+      <p>Your browser cannot play this video. <a href="/assets/video/automations-to-check-before-new-year.mp4">Download the video</a> or read the <a href="#transcript">transcript</a>.</p>
+    </video>
+  </figure>
+  <p class="video-note" id="video-note">All five in 31 seconds. It has music but no voice, and every word is on the screen. It does not play by itself. <a href="#transcript">Skip to the transcript</a>.</p>
+  <details class="transcript" id="transcript">
+    <summary>Transcript</summary>
+    <p class="transcript-line"><span class="transcript-label">Some automations stop, and nobody notices.</span> A calendar turns from 31 December to 1 January. Under it, the status of a flow called Yearly report changes from On to Off.</p>
+    <p class="transcript-line"><span class="transcript-label">Check these five before New Year.</span> Five cards arrive one at a time.</p>
+    <p class="transcript-line">1. The app’s password. It lasts two years at most.</p>
+    <p class="transcript-line">2. The yearly flow. 90 quiet days can turn it off.</p>
+    <p class="transcript-line">3. The waiting approval. It times out after 30 days.</p>
+    <p class="transcript-line">4. The leaver’s flow. It may still use their sign-in.</p>
+    <p class="transcript-line">5. The typed-in year. Look for 2026.</p>
+    <p class="transcript-line"><span class="transcript-label">Written by Simone, who explains this for a living.</span> A round black and white photo of Simone Palmer-Thompson, CRM Specialist and Microsoft Certified Trainer.</p>
+    <p class="transcript-line"><span class="transcript-label">Check them before the fireworks.</span> Fireworks open around Devon, a pink key in a party hat, above the FlowNarrate name and flownarrate.com.</p>
+  </details>
+
+  <h2>1. The password an app uses to sign in</h2>
+  <p>When one system connects to another without a person, it often uses a client secret. That’s a password for an app, and it has an end date. Microsoft caps it at <a href="https://learn.microsoft.com/en-gb/entra/identity-platform/how-to-add-credentials" target="_blank" rel="noopener">two years and recommends less than one<span class="sr-only"> (opens in a new tab)</span></a>. Once it has expired, whatever relies on it can no longer sign in.</p>
+  <p><strong>Where to look:</strong> in the Microsoft Entra admin center, open App registrations, choose the app, then Certificates &amp; secrets. The Expires column has the date. You may need an administrator to look for you.</p>
+  <p><strong>What to do:</strong> add the new secret, update everything that uses it, check it works, and only then remove the old one. For live systems, Microsoft recommends a certificate or a federated credential instead of a secret.</p>
+
+  <h2>2. The flow that only runs once a year</h2>
+  <p>If nothing triggers a flow for 90 days, <a href="https://learn.microsoft.com/en-gb/power-automate/limits-and-config" target="_blank" rel="noopener">Power Automate might turn it off<span class="sr-only"> (opens in a new tab)</span></a>. A year-end report is quiet for eleven months, so it’s an obvious candidate. Owners are told 30 days before, but that message is easy to miss, especially if the owner has moved on. Flows whose owner has a premium licence, or that have their own capacity licence, are exempt.</p>
+  <p>There’s a second trap. A sign-in that hasn’t been used <a href="https://learn.microsoft.com/en-gb/power-automate/fix-connection-failures" target="_blank" rel="noopener">for about 90 days can expire too<span class="sr-only"> (opens in a new tab)</span></a>, so a flow can be switched on and still fail at its first step.</p>
+  <p><strong>Where to look:</strong> open the flow’s details page. Check that its status is On and that none of its connections shows a warning.</p>
+  <p><strong>What to do:</strong> turn it back on, fix any connection that asks for it, and run a test before the day you need it.</p>
+
+  <h2>3. The approval that’s still waiting</h2>
+  <p>A single flow run lasts <a href="https://learn.microsoft.com/en-gb/power-automate/limits-and-config" target="_blank" rel="noopener">30 days at most<span class="sr-only"> (opens in a new tab)</span></a>, and that includes the time spent waiting for a person. Ask on 15 December, and if nobody has answered by 14 January, the request times out.</p>
+  <p>It can also look fine when it isn’t. The request <a href="https://learn.microsoft.com/en-gb/power-automate/approvals-known-issues" target="_blank" rel="noopener">can stay in the approvals list<span class="sr-only"> (opens in a new tab)</span></a> with no flow waiting behind it, so someone can approve it and nothing happens.</p>
+  <p><strong>Where to look:</strong> in Power Automate, open Approvals and then Sent. Start with the oldest.</p>
+  <p><strong>What to do:</strong> chase it now, or cancel it and send it again in January. If your approvals often take longer than a month, <a href="https://learn.microsoft.com/en-gb/power-automate/modern-approvals" target="_blank" rel="noopener">split the work into two flows<span class="sr-only"> (opens in a new tab)</span></a>: one asks, and the other acts on the answer.</p>
+
+  <h2>4. The flow owned by someone who’s leaving</h2>
+  <p>A flow can carry on after its owner leaves, as long as somebody else owns it too. The steps that use the leaver’s own sign-in <a href="https://learn.microsoft.com/en-gb/power-automate/create-team-flows" target="_blank" rel="noopener">might still fail<span class="sr-only"> (opens in a new tab)</span></a>. Adding a second owner is only half the job.</p>
+  <p><strong>Where to look:</strong> the Owners and Connections sections of the flow’s details page. An administrator can also <a href="https://learn.microsoft.com/en-gb/troubleshoot/power-platform/power-automate/flow-management/manage-orphan-flow-when-owner-leaves-org" target="_blank" rel="noopener">find flows with no owner<span class="sr-only"> (opens in a new tab)</span></a> in the Power Platform admin center.</p>
+  <p><strong>What to do:</strong> add the second owner while the first is still here to answer questions. Then replace their connections with ones that belong to somebody who’s staying. I wrote more about this in <a href="devops-people-access.html">who gets the keys, and for how long</a>.</p>
+
+  <h2>5. The year somebody typed in</h2>
+  <p>This one isn’t a Microsoft limit. It’s a shortcut that catches up with people. Say a flow files invoices into a folder called “Invoices 2026”, because somebody typed the year. It works until 31 December. On 1 January it carries on using last year’s folder, and it doesn’t report an error because nothing has technically failed.</p>
+  <p><strong>Where to look:</strong> filters, folder paths, file names, email subjects and conditions. Look for 2026.</p>
+  <p><strong>What to do:</strong> let the flow work out the year.</p>
+  <pre class="code-block" tabindex="0">formatDateTime(utcNow(), 'yyyy')</pre>
+  <p>Be careful with anything that reports on the year just gone. In January, that needs last year:</p>
+  <pre class="code-block" tabindex="0">formatDateTime(addToTime(utcNow(), -1, 'Year'), 'yyyy')</pre>
+  <p>The <a href="tools/formatdatetime-generator.html">formatDateTime generator</a> will build other date formats for you.</p>
+
+  <h2>The checklist</h2>
+  <ol id="checklist">
+    <li>App passwords: does any client secret expire before the end of February?</li>
+    <li>Yearly flows: are they switched on, and do their connections still work?</li>
+    <li>Approvals: has anything been waiting since early December?</li>
+    <li>Leavers: does each of their flows have a second owner and somebody else’s sign-in?</li>
+    <li>Typed-in years: does “2026” appear in a filter, folder, file name or email?</li>
+  </ol>
+  <p><button type="button" class="btn" data-copy="checklist" hidden>Copy the checklist</button> <span role="status"></span></p>
+  <p>If you only have time for one, check the yearly flow. It’s the one nobody will think about until the day it’s needed.</p>
+
+  <p class="callout">I checked these limits against Microsoft’s documentation on 24 December 2026. They do change, so follow the links before you rely on a number.</p>
+
+  <a href="/" class="back">&larr; Back to FlowNarrate</a>
+</div>
+</div>
+</article>
+</main>
+
+
+<footer>
+  <div><a href="/">flownarrate.com</a> &middot; &copy; <span id="copyright-year"></span></div>
+  <div class="footer-links"><a href="privacy.html">Privacy</a> <a href="feed.xml">RSS</a> <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">LinkedIn</a> <span>AB-100 Certified</span> <span>Microsoft Certified Trainer</span></div>
+</footer>
+
+<script>
+  function copyBlock(sourceId, statusId){
+    const text = document.getElementById(sourceId).textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      document.getElementById(statusId).textContent = 'Copied to clipboard';
+    }).catch(() => {
+      document.getElementById(statusId).textContent = 'Copy failed, select the text manually';
+    });
+  }
+
+  function currentTheme(){
+    var attr = document.documentElement.getAttribute("data-theme");
+    if (attr) return attr;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  function syncThemeButton(){
+    var btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+    var theme = currentTheme();
+    btn.textContent = theme === "dark" ? "Light" : "Dark";
+  }
+
+  function toggleTheme(){
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("flownarrate-theme", next); } catch(e) { /* ignore */ }
+    syncThemeButton();
+  }
+
+  function toggleNav(){
+    var links = document.getElementById('nav-links');
+    var btn = document.getElementById('nav-toggle');
+    var isOpen = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+
+  document.querySelectorAll('#nav-links a').forEach(function(link){
+    link.addEventListener('click', function(){
+      var links = document.getElementById('nav-links');
+      var btn = document.getElementById('nav-toggle');
+      links.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  var yearEl = document.getElementById('copyright-year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  syncThemeButton();
+</script>
+<script src="/assets/post.js" defer></script>
+
+</body>
+</html>
