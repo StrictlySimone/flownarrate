@@ -6,13 +6,12 @@ Dial: ENERGY 2 / RHYTHM 2 / MOTION 1
 
 Reading: a practitioner's blog and free-tool site. It has to make sense in the first screen to someone who has never heard of it, including a recruiter or another professional, as well as to Power Platform builders.
 
-## Identity motif: a flow, explained
+## Identity motif: what the system says, and what it means
 
-The site's one picture is a flow whose steps carry their plain name and the reason for them. The homepage hero draws it and lets the visitor change the claim to see who decides. Everything else stays quiet so that it stands out.
+The headline is "Most flows get built. Fewer get explained." Beside it, the homepage proves it with three step names on the left ("Condition 12") and their plain meaning on the right. It is a real table, it is still, and there is nothing to operate.
 
-- **Flat, never 3D** (Simone, Dec 2026: the tilted 3D version "looks cheap"). No tilt, block edges or stacked shadows.
-- Lines always touch the boxes they join. The route taken is solid pink and the other is dashed, so it never relies on colour alone.
-- Earlier ideas that were tried and turned down: a side strip, a tabbed screenshot of the site on its own homepage, and showing posts, tools and video in tabs. They don't tell a visitor who Simone is or what the site does.
+- **Flat, never 3D** (Simone, Dec 2026: the tilted 3D version "looks cheap").
+- Earlier ideas that were tried and turned down: a side strip, a tilted flow, a flow diagram with a slider ("doesn't make much sense"), a tabbed screenshot of the site on its own homepage, and showing posts, tools and video in tabs. They don't tell a visitor who Simone is or what the site does.
 
 ## Colour
 
@@ -39,9 +38,9 @@ The site's one picture is a flow whose steps carry their plain name and the reas
 
 ## Layout
 
-- **Homepage order:** who Simone is and one explained flow, credentials verified by Microsoft, about, latest posts, tools. The first screen answers who and what before it offers anything to click.
+- **Homepage order:** who Simone is and the before and after, credentials verified by Microsoft, about, latest posts, tools. The first screen answers who and what before it offers anything to click.
 - **Other pages** open with a purple header holding the title and the page's own icon in a flat pink tile.
-- **Latest narrations** are four pictures in uneven widths. Each picture shows the subject of the post (doors and a key, a try and a catch box, a filter, a date).
+- **Latest narrations** are four pictures in uneven widths. Each picture shows the subject of the post (a calendar and a checklist, doors and a key, a try and a catch box, a filter).
 - Long posts have an "On this page" list beside the text on wide screens.
 - On wide screens, tools with one result show it beside the fields.
 - No arrows on links or buttons, except "← Back to FlowNarrate".
@@ -49,7 +48,7 @@ The site's one picture is a flow whose steps carry their plain name and the reas
 
 ## Motion and controls
 
-- Motion: the homepage flow turns from system names to plain names once, then stays still. Otherwise only hover changes. All of it is off under `prefers-reduced-motion`, and the page is complete without JavaScript.
+- Motion: hover changes only, and the seasonal lights. All of it is off under `prefers-reduced-motion`, and the page is complete without JavaScript.
 - Every control is at least 44px tall, and keyboard focus is a visible outline.
 - On phones the menu button shows the word "Menu" next to the icon, and sections use 48px of vertical padding instead of 72px.
 - Tool pages on phones (Dec 2026, from Search Console: mobile had a third of impressions and almost no clicks): the header is compacted (smaller icon, tighter spacing, no tagline above the tool) so the first field sits inside the first screen. Fields are 16px on phones and touch screens, or iPhone Safari zooms the page when one is tapped. Dropdown labels stay under about 23 charactersso the closed select never truncates.

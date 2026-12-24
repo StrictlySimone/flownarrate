@@ -117,13 +117,15 @@
     <p class="lead">I’m Simone, a CRM Specialist and Microsoft Certified Trainer. FlowNarrate is where I explain the decisions behind business systems, in plain English.</p>
     <div class="ctas"><a href="blog.html" class="btn btn-primary">Read the posts</a><a href="#about" class="btn">See what I do</a></div>
   </div>
-  <div class="flow" id="flow" role="group" aria-label="An approval flow, with the reason for each step">
-    <div class="step wide"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><span class="says"><b>A claim comes in</b> <span>Every claim starts the same way.</span><code aria-hidden="true">When a row is added</code></span></div>
-    <div class="step wide split"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 9-8 9-8-9z"/><path d="M12 9v3.5M12 15.6v.1"/></svg></span><span class="says"><b>Is it over £500?</b> <span>Small claims don’t need a director.</span><code aria-hidden="true">Condition 12</code></span></div>
-    <div class="step branch no"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.6 3.6-7 8-7s7.400 2.400 8 7"/></svg></span><span class="says"><b>No: the manager decides</b> <span>A person, never a clock.</span><code aria-hidden="true">Start approval</code></span></div>
-    <div class="step branch yes"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.500" cy="8" r="4"/><path d="M2 21c.6-4.600 3.300-7 7.500-7s6.900 2.400 7.500 7"/><path d="M17 4l2 2 3-3.500M18 10h4"/></svg></span><span class="says"><b>Yes: a director decides</b> <span>A more senior pair of eyes.</span><code aria-hidden="true">Start approval 2</code></span></div>
-    <div class="step wide last"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v13H9l-4 3.500V18H3z"/><path d="M8 11.500l2.500 2.500L16 9"/></svg></span><span class="says"><b>Tell whoever asked</b> <span>Nobody is left guessing.</span><code aria-hidden="true">Compose 3</code></span></div>
-    <div class="try"><div class="amount"><label for="claim"><span>Drag the claim to see who decides</span> <span class="figure" aria-hidden="true">£620</span></label><input type="range" id="claim" min="50" max="1500" step="10" value="620" autocomplete="off"></div></div></div>
+  <table class="told">
+    <caption>Three steps from an expenses system, before and after</caption>
+    <thead><tr><th scope="col">What the system says</th><th scope="col">What it means</th></tr></thead>
+    <tbody>
+      <tr><td><code>Condition 12</code></td><td>Expense claims over £500 go to a director.</td></tr>
+      <tr><td><code>Start approval 2</code></td><td>A person decides. It never approves itself.</td></tr>
+      <tr><td><code>Compose 3</code></td><td>Whoever asked gets told the answer.</td></tr>
+    </tbody>
+  </table>
   <div class="proof-row">
     <h2>Verified by Microsoft</h2>
     <ul class="proof" role="list">
@@ -147,10 +149,10 @@
 
 <section class="section" id="latest">
   <div class="bar"><h2>Latest narrations</h2><a href="blog.html">All posts</a></div>
-  <ul class="bento" role="list"><li><a href="devops-people-access.html"><span class="art art-doors" aria-hidden="true"><span class="doors"><i>Sign-in</i><i>Licence</i><i>Group</i><i>Role</i></span><span class="key"><svg viewBox="-8 -4 190 290"><g fill="#E58AC8"><circle cx="84" cy="84" r="84"/><rect x="64" y="150" width="40" height="110" rx="14"/><rect x="98" y="192" width="38" height="24" rx="7"/><rect x="98" y="228" width="28" height="24" rx="7"/></g><g fill="#141418"><circle cx="62" cy="76" r="8"/><circle cx="106" cy="76" r="8"/><path d="M62 98q22 20 44 0" fill="none" stroke="#141418" stroke-width="7" stroke-linecap="round"/></g></svg></span></span><span class="t">The people side of DevOps: who gets the keys, and for how long</span></a><time datetime="2026-12-08">8 Dec 2026</time></li>
+  <ul class="bento" role="list"><li><a href="automations-to-check-before-new-year.html"><span class="art art-check" aria-hidden="true"><span class="cal"><i>January</i><b>1</b></span><span class="ticks"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i><i class="todo"></i></span></span><span class="t">Five automations to check before New Year</span></a><time datetime="2026-12-24">24 Dec 2026</time></li>
+<li><a href="devops-people-access.html"><span class="art art-doors" aria-hidden="true"><span class="doors"><i>Sign-in</i><i>Licence</i><i>Group</i><i>Role</i></span><span class="key"><svg viewBox="-8 -4 190 290"><g fill="#E58AC8"><circle cx="84" cy="84" r="84"/><rect x="64" y="150" width="40" height="110" rx="14"/><rect x="98" y="192" width="38" height="24" rx="7"/><rect x="98" y="228" width="28" height="24" rx="7"/></g><g fill="#141418"><circle cx="62" cy="76" r="8"/><circle cx="106" cy="76" r="8"/><path d="M62 98q22 20 44 0" fill="none" stroke="#141418" stroke-width="7" stroke-linecap="round"/></g></svg></span></span><span class="t">The people side of DevOps: who gets the keys, and for how long</span></a><time datetime="2026-12-08">8 Dec 2026</time></li>
 <li><a href="power-automate-try-catch-error-handling.html"><span class="art art-try" aria-hidden="true"><span class="try-art"><i>Try</i><i>Catch</i></span></span><span class="t">Try and catch in Power Automate: handle errors with scopes and run after</span></a><time datetime="2026-12-03">3 Dec 2026</time></li>
 <li><a href="odata-filter-query-cheat-sheet.html"><span class="art art-code" aria-hidden="true"><span class="code-art"><i>statuscode eq 1</i><i>and amount gt 500</i></span></span><span class="t">OData filter queries in Power Automate: a cheat sheet with examples</span></a><time datetime="2026-12-03">3 Dec 2026</time></li>
-<li><a href="power-automate-formatdatetime.html"><span class="art art-date" aria-hidden="true"><span class="date-art"><i>2026-12-03T09:00Z</i><b>3 December 2026</b></span></span><span class="t">formatDateTime in Power Automate: formats, examples and the mistakes to avoid</span></a><time datetime="2026-12-03">3 Dec 2026</time></li>
 </ul>
 </section>
 
@@ -224,7 +226,6 @@
   syncThemeButton();
 </script>
 
-<script src="/assets/home.js" defer></script>
 <script src="/assets/season/season.js" defer></script>
 </body>
 </html>

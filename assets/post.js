@@ -41,6 +41,16 @@
   reach();
   addEventListener('resize', reach);
 
+  prose.querySelectorAll('[data-copy]').forEach(function(b){
+    if (!navigator.clipboard) return;
+    b.hidden = false;
+    b.addEventListener('click', function(){
+      var text = [].map.call(document.getElementById(b.dataset.copy).children, function(li, i){ return (i + 1) + '. ' + li.textContent.trim(); }).join('\n');
+      var say = b.parentNode.querySelector('[role="status"]');
+      navigator.clipboard.writeText(text).then(function(){ say.textContent = 'Copied'; }, function(){ say.textContent = 'Copying was blocked. Select the list and copy it instead.'; });
+    });
+  });
+
   var shots = prose.querySelectorAll('figure img');
   if (shots.length && window.HTMLDialogElement){
     var box = document.createElement('dialog');
