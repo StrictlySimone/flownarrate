@@ -5,3 +5,4 @@ exclude:
   - DESIGN.md
   - scripts
   - assets/brand/README.md
+  - prompts
