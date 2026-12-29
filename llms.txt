@@ -36,7 +36,7 @@ All the tools are free, need no sign-in and run entirely in the browser. [Tools 
 
 ## App
 
-- [About Maps & Songs](https://www.flownarrate.com/about-maps-and-songs.html): What the app does. It measures a journey in songs instead of minutes, for walking, buses, trams, trains and driving.
+- [About Maps & Songs](https://www.flownarrate.com/about-maps-and-songs.html): What the app does. It measures a journey in songs instead of minutes, for walking, buses, trams, trains and driving. Works in the UK and most other countries.
 - [Open Maps & Songs](https://www.flownarrate.com/maps-and-songs/): The app itself. Free, no account, runs in the browser. It is a prototype.
 
 ## Optional
