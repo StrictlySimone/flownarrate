@@ -13,6 +13,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1D0E2C">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23311847%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27monospace%27 font-size=%2718%27 font-weight=%27700%27 fill=%27%23EC4067%27 text-anchor=%27middle%27%3Efn%3C/text%3E%3C/svg%3E">
 <title>Blog: FlowNarrate</title>
@@ -133,7 +134,7 @@
 
 <nav>
   <a href="/" class="brand">flow<span class="dot">·</span>narrate</a>
-  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav()">
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">
     <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>Menu
   </button>
   <ul id="nav-links">
@@ -141,7 +142,9 @@
     <li><a href="tools.html">Tools</a></li>
     <li><a href="video.html">Video</a></li>
     <li><a href="/#about">About</a></li>
-    <li><button type="button" id="theme-toggle" class="theme-toggle" onclick="toggleTheme()">Dark</button></li>
+    <li><a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">Contact<span class="sr-only"> me on LinkedIn (opens in a new tab)</span></a></li>
+    <li class="needs-js"><button type="button" class="search-open" aria-keyshortcuts="Control+K Meta+K">Search</button></li>
+    <li class="needs-js"><button type="button" id="theme-toggle">Dark<span class="sr-only"> mode</span></button></li>
   </ul>
 </nav>
 
@@ -153,7 +156,6 @@
     <h1>Every narration, in one place</h1>
     <p class="sub">Every post, newest first. Filter by format if you’re after one kind of thing.</p>
     </div>
-    <div class="block" aria-hidden="true"><svg viewBox="0 0 24 24" width="104" height="104" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"/><path d="M9 8.500h6M9 12h6M9 15.500h3.500"/></svg></div>
   </div>
 </header>
 
@@ -170,68 +172,57 @@
   <h2 class="sr-only">All posts</h2>
   <div class="posts" id="posts-grid">
     <a href="automations-to-check-before-new-year.html" class="post post-live" data-format="System Explainer">
-      <svg class="card-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="15.500" rx="2"/><path d="M3.500 10h17M8.500 3v4M15.500 3v4M9 15l2.200 2.200L15.500 13"/></svg>
-      <div class="meta">System Explainer · <time datetime="2026-12-24">24 Dec 2026</time></div>
+      <div class="meta">System Explainer<span class="sep"> · </span><time datetime="2026-12-24">24 Dec 2026</time></div>
       <h3>Five automations to check before New Year</h3>
       <p>What can stop over the break, where to look and what to do, with a checklist to copy and a 43 second video.</p>
     </a>
     <a href="devops-people-access.html" class="post post-live" data-format="System Explainer">
-      <svg class="card-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.5" r="3"/><path d="M3.5 19.5c0-3 2.4-5.5 5.5-5.5 1 0 1.9.2 2.7.7"/><circle cx="17.5" cy="16.5" r="4"/><path d="M17.5 14.2v2.5l1.6 1"/></svg>
-      <div class="meta">System Explainer · <time datetime="2026-12-08">8 Dec 2026</time></div>
+      <div class="meta">System Explainer<span class="sep"> · </span><time datetime="2026-12-08">8 Dec 2026</time></div>
       <h3>The people side of DevOps: who gets the keys, and for how long</h3>
       <p>Four doors into an environment, group-based access, just-in-time admin roles, and a leaver task for your key cupboard.</p>
     </a>
     <a href="power-automate-try-catch-error-handling.html" class="post post-live" data-format="System Explainer">
-      <svg class="card-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2" stroke-dasharray="3 2.5"/><path d="M12 11v3"/><path d="M10.5 12.5L12 14l1.5-1.5"/></svg>
-      <div class="meta">System Explainer · <time datetime="2026-12-03">3 Dec 2026</time></div>
+      <div class="meta">System Explainer<span class="sep"> · </span><time datetime="2026-12-03">3 Dec 2026</time></div>
       <h3>Try and catch in Power Automate: handle errors with scopes and run after</h3>
       <p>Build try, catch and finally with scopes and Configure run after, read the real error with result(), and avoid the traps.</p>
     </a>
     <a href="odata-filter-query-cheat-sheet.html" class="post post-live" data-format="System Explainer">
-      <svg class="card-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7v5.5l-4 2V12z"/></svg>
-      <div class="meta">System Explainer · <time datetime="2026-12-03">3 Dec 2026</time></div>
+      <div class="meta">System Explainer<span class="sep"> · </span><time datetime="2026-12-03">3 Dec 2026</time></div>
       <h3>OData filter queries in Power Automate: a cheat sheet with examples</h3>
       <p>Operators, text functions, null, lookups and dates, plus the mistakes that make a filter return nothing.</p>
     </a>
     <a href="power-automate-formatdatetime.html" class="post post-live" data-format="System Explainer">
-      <svg class="card-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14.5h4M7 17.5h7"/></svg>
-      <div class="meta">System Explainer · <time datetime="2026-12-03">3 Dec 2026</time></div>
+      <div class="meta">System Explainer<span class="sep"> · </span><time datetime="2026-12-03">3 Dec 2026</time></div>
       <h3>formatDateTime in Power Automate: formats, examples and the mistakes to avoid</h3>
       <p>Format strings with examples, the MM and mm mix-up, UTC versus local time, and the mistakes behind most wrong dates.</p>
     </a>
     <a href="dataverse-duplicate-detection.html" class="post post-live" data-format="System Explainer">
-      <svg class="card-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="12" height="14" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4"/><path d="M6.5 12h5"/><path d="M6.5 16h5"/></svg>
-      <div class="meta">System Explainer · <time datetime="2026-12-01">1 Dec 2026</time></div>
+      <div class="meta">System Explainer<span class="sep"> · </span><time datetime="2026-12-01">1 Dec 2026</time></div>
       <h3>Duplicate detection in Dataverse: what it checks, when it runs, and where it stays quiet</h3>
       <p>How rules, publishing and match codes work, when the check runs, and why the Web API and SDK skip it unless you set one header.</p>
     </a>
     <a href="dynamics-365-devops-identity.html" class="post post-live" data-format="System Explainer">
-      <svg class="card-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="12" r="3.5"/><path d="M11 12h10"/><path d="M17.5 12v3"/><path d="M21 12v2.5"/></svg>
-      <div class="meta">System Explainer · <time datetime="2026-12-01">1 Dec 2026</time></div>
+      <div class="meta">System Explainer<span class="sep"> · </span><time datetime="2026-12-01">1 Dec 2026</time></div>
       <h3>DevOps for Dynamics 365: how a change reaches production, and who it signs in as</h3>
       <p>One Dynamics 365 change from development to production, and the application users, service principals and expiring secrets that run each stage.</p>
     </a>
     <a href="microsoft-forms-pre-filled-links.html" class="post post-live" data-format="System Explainer">
-      <svg class="card-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="13" height="18" rx="2"/><path d="M7.5 8h6M7.5 12h6"/><path d="M14 16.5l2 2 4.5-4.5"/></svg>
-      <div class="meta">System Explainer · <time datetime="2026-10-18">18 Oct 2026</time></div>
+      <div class="meta">System Explainer<span class="sep"> · </span><time datetime="2026-10-18">18 Oct 2026</time></div>
       <h3>Filling in a whole Microsoft Form at once, with a pre-filled link</h3>
       <p>Pre-filled links load every answer at once. How each question type is written, the hidden space that blanks an answer, and a tool to build the link.</p>
     </a>
     <a href="do-not-reply-mailbox-dataverse.html" class="post post-live" data-format="System Explainer">
-      <svg class="card-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/><path d="M4 20L20 4"/></svg>
-      <div class="meta">System Explainer · <time datetime="2026-10-02">2 Oct 2026</time></div>
+      <div class="meta">System Explainer<span class="sep"> · </span><time datetime="2026-10-02">2 Oct 2026</time></div>
       <h3>Sending email from a mailbox nobody can sign in to</h3>
       <p>A shared Dataverse mailbox needs to send email, but no one signs into it. Two errors you’ll hit, and the second needs the Web API, not the UI.</p>
     </a>
     <a href="narrating-an-approval-flow.html" class="post post-live" data-format="Flow Narration">
-      <svg class="card-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.2"/><path d="M7.2 12H11l4-5.5h4.5M11 12l4 5.5h4.5"/><circle cx="20" cy="6.5" r="0.4" fill="currentColor"/><circle cx="20" cy="17.5" r="0.4" fill="currentColor"/></svg>
-      <div class="meta">Flow Narration · <time datetime="2026-08-30">30 Aug 2026</time></div>
+      <div class="meta">Flow Narration<span class="sep"> · </span><time datetime="2026-08-30">30 Aug 2026</time></div>
       <h3>An approval flow, narrated</h3>
       <p>A composite expense-claim flow, documented the way it should have been from day one.</p>
     </a>
     <a href="what-is-flownarrate.html" class="post post-live" data-format="Origin">
-      <svg class="card-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H10l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg>
-      <div class="meta">Origin · <time datetime="2026-08-15">15 Aug 2026</time></div>
+      <div class="meta">Origin<span class="sep"> · </span><time datetime="2026-08-15">15 Aug 2026</time></div>
       <h3>What is FlowNarrate?</h3>
       <p>Why automation logic deserves to be told as clearly as it was built.</p>
     </a>
@@ -244,75 +235,11 @@
 
 <footer>
   <div><a href="/">flownarrate.com</a> &middot; &copy; <span id="copyright-year"></span></div>
-  <div class="footer-links"><a href="privacy.html">Privacy</a> <a href="feed.xml">RSS</a> <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">LinkedIn</a> <span>AB-100 Certified</span> <span>Microsoft Certified Trainer</span></div>
+  <div class="footer-links"><a href="privacy.html">Privacy and cookies</a> <a href="feed.xml">RSS</a> <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">LinkedIn</a> <span>AB-100 Certified</span> <span>Microsoft Certified Trainer</span></div>
 </footer>
 
-<script>
-  function currentTheme(){
-    var attr = document.documentElement.getAttribute("data-theme");
-    if (attr) return attr;
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
-
-  function syncThemeButton(){
-    var btn = document.getElementById("theme-toggle");
-    if (!btn) return;
-    var theme = currentTheme();
-    btn.textContent = theme === "dark" ? "Light" : "Dark";
-  }
-
-  function toggleTheme(){
-    var next = currentTheme() === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("flownarrate-theme", next); } catch(e) { /* ignore */ }
-    syncThemeButton();
-  }
-
-  function toggleNav(){
-    var links = document.getElementById('nav-links');
-    var btn = document.getElementById('nav-toggle');
-    var isOpen = links.classList.toggle('open');
-    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  }
-
-  document.querySelectorAll('#nav-links a').forEach(function(link){
-    link.addEventListener('click', function(){
-      var links = document.getElementById('nav-links');
-      var btn = document.getElementById('nav-toggle');
-      links.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  (function(){
-    var pills = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
-    var posts = Array.prototype.slice.call(document.querySelectorAll('#posts-grid .post'));
-    var empty = document.getElementById('post-empty');
-    var status = document.getElementById('filter-status');
-    function matches(post, format){ return format === 'all' || post.getAttribute('data-format') === format; }
-    pills.forEach(function(pill){
-      var format = pill.getAttribute('data-filter');
-      // Formats with no posts yet stay out of the way until their first post goes up.
-      if (format !== 'all' && !posts.some(function(post){ return matches(post, format); })) pill.hidden = true;
-      pill.addEventListener('click', function(){
-        var shown = 0;
-        posts.forEach(function(post){
-          var match = matches(post, format);
-          post.style.display = match ? '' : 'none';
-          if (match) shown++;
-        });
-        pills.forEach(function(p){ p.setAttribute('aria-pressed', p === pill ? 'true' : 'false'); });
-        empty.hidden = shown !== 0;
-        status.textContent = shown + (shown === 1 ? ' post' : ' posts') + ' shown';
-      });
-    });
-  })();
-
-  var yearEl = document.getElementById('copyright-year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  syncThemeButton();
-</script>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/blog.js" defer></script>
 
 </body>
 </html>

@@ -14,6 +14,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1D0E2C">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23311847%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27monospace%27 font-size=%2718%27 font-weight=%27700%27 fill=%27%23EC4067%27 text-anchor=%27middle%27%3Efn%3C/text%3E%3C/svg%3E">
 <title>FlowNarrate: automation and Power Platform, narrated clearly</title>
@@ -89,7 +90,7 @@
 <div class="lights" aria-hidden="true"></div>
 <nav>
   <a href="/" class="brand">flow<span class="dot">·</span>narrate</a>
-  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav()">
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">
     <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>Menu
   </button>
   <ul id="nav-links">
@@ -97,7 +98,9 @@
     <li><a href="tools.html">Tools</a></li>
     <li><a href="video.html">Video</a></li>
     <li><a href="#about">About</a></li>
-    <li><button type="button" id="theme-toggle" class="theme-toggle" onclick="toggleTheme()">Dark</button></li>
+    <li><a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">Contact<span class="sr-only"> me on LinkedIn (opens in a new tab)</span></a></li>
+    <li class="needs-js"><button type="button" class="search-open" aria-keyshortcuts="Control+K Meta+K">Search</button></li>
+    <li class="needs-js"><button type="button" id="theme-toggle">Dark<span class="sr-only"> mode</span></button></li>
   </ul>
 </nav>
 
@@ -116,10 +119,24 @@
 
 <section class="top">
   <div class="top-text">
-    <h1><span class="line">Most flows get built. </span><span class="line">Fewer get explained.</span></h1>
+    <h1>Most flows get built. Fewer get explained.</h1>
     <p class="lead">I’m Simone, a Microsoft Certified Trainer. FlowNarrate is where I explain the decisions behind business systems, in plain English.</p>
     <div class="ctas"><a href="blog.html" class="btn btn-primary">Read the posts</a><a href="#about" class="btn">See what I do</a></div>
   </div>
+  <img fetchpriority="high" src="images/simone-portrait.webp" width="454" height="454" alt="Simone Palmer-Thompson">
+</section>
+
+<section class="section" id="latest">
+  <div class="bar"><h2>Latest narrations</h2><a href="blog.html">All posts</a></div>
+  <ul class="latest" role="list">
+    <li><time datetime="2026-12-24">24 Dec 2026</time><div><h3><a href="automations-to-check-before-new-year.html">Five automations to check before New Year</a></h3><p>What can stop over the break, where to look and what to do, with a checklist to copy and a 43 second video.</p></div></li>
+    <li><time datetime="2026-12-08">8 Dec 2026</time><div><h3><a href="devops-people-access.html">The people side of DevOps: who gets the keys, and for how long</a></h3><p>Four doors into an environment, group-based access, just-in-time admin roles, and a leaver task for your key cupboard.</p></div></li>
+    <li><time datetime="2026-12-03">3 Dec 2026</time><div><h3><a href="power-automate-try-catch-error-handling.html">Try and catch in Power Automate: handle errors with scopes and run after</a></h3><p>Build try, catch and finally with scopes and Configure run after, read the real error with result(), and avoid the traps.</p></div></li>
+    <li><time datetime="2026-12-03">3 Dec 2026</time><div><h3><a href="odata-filter-query-cheat-sheet.html">OData filter queries in Power Automate: a cheat sheet with examples</a></h3><p>Operators, text functions, null, lookups and dates, plus the mistakes that make a filter return nothing.</p></div></li>
+  </ul>
+</section>
+
+<section class="section">
   <table class="told">
     <caption>Three steps from an expenses system, before and after</caption>
     <thead><tr><th scope="col">What the system says</th><th scope="col">What it means</th></tr></thead>
@@ -129,7 +146,37 @@
       <tr><td><code>Compose 3</code></td><td>Whoever asked gets told the answer.</td></tr>
     </tbody>
   </table>
-  <div class="proof-row">
+</section>
+
+<section class="section" id="tools">
+  <div class="bar"><h2>Free tools</h2><a href="tools.html">All tools</a></div>
+  <p>No sign-in, and nothing you type leaves your browser.</p>
+  <ul class="tools" role="list">
+      <li><a href="tools/power-automate-expression-builder.html"><span>Expression builder</span></a></li>
+      <li><a href="tools/trigger-condition-builder.html"><span>Trigger conditions</span></a></li>
+      <li><a href="tools/formatdatetime-generator.html"><span>formatDateTime</span></a></li>
+      <li><a href="tools/sharepoint-column-formatting.html"><span>Column formatting</span></a></li>
+      <li><a href="tools/svg-to-power-apps-image.html"><span>SVG to Power Apps</span></a></li>
+      <li><a href="tools/parse-json-schema-generator.html"><span>Parse JSON schema</span></a></li>
+      <li><a href="tools/parse-json-schema-loosener.html"><span>Schema loosener</span></a></li>
+      <li><a href="tools/adaptive-card-builder.html"><span>Adaptive Cards</span></a></li>
+      <li><a href="tools/flow-error-handler.html"><span>Error handler</span></a></li>
+      <li><a href="tools/html-email-table.html"><span>HTML email table</span></a></li>
+      <li><a href="tools/odata-filter-query-builder.html"><span>OData query</span></a></li>
+      <li><a href="tools/fetchxml-builder.html"><span>FetchXML</span></a></li>
+      <li><a href="tools/microsoft-forms-prefill-link-builder.html"><span>Forms pre-filled links</span></a></li>
+    </ul>
+</section>
+
+<section class="section about" id="about">
+  <div>
+      <h2>Written by someone who has to explain this for a living</h2>
+      <p>I am a Microsoft Certified Trainer, working across automation, AI and business systems. My work is in the Microsoft ecosystem, spanning Dynamics 365 and Dataverse architecture, Copilot Studio multi-agent design, and building Power Platform governance frameworks for large public-sector environments.</p>
+      <p>Outside Power Platform work: a recent side project rebuilt <a href="https://navigatingseasons.co.uk" target="_blank" rel="noopener">navigatingseasons.co.uk<span class="sr-only"> (opens in a new tab)</span></a>, a BACP-accredited counselling practice’s site, off a page-builder onto hand-built, accessibility-first HTML.</p>
+      <p>Working through something similar and want a second pair of eyes? Message me on LinkedIn.</p>
+      <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener" class="btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.68-2.91V8.48Z"/></svg>Connect on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+  </div>
+  <div>
     <h2>Verified by Microsoft</h2>
     <ul class="proof" role="list">
       <li><a href="https://learn.microsoft.com/en-us/users/simone-9570/credentials/8634052aba38a50b" target="_blank" rel="noopener"><b>AB-100</b><span>Agentic AI Business Solutions Architect Expert</span><span class="sr-only"> (opens in a new tab)</span></a></li>
@@ -139,95 +186,14 @@
   </div>
 </section>
 
-<section class="section about" id="about">
-  <img src="images/simone.webp" width="500" height="500" alt="Simone Palmer-Thompson" loading="lazy">
-  <div>
-      <h2>Written by someone who has to explain this for a living</h2>
-      <p>I am a Microsoft Certified Trainer, working across automation, AI and business systems. My work is in the Microsoft ecosystem, spanning Dynamics 365 and Dataverse architecture, Copilot Studio multi-agent design, and building Power Platform governance frameworks for large public-sector environments.</p>
-      <p>Outside Power Platform work: a recent side project rebuilt <a href="https://navigatingseasons.co.uk" target="_blank" rel="noopener">navigatingseasons.co.uk<span class="sr-only"> (opens in a new tab)</span></a>, a BACP-accredited counselling practice’s site, off a page-builder onto hand-built, accessibility-first HTML.</p>
-      <p>Working through something similar and want a second pair of eyes? Message me on LinkedIn.</p>
-      <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener" class="btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.68-2.91V8.48Z"/></svg>Connect on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
-  </div>
-</section>
-
-<section class="section" id="latest">
-  <div class="bar"><h2>Latest narrations</h2><a href="blog.html">All posts</a></div>
-  <ul class="bento" role="list"><li><a href="automations-to-check-before-new-year.html"><span class="art art-check" aria-hidden="true"><span class="cal"><i>January</i><b>1</b></span><span class="ticks"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i><i class="todo"></i></span></span><span class="t">Five automations to check before New Year</span></a><time datetime="2026-12-24">24 Dec 2026</time></li>
-<li><a href="devops-people-access.html"><span class="art art-doors" aria-hidden="true"><span class="doors"><i>Sign-in</i><i>Licence</i><i>Group</i><i>Role</i></span><span class="key"><svg viewBox="-8 -4 190 290"><g fill="#E58AC8"><circle cx="84" cy="84" r="84"/><rect x="64" y="150" width="40" height="110" rx="14"/><rect x="98" y="192" width="38" height="24" rx="7"/><rect x="98" y="228" width="28" height="24" rx="7"/></g><g fill="#141418"><circle cx="62" cy="76" r="8"/><circle cx="106" cy="76" r="8"/><path d="M62 98q22 20 44 0" fill="none" stroke="#141418" stroke-width="7" stroke-linecap="round"/></g></svg></span></span><span class="t">The people side of DevOps: who gets the keys, and for how long</span></a><time datetime="2026-12-08">8 Dec 2026</time></li>
-<li><a href="power-automate-try-catch-error-handling.html"><span class="art art-try" aria-hidden="true"><span class="try-art"><i>Try</i><i>Catch</i></span></span><span class="t">Try and catch in Power Automate: handle errors with scopes and run after</span></a><time datetime="2026-12-03">3 Dec 2026</time></li>
-<li><a href="odata-filter-query-cheat-sheet.html"><span class="art art-code" aria-hidden="true"><span class="code-art"><i>statuscode eq 1</i><i>and amount gt 500</i></span></span><span class="t">OData filter queries in Power Automate: a cheat sheet with examples</span></a><time datetime="2026-12-03">3 Dec 2026</time></li>
-</ul>
-</section>
-
-<section class="section" id="tools">
-  <div class="bar"><h2>Free tools</h2><a href="tools.html">All tools</a></div>
-  <p>No sign-in, and nothing you type leaves your browser.</p>
-  <ul class="tools" role="list">
-      <li><a href="tools/power-automate-expression-builder.html"><svg class="tool-row-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4c-2 0-2 2-2 4s-1 4-2 4c1 0 2 2 2 4s0 4 2 4"/><path d="M16 4c2 0 2 2 2 4s1 4 2 4c-1 0-2 2-2 4s0 4-2 4"/><path d="M10 12h4"/></svg><span>Expression builder</span></a></li>
-      <li><a href="tools/trigger-condition-builder.html"><svg class="tool-row-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7.5V18l-4 2v-7.5z"/></svg><span>Trigger conditions</span></a></li>
-      <li><a href="tools/formatdatetime-generator.html"><svg class="tool-row-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/><path d="M8 14h2M12 14h2M8 17h2"/></svg><span>formatDateTime</span></a></li>
-      <li><a href="tools/sharepoint-column-formatting.html"><svg class="tool-row-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 5v14M15 5v14"/><rect x="9.8" y="10.8" width="4.4" height="7.4" fill="currentColor" stroke="none" opacity="0.3"/></svg><span>Column formatting</span></a></li>
-      <li><a href="tools/svg-to-power-apps-image.html"><svg class="tool-row-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-10 8"/></svg><span>SVG to Power Apps</span></a></li>
-      <li><a href="tools/parse-json-schema-generator.html"><svg class="tool-row-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="5" rx="1"/><rect x="15" y="9.5" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M6 8v10.5h9M6 12h9"/></svg><span>Parse JSON schema</span></a></li>
-      <li><a href="tools/parse-json-schema-loosener.html"><svg class="tool-row-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.8"/><path d="M12 15v2"/></svg><span>Schema loosener</span></a></li>
-      <li><a href="tools/adaptive-card-builder.html"><svg class="tool-row-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6.5 8.5h11M6.5 11.5h7"/><rect x="6.5" y="14.5" width="4.5" height="2.5" rx="0.6"/><rect x="13" y="14.5" width="4.5" height="2.5" rx="0.6"/></svg><span>Adaptive Cards</span></a></li>
-      <li><a href="tools/flow-error-handler.html"><svg class="tool-row-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9 16H3z"/><path d="M12 10v4"/><circle cx="12" cy="16.8" r="0.4" fill="currentColor"/></svg><span>Error handler</span></a></li>
-      <li><a href="tools/html-email-table.html"><svg class="tool-row-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><span>HTML email table</span></a></li>
-      <li><a href="tools/odata-filter-query-builder.html"><svg class="tool-row-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><path d="M8 10.5h5"/></svg><span>OData query</span></a></li>
-      <li><a href="tools/fetchxml-builder.html"><svg class="tool-row-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8V6"/><path d="M5 12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8"/></svg><span>FetchXML</span></a></li>
-      <li><a href="tools/microsoft-forms-prefill-link-builder.html"><svg class="tool-row-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8"/><path d="M8.5 16.5l1.5 1.5 3-3"/></svg><span>Forms pre-filled links</span></a></li>
-    </ul>
-</section>
-
 </main>
 
 <footer>
   <div><a href="/">flownarrate.com</a> &middot; &copy; <span id="copyright-year"></span></div>
-  <div class="footer-links"><a href="privacy.html">Privacy</a> <a href="feed.xml">RSS</a> <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">LinkedIn</a> <span>AB-100 Certified</span> <span>Microsoft Certified Trainer</span></div>
+  <div class="footer-links"><a href="privacy.html">Privacy and cookies</a> <a href="feed.xml">RSS</a> <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">LinkedIn</a> <span>AB-100 Certified</span> <span>Microsoft Certified Trainer</span></div>
 </footer>
 
-<script>
-  function currentTheme(){
-    var attr = document.documentElement.getAttribute("data-theme");
-    if (attr) return attr;
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
-
-  function syncThemeButton(){
-    var btn = document.getElementById("theme-toggle");
-    if (!btn) return;
-    var theme = currentTheme();
-    btn.textContent = theme === "dark" ? "Light" : "Dark";
-  }
-
-  function toggleTheme(){
-    var next = currentTheme() === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("flownarrate-theme", next); } catch(e) { /* ignore */ }
-    syncThemeButton();
-  }
-
-  function toggleNav(){
-    var links = document.getElementById('nav-links');
-    var btn = document.getElementById('nav-toggle');
-    var isOpen = links.classList.toggle('open');
-    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  }
-
-  document.querySelectorAll('#nav-links a').forEach(function(link){
-    link.addEventListener('click', function(){
-      var links = document.getElementById('nav-links');
-      var btn = document.getElementById('nav-toggle');
-      links.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  var yearEl = document.getElementById('copyright-year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  syncThemeButton();
-</script>
+<script src="/assets/site.js" defer></script>
 
 <script src="/assets/season/season.js" defer></script>
 </body>

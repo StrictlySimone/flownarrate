@@ -3,6 +3,15 @@ function onPage(id, init){
   if (document.getElementById(id)) init();
 }
 
+// Marks a field as wrong, or clears it, with the reason in the message under it.
+function fieldState(inputId, messageId, message, isError){
+  const input = document.getElementById(inputId), note = document.getElementById(messageId);
+  if (note.textContent !== message) note.textContent = message;
+  note.classList.toggle('is-error', isError);
+  input.setAttribute('aria-describedby', messageId);
+  if (isError) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+}
+
 const exprDefs = {
   addDays: {
     fields: [
@@ -266,6 +275,8 @@ function updateSvgOutput(){
     result = 'Could not encode this SVG, check the markup is valid.';
   }
   document.getElementById('svg-result').textContent = result;
+  const wrong = Boolean(svg) && !result.startsWith('"data:');
+  fieldState('svg-input', 'svg-error', wrong ? result : '', wrong);
 }
 
 function copySvg(){
@@ -308,9 +319,8 @@ function inferSchema(value){
 
 function updateJsonSchema(){
   const raw = document.getElementById('json-input').value;
-  const errorEl = document.getElementById('json-error');
   if (!raw.trim()) {
-    errorEl.textContent = 'Paste a sample payload above to get its schema.';
+    fieldState('json-input', 'json-error', 'Paste a sample payload above to get its schema.', false);
     document.getElementById('json-schema-result').textContent = '';
     return;
   }
@@ -318,9 +328,9 @@ function updateJsonSchema(){
     const parsed = JSON.parse(raw);
     const schema = inferSchema(parsed);
     document.getElementById('json-schema-result').textContent = JSON.stringify(schema, null, 2);
-    errorEl.textContent = '';
+    fieldState('json-input', 'json-error', '', false);
   } catch(e){
-    errorEl.textContent = 'That is not valid JSON, the schema will update once it parses.';
+    fieldState('json-input', 'json-error', 'That isn’t valid JSON yet. Look for a missing comma, quote or bracket. The schema updates as soon as it’s fixed.', true);
   }
 }
 
@@ -392,9 +402,8 @@ function loosenSchema(node){
 
 function updateLoosenedSchema(){
   const raw = document.getElementById('loosen-input').value;
-  const errorEl = document.getElementById('loosen-error');
   if (!raw.trim()) {
-    errorEl.textContent = 'Paste a Parse JSON schema above to loosen it.';
+    fieldState('loosen-input', 'loosen-error', 'Paste a Parse JSON schema above to loosen it.', false);
     document.getElementById('loosen-result').textContent = '';
     return;
   }
@@ -402,9 +411,9 @@ function updateLoosenedSchema(){
     const parsed = JSON.parse(raw);
     const loosened = loosenSchema(parsed);
     document.getElementById('loosen-result').textContent = JSON.stringify(loosened, null, 2);
-    errorEl.textContent = 'Removes every "required" array and allows null on every property type, so the action stops throwing when a field is missing.';
+    fieldState('loosen-input', 'loosen-error', 'Removes every “required” array and allows null on every property type, so the action stops throwing when a field is missing.', false);
   } catch(e){
-    errorEl.textContent = 'That is not valid JSON, paste a schema (the output of the Parse JSON schema generator works directly).';
+    fieldState('loosen-input', 'loosen-error', 'That isn’t valid JSON yet. Look for a missing comma, quote or bracket, or paste a schema from the Parse JSON schema generator.', true);
   }
 }
 
@@ -1688,6 +1697,14 @@ function pfLoadExample(slug){
   pfSetExample(ex);
 }
 
+// Examples and "start with your own form" overwrite what's in the boxes. Ask first if the visitor has typed anything.
+let pfTyped = false;
+async function pfReplace(action){
+  if (pfTyped && !await FN.confirm('Replace what you’ve typed?', 'This clears the boxes in this tool, and you can’t undo it.', 'Replace it')) return;
+  pfTyped = false;
+  action();
+}
+
 // Clear everything, ready for the visitor's own form.
 function pfStartOwn(){
   ['pf-sample', 'pf-form-text', 'pf-titles', 'pf-notes', 'pf-reply', 'pf-paste'].forEach(id => { document.getElementById(id).value = ''; });
@@ -1706,6 +1723,7 @@ function pfStartOwn(){
 // Browsers can restore the sample link after Back; read it straight away.
 // Otherwise open on a random example, so the first view shows the tool working.
 onPage('pf-sample', function(){
+  document.querySelector('main').addEventListener('input', () => { pfTyped = true; });
   pfShowMode();
   if (document.getElementById('pf-sample').value.trim()) pfReadSample();
   else pfLoadExample();
@@ -1778,44 +1796,3 @@ function exSubmit(){
 }
 
 onPage('ex-form', exRenderForm);
-
-function currentTheme(){
-  var attr = document.documentElement.getAttribute("data-theme");
-  if (attr) return attr;
-  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-
-function syncThemeButton(){
-  var btn = document.getElementById("theme-toggle");
-  if (!btn) return;
-  var theme = currentTheme();
-  btn.textContent = theme === "dark" ? "Light" : "Dark";
-}
-
-function toggleTheme(){
-  var next = currentTheme() === "dark" ? "light" : "dark";
-  document.documentElement.setAttribute("data-theme", next);
-  try { localStorage.setItem("flownarrate-theme", next); } catch(e) { /* ignore */ }
-  syncThemeButton();
-}
-
-function toggleNav(){
-  var links = document.getElementById('nav-links');
-  var btn = document.getElementById('nav-toggle');
-  var isOpen = links.classList.toggle('open');
-  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-}
-
-document.querySelectorAll('#nav-links a').forEach(function(link){
-  link.addEventListener('click', function(){
-    var links = document.getElementById('nav-links');
-    var btn = document.getElementById('nav-toggle');
-    links.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
-  });
-});
-
-var yearEl = document.getElementById('copyright-year');
-if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-syncThemeButton();
