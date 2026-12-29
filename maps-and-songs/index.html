@@ -39,12 +39,23 @@
     <link rel="icon" type="image/png" href="./icon-192.png" />
     <link rel="apple-touch-icon" href="./icon-180.png" />
     <meta name="apple-mobile-web-app-title" content="Maps &amp; Songs" />
-    <meta name="theme-color" content="#004b36" />
+    <meta name="theme-color" content="#004934" />
+    <!-- Free music and the map are needed first, so the browser gets ready to reach them. -->
+    <link rel="preconnect" href="https://api.audius.co" crossorigin />
+    <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
+    <link
+      rel="preload"
+      href="./assets/atkinson-hyperlegible-next-latin-wght-normal-C_xdwKcO.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <title>Maps &amp; Songs</title>
-    <script type="module" crossorigin src="./assets/index-DtjWGRvz.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BI2XnOme.css">
+    <script type="module" crossorigin src="./assets/index-BtlwEHex.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BfJYQxQu.css">
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Maps &amp; Songs needs JavaScript. Turn it on in your browser’s settings, then reload this page.</noscript>
   </body>
 </html>

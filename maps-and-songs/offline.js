@@ -1,8 +1,8 @@
 // Runs beside the app and lets it open with no signal. The build fills in the two names below.
 // Maps, routes and music come from other sites and are never kept.
-const FILES = ["./","assets/LiveMap-c36JcP_t.js","assets/PlanMap-Da-d5oU8.js","assets/atkinson-hyperlegible-next-extra-wght-normal-B7--D2re.woff2","assets/atkinson-hyperlegible-next-latin-ext-wght-normal-CEqc2yT1.woff2","assets/atkinson-hyperlegible-next-latin-wght-normal-C_xdwKcO.woff2","assets/index-BI2XnOme.css","assets/index-DtjWGRvz.js","assets/inter-latin-wght-normal-CYcOjjCb.woff2","assets/pinIcons-Dm-WlkDT.js","assets/pinIcons-vh-t_kPv.css"]
+const FILES = ["./","assets/LiveMap-DYRLBkuG.js","assets/PlanMap-B80OEadU.js","assets/atkinson-hyperlegible-next-extra-wght-normal-B7--D2re.woff2","assets/atkinson-hyperlegible-next-latin-ext-wght-normal-CEqc2yT1.woff2","assets/atkinson-hyperlegible-next-latin-wght-normal-C_xdwKcO.woff2","assets/index-BfJYQxQu.css","assets/index-BtlwEHex.js","assets/inter-latin-wght-normal-CYcOjjCb.woff2","assets/maplibre-gl-worker-nLUNR9hF.js","assets/pinIcons-CebEg52-.js","assets/pinIcons-vh-t_kPv.css"]
 const PREFIX = 'maps-and-songs-'
-const CACHE = PREFIX + '8b945a6626'
+const CACHE = PREFIX + '35bc100769'
 const SLOW_MS = 4000
 
 self.addEventListener('install', (event) => {
