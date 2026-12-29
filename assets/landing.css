@@ -9,6 +9,9 @@
   :root:not([data-theme="light"]){--sky:#14233A;--sun:#F3EBD0;--cloud:#2B3D57;--far:#1D3A3C;--hill:#1C4438;--ground:#1F5540;--leaf:#17402F;--leaf2:#215A41;--trunk:#2A211A;--wall:#2C3A4A;--win:#FFD978;--tar:#1B1E23;--kerb:#7C858E;--dash:#69727B;}
 }
 
+/* The bar at the top is green here, to match the app */
+body>nav{--night:#00382A;--dusk-rule:#3F7A68;--paper:#00382A;--ink:#fff;--ink-soft:#CFE6DD;--succeeded:#FFCF1F;}
+
 .hero{display:flex;align-items:center;justify-content:space-between;gap:24px 48px;padding:36px var(--edge);background:var(--sign);color:var(--sign-ink);}
 .hero h1{max-width:18ch;font-size:clamp(2.1rem,4.6vw,3.6rem);}
 .hero p{margin-top:12px;font-size:1.3rem;line-height:1.45;}

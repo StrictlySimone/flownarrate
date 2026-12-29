@@ -22,6 +22,7 @@ Clean, light and professional (Simone, 29 Dec 2026). Simone said the earlier hom
 ## Colour
 
 - Tokens live once, at the top of `assets/site.css`. Use the variables, never raw hex, so light and dark mode both work.
+- **On the Maps & Songs landing page the bar is green**, to match the app (Simone, 29 Dec 2026). `assets/landing.css` changes the tokens; every other page keeps purple.
 - **The purple bar** at the top swaps the same tokens for light-on-purple values, so the menu needs no special case.
 - **Accent:** `--succeeded` (plum in light, pink in dark) marks links and the main button. `--ok`, `--warning` and `--failed` only carry status meaning.
 - **Code blocks** stay dark in both themes.
