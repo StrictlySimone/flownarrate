@@ -89,6 +89,11 @@ for path in sorted(pages):
         if s and not s.startswith(("http", "data:")):
             fs = os.path.join(os.path.dirname(path), s) if not s.startswith("/") else s.lstrip("/")
             if not os.path.exists(fs): bad(path, f"missing image file: {s}")
+if os.path.exists("assets/icons.svg"):
+    drawn = set(re.findall(r'<symbol id="([^"]+)"', open("assets/icons.svg", encoding="utf-8").read()))
+    for path in pages:
+        for used in re.findall(r'/assets/icons\.svg#([^"]+)"', open(path, encoding="utf-8").read()):
+            if used not in drawn: bad(path, f"icon {used} is not in assets/icons.svg")
 for t, ps in titles.items():
     if len(ps) > 1: bad(", ".join(ps), "share the same <title>")
 for d, ps in descs.items():

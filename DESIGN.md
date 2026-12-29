@@ -13,7 +13,8 @@ Clean, light and professional (Simone, 29 Dec 2026). Simone said the earlier hom
 - A slim purple bar at the top. Everything below it is plain paper with dark text.
 - The photo of Simone is round (Simone prefers it) and level with the heading.
 - Big, clear headings. Lists with one line above each entry, instead of cards.
-- Purple and pink are used for the bar, links and the main button only.
+- Purple and pink are used for the bar, links, the main button, the icons, and one full-width purple band on the homepage behind "What the system says". Simone found the version without them too plain.
+- **Icons are back** (Simone likes them): one line drawing per post and tool, in plum, straight on the page and big enough to see. They are hidden from screen readers because the title beside them says the same.
 - **Easy to read with low vision comes first:** text contrast of at least 7:1, 18px text or larger for reading, links always underlined, and nothing lost at 200% text or 400% zoom.
 - "What the system says" and "What it means" stays on the homepage as a real table.
 - **Turned down, do not bring back:** icons in coloured tiles, gradients, grids of matching cards, picture tiles for posts, a tilted 3D panel ("looks cheap"), a flow diagram with a slider ("doesn't make much sense"), and tabs on the homepage.
@@ -45,11 +46,11 @@ Clean, light and professional (Simone, 29 Dec 2026). Simone said the earlier hom
 
 - **Homepage order:** who Simone is with the photo level with the heading, latest posts, the before and after table, tools, then about with the Microsoft credentials.
 - **Other pages** open with the title on plain paper.
-- **Posts** are a list everywhere: date, title, one sentence.
+- **Posts** are a list everywhere: icon, title, one sentence, date.
 - Long posts have an "On this page" list beside the text on wide screens.
 - On wide screens, tools with one result show it beside the fields.
 - No arrows on links or buttons, except "← Back to FlowNarrate".
-- Tools are a plain list: name, what it does, which product it is for.
+- Tools are a list: icon, name, what it does, which product it is for.
 
 ## Motion and controls
 

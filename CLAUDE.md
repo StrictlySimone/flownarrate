@@ -16,23 +16,23 @@ Static site served by GitHub Pages at **https://www.flownarrate.com** (see `CNAM
 - **No cookie banner:** the site sets no cookies. If analytics, adverts or an embed that sets cookies is ever added, it needs consent before it loads, and `privacy.html` must change in the same commit.
 - Link to the homepage as `/` (its canonical URL), never `index.html`.
 - Every page's `<head>` links the RSS feed (`feed.xml`) and every footer has an RSS link; keep both on new pages.
-- No decorative icons, icon tiles, gradients or picture tiles. Posts and tools are listed by name, with a line above each. (`assets/icons/` is left over from the old look and is not used on pages.)
+- Every post and tool has its own line drawing in `assets/icons.svg`, one `<symbol>` per page with the page's slug as its `id` (Simone likes the icons, 29 Dec 2026). Use it with `<svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#<slug>"/></svg>`. No coloured tiles or boxes behind them, no gradients, no picture tiles.
 - Tool pages live in `tools/` and share `assets/tools.css` and `assets/tools.js` (loaded with `defer`, so it never blocks the first paint). The JS only initialises tools present on the page, through `onPage(id, init)` at the end of each tool's block.
 
 ## Publishing a new post: checklist
 
 Do all of these in the same commit as the post itself.
 
-1. **The post page** (`<slug>.html` at the root), linked to `assets/post.js`: copy the `<head>` of an existing post and update `<title>`, description, canonical, `og:*` and `twitter:*` tags, the `<time datetime>` and the `BlogPosting` JSON-LD (`headline`, `description`, `url`, `mainEntityOfPage`, `datePublished`).
+1. **The post page** (`<slug>.html` at the root), linked to `assets/post.js`: copy the `<head>` of an existing post and update `<title>`, description, canonical, `og:*` and `twitter:*` tags, the `<time datetime>` and the `BlogPosting` JSON-LD (`headline`, `description`, `url`, `mainEntityOfPage`, `datePublished`). Draw its icon in `assets/icons.svg` in the same style (24 by 24, line only) and change the slug in the `page-icon` at the top of the page.
 2. **`blog.html`**: add the post to the top of `#posts-grid`, copying the one below it, with the right `data-format`. Also add the post to the `blogPost` list in the JSON-LD.
-3. **`index.html`**: "Latest narrations" (`.latest`) shows the four latest posts: date, title and one sentence. Add the new one first as an `<li>` and remove the oldest.
+3. **`index.html`**: "Latest narrations" (`.latest`) shows the four latest posts: icon, title, one sentence and date. Add the new one first as an `<li>` and remove the oldest.
 4. **`sitemap.xml`**: add a `<url>` entry with `<lastmod>` set to the publish date. Update `<lastmod>` for `blog.html` and `/` (the homepage) too.
 5. **`llms.txt`**: add the post to the top of the `## Posts` list as `- [Title](https://www.flownarrate.com/<slug>.html): one-sentence summary`.
 6. **`feed.xml`**: add an `<item>` at the top (title, link, `guid`, `pubDate` in RFC 822 format such as `Fri, 02 Oct 2026 09:00:00 +0000`, category, description) and set `<lastBuildDate>` to the same date. Copy the `<link rel="alternate" type="application/rss+xml" …>` line into the new page's `<head>`.
 
 ## Adding or changing a tool: checklist
 
-1. Create `tools/<slug>.html` from an existing tool page. Update the title, description, canonical, `og:*`, `twitter:*`, the `WebApplication` and `BreadcrumbList` JSON-LD, the intro and the "How to use it" steps.
+1. Create `tools/<slug>.html` from an existing tool page, and add its icon to `assets/icons.svg`. Update the title, description, canonical, `og:*`, `twitter:*`, the `WebApplication` and `BreadcrumbList` JSON-LD, the intro and the "How to use it" steps.
 2. Put the tool's JS in `assets/tools.js` and initialise it with `onPage('<an element id from the tool>', ...)`.
 3. Add an entry to `tools.html`, add it to the `ItemList` JSON-LD there, and add it to the "More free tools" list on every other tool page.
 4. **`sitemap.xml`**: add a `<url>` entry, and update `<lastmod>` for `tools.html`.
