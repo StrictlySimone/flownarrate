@@ -22,7 +22,7 @@
 .latest p{max-width:62ch;}
 
 /* What the system says, and what it means: the one purple band on the page */
-.band{margin-bottom:72px;padding-block:64px;background:var(--dusk);color:var(--ink);}
+.band{margin-bottom:72px;padding-block:64px;background:var(--night);color:var(--ink);}
 .band code{color:var(--succeeded);}
 .told{font-size:1.25rem;}
 .told caption{padding-bottom:16px;text-align:left;font-weight:700;font-size:clamp(1.6rem,2.6vw,2.1rem);line-height:1.2;letter-spacing:-.01em;}
