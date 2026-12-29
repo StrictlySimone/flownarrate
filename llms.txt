@@ -34,6 +34,11 @@ All the tools are free, need no sign-in and run entirely in the browser. [Tools 
 - [SVG to Power Apps image converter](https://www.flownarrate.com/tools/svg-to-power-apps-image.html): Convert SVG markup into a data URI you can paste into a Power Apps Image control's Image property.
 - [Trigger condition and filter builder](https://www.flownarrate.com/tools/trigger-condition-builder.html): Build Power Automate trigger conditions or Power Fx Filter formulas from simple rows, combined with AND or OR.
 
+## App
+
+- [About Maps & Songs](https://www.flownarrate.com/about-maps-and-songs.html): What the app does. It measures a journey in songs instead of minutes, for walking, buses, trams, trains and driving.
+- [Open Maps & Songs](https://www.flownarrate.com/maps-and-songs/): The app itself. Free, no account, runs in the browser. It is a prototype.
+
 ## Optional
 
 - [All posts](https://www.flownarrate.com/blog.html): Index of every FlowNarrate post.

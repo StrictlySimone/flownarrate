@@ -88,6 +88,7 @@ window.FN = {};
     status.innerHTML = '<span class="spinner" aria-hidden="true"></span>Loading…';
     try {
       entries = (await Promise.all(sources.map(read))).flat();
+      entries.push({ href: '/about-maps-and-songs.html', title: 'Maps & Songs', about: 'A free app that measures your journey in songs instead of minutes.', kind: 'App', extra: 'music map walk bus tram train' });
       show();
     } catch(e) {
       status.textContent = 'Search couldn’t load. Check your connection, then try again. ';

@@ -38,6 +38,11 @@ Do all of these in the same commit as the post itself.
 4. **`sitemap.xml`**: add a `<url>` entry, and update `<lastmod>` for `tools.html`.
 5. **`llms.txt`**: add it to the `## Tools` list.
 
+## Maps & Songs
+
+- `maps-and-songs/` is the built app. Never edit it here: change the private `maps-and-songs` repo, build it, and copy `dist` over. The app is `noindex` and stays out of the sitemap.
+- `about-maps-and-songs.html` is its landing page (`assets/landing.css`, `assets/landing.js`) and is the page to share. When the app changes, check that its words, pictures (`images/maps-and-songs/`), sharing card and `llms.txt` entry are still true.
+
 ## Seasonal extras
 
 The homepage has a greeting, decorations and music for Christmas 2026 and New Year. They stop showing after 1 January 2027 on the visitor's clock. To remove the code: delete `assets/season/`, and in `index.html` the `season.css` link, the inline script after it, `.lights`, the `.season-note` section and the `season.js` script. Then take the decorations sentence out of `privacy.html`.

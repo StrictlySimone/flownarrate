@@ -61,3 +61,8 @@
   .told{font-size:1.125rem;}
 }
 @media(max-width:380px){.tools{grid-template-columns:minmax(0,1fr);}}
+
+/* Maps & Songs */
+.app{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:32px 56px;}
+.app img{display:block;width:100%;height:auto;border-radius:12px;}
+@media(max-width:899px){.app{grid-template-columns:minmax(0,1fr);}}
