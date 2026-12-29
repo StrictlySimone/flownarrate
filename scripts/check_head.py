@@ -58,7 +58,7 @@ for path in sorted(pages):
     p = Page(); p.feed(html)
     robots = p.meta.get("robots", "")
     noindex = "noindex" in robots
-    url = BASE + "/" + ("" if path == "index.html" else path)
+    url = BASE + "/" + re.sub(r"(^|/)index\.html$", r"\1", path)
     if REQUIRE_ROBOTS and not robots: bad(path, "no robots meta tag")
     if not p.title.strip(): bad(path, "no <title>")
     if not p.meta.get("description"): bad(path, "no meta description")

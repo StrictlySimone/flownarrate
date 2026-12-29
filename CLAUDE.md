@@ -40,8 +40,8 @@ Do all of these in the same commit as the post itself.
 
 ## Maps & Songs
 
-- `maps-and-songs/` is the built app. Never edit it here: change the private `maps-and-songs` repo, build it, and copy `dist` over. The app is `noindex` and stays out of the sitemap.
-- `about-maps-and-songs.html` is its landing page (`assets/landing.css`, `assets/landing.js`) and is the page to share. When the app changes, check that its words, pictures (`images/maps-and-songs/`), sharing card and `llms.txt` entry are still true.
+- `maps-and-songs/app/` is the built app (https://www.flownarrate.com/maps-and-songs/app/). Never edit it here: change the private `maps-and-songs` repo, build it, and copy `dist` over that folder only. The app is `noindex` and stays out of the sitemap.
+- `maps-and-songs/index.html` is its landing page (`assets/landing.css`, `assets/landing.js`) and is the page to share, at https://www.flownarrate.com/maps-and-songs/. `maps-and-songs/offline.js` clears the helper left on people's devices from when the app was at that address. When the app changes, check that its words, pictures (`images/maps-and-songs/`), sharing card and `llms.txt` entry are still true.
 
 ## Seasonal extras
 
@@ -60,7 +60,7 @@ The homepage has a greeting, decorations and music for Christmas 2026 and New Ye
 These run quietly in the background, so they are easy to forget. Treat them as part of every page change, not an extra.
 
 - **Per page `<head>`:** one `<title>` and one meta description that are unique to the page, a canonical URL on `https://www.flownarrate.com`, `og:*` and `twitter:*` tags, and `<meta name="robots" content="index, follow">` (`404.html` and `tools/example-form.html` are `noindex` and stay out of the sitemap). The `og:image` points at a file that exists in `images/`. When the sharing picture changes, give it a new file name: WhatsApp, LinkedIn and others keep showing the old picture for a name they already know.
-- **Browser tab icon:** three `<link>` lines in every `<head>`, for `/favicon.ico`, `/favicon.svg` and `/apple-touch-icon.png`. `about-maps-and-songs.html` uses the app's icon instead.
+- **Browser tab icon:** three `<link>` lines in every `<head>`, for `/favicon.ico`, `/favicon.svg` and `/apple-touch-icon.png`. `maps-and-songs/index.html` uses the app's icon instead.
 - **One `<h1>` per page**, headings in order, descriptive `alt` text on content images (empty `alt` on decorative ones), and descriptive link text (never "click here").
 - **JSON-LD** matches the visible page: `BlogPosting` on posts, `WebApplication` and `BreadcrumbList` on tools, `ItemList` or `blogPost` on listing pages. Dates are ISO 8601 and agree with the `<time>` element and the sitemap.
 - **`robots.txt`** keeps pointing at `https://www.flownarrate.com/sitemap.xml`. Do not block pages that should be indexed.

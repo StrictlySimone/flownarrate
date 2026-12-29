@@ -114,7 +114,8 @@ body>nav{--night:#00382A;--dusk-rule:#3F7A68;--paper:#00382A;--ink:#fff;--ink-so
 :root{--spring:cubic-bezier(.3,1.7,.5,1);}
 
 /* The way into the app stays in the bar at the top */
-.nav-app{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;padding:0 18px;border-radius:4px;background:#FFCF1F;color:#14201B;font-weight:700;text-decoration:none;white-space:nowrap;}
+.nav-app{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:4px;background:#FFCF1F;color:#14201B;font:600 1rem/1 var(--font-sans);text-decoration:none;white-space:nowrap;}
+.nav-toggle,#nav-links{margin-left:auto;}
 .nav-app:hover{background:#fff;}
 .part-text{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 56px;}
 .part-text ul{padding-left:1.2em;}
