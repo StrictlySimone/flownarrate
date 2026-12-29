@@ -1,12 +1,12 @@
 /* The Maps & Songs landing page only, on top of site.css. The colours of the drawing match the app. */
 :root{
   --sky:#D9ECF4;--sun:#FFCF1F;--cloud:#fff;--far:#B9D8C2;--hill:#94C39F;--ground:#6FAE7E;--leaf:#2F7D4F;--leaf2:#3F9562;--trunk:#6B4A2E;
-  --wall:#8497A6;--win:#DCECF5;--tar:#3A3F47;--kerb:#F6F5F1;--dash:#C9CDD2;--sign:#004934;--sign-ink:#fff;
+  --wall:#8497A6;--win:#DCECF5;--tar:#3A3F47;--kerb:#F6F5F1;--dash:#C9CDD2;--ballast:#C6BDAE;--sleeper:#6B4F38;--rail:#4A525A;--sign:#004934;--sign-ink:#fff;
   --s0:#0F5CAD;--s1:#9C1458;--s2:#0B6B52;--s3:#9A4300;--mark:#fff;
 }
-[data-theme="dark"]{--sky:#14233A;--sun:#F3EBD0;--cloud:#2B3D57;--far:#1D3A3C;--hill:#1C4438;--ground:#1F5540;--leaf:#17402F;--leaf2:#215A41;--trunk:#2A211A;--wall:#2C3A4A;--win:#FFD978;--tar:#1B1E23;--kerb:#7C858E;--dash:#69727B;}
+[data-theme="dark"]{--sky:#14233A;--sun:#F3EBD0;--cloud:#2B3D57;--far:#1D3A3C;--hill:#1C4438;--ground:#1F5540;--leaf:#17402F;--leaf2:#215A41;--trunk:#2A211A;--wall:#2C3A4A;--win:#FFD978;--tar:#1B1E23;--kerb:#7C858E;--dash:#69727B;--ballast:#3B3A38;--sleeper:#6E5743;--rail:#B4BEC8;}
 @media(prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--sky:#14233A;--sun:#F3EBD0;--cloud:#2B3D57;--far:#1D3A3C;--hill:#1C4438;--ground:#1F5540;--leaf:#17402F;--leaf2:#215A41;--trunk:#2A211A;--wall:#2C3A4A;--win:#FFD978;--tar:#1B1E23;--kerb:#7C858E;--dash:#69727B;}
+  :root:not([data-theme="light"]){--sky:#14233A;--sun:#F3EBD0;--cloud:#2B3D57;--far:#1D3A3C;--hill:#1C4438;--ground:#1F5540;--leaf:#17402F;--leaf2:#215A41;--trunk:#2A211A;--wall:#2C3A4A;--win:#FFD978;--tar:#1B1E23;--kerb:#7C858E;--dash:#69727B;--ballast:#3B3A38;--sleeper:#6E5743;--rail:#B4BEC8;}
 }
 
 /* The bar at the top is green here, to match the app */
@@ -35,7 +35,8 @@ body>nav{--night:#00382A;--dusk-rule:#3F7A68;--paper:#00382A;--ink:#fff;--ink-so
 .leaf{fill:var(--leaf);}.leaf2{fill:var(--leaf2);}.trunk{fill:var(--trunk);}.wall{fill:var(--wall);stroke:var(--far);stroke-width:2;}.win{fill:var(--win);}
 .road-edge,.road,.road-dash,.song,.mark{fill:none;}
 .road-edge{stroke:var(--kerb);stroke-width:46;}.road{stroke:var(--tar);stroke-width:36;}.road-dash{stroke:var(--dash);stroke-width:4;stroke-dasharray:26 24;}
-.song{stroke-width:36;}.s0{stroke:var(--s0);}.s1{stroke:var(--s1);}.s2{stroke:var(--s2);}.s3{stroke:var(--s3);}.mark{stroke:var(--mark);}
+.ballast,.sleepers,.rail{fill:none;}.ballast{stroke:var(--ballast);stroke-width:48;}.sleepers{stroke:var(--sleeper);stroke-width:38;stroke-dasharray:9 17;}.rail{stroke:var(--rail);stroke-width:5;}
+.song{stroke-width:36;}.on-rails .song{stroke-width:15;}.on-rails .mark{stroke-width:3;}.s0{stroke:var(--s0);}.s1{stroke:var(--s1);}.s2{stroke:var(--s2);}.s3{stroke:var(--s3);}.mark{stroke:var(--mark);}
 .post{stroke:#14201B;stroke-width:7;stroke-linecap:round;}.plate{fill:#14201B;stroke:#fff;stroke-width:3;}
 .scene text{fill:#fff;font:700 17px var(--font-sans);}
 .nt{stroke:#14201B;stroke-width:4;stroke-linejoin:round;}.nh{fill:#14201B;}
