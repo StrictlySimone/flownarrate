@@ -6,18 +6,23 @@ Dial: ENERGY 2 / RHYTHM 2 / MOTION 1
 
 Reading: a practitioner's blog and free-tool site. It has to make sense in the first screen to someone who has never heard of it, including a recruiter or another professional, as well as to Power Platform builders.
 
-## Identity motif: what the system says, and what it means
+## The look, and why
 
-The headline is "Most flows get built. Fewer get explained." Beside it, the homepage proves it with three step names on the left ("Condition 12") and their plain meaning on the right. It is a real table, it is still, and there is nothing to operate.
+Clean, light and professional (Simone, 29 Dec 2026). Simone said the earlier homepage "looks clearly AI". It had a large purple banner, pink boxes, a strip of badges and cartoon picture tiles.
 
-- **Flat, never 3D** (Simone, Dec 2026: the tilted 3D version "looks cheap").
-- Earlier ideas that were tried and turned down: a side strip, a tilted flow, a flow diagram with a slider ("doesn't make much sense"), a tabbed screenshot of the site on its own homepage, and showing posts, tools and video in tabs. They don't tell a visitor who Simone is or what the site does.
+- A slim purple bar at the top. Everything below it is plain paper with dark text.
+- The photo of Simone is round (Simone prefers it) and level with the heading.
+- Big, clear headings. Lists with one line above each entry, instead of cards.
+- Purple and pink are used for the bar, links and the main button only.
+- **Easy to read with low vision comes first:** text contrast of at least 7:1, 18px text or larger for reading, links always underlined, and nothing lost at 200% text or 400% zoom.
+- "What the system says" and "What it means" stays on the homepage as a real table.
+- **Turned down, do not bring back:** icons in coloured tiles, gradients, grids of matching cards, picture tiles for posts, a tilted 3D panel ("looks cheap"), a flow diagram with a slider ("doesn't make much sense"), and tabs on the homepage.
 
 ## Colour
 
 - Tokens live once, at the top of `assets/site.css`. Use the variables, never raw hex, so light and dark mode both work.
-- **Purple areas** (navigation, page headers, homepage hero, footer) swap the same tokens for light-on-purple values, so components need no special case inside them.
-- **Accent:** `--succeeded` (plum in light, pink in dark) marks links and icons. `--pink` is the highlight on purple. `--amber` and `--blush` are only backgrounds for post pictures. `--ok`, `--warning` and `--failed` only carry status meaning.
+- **The purple bar** at the top swaps the same tokens for light-on-purple values, so the menu needs no special case.
+- **Accent:** `--succeeded` (plum in light, pink in dark) marks links and the main button. `--ok`, `--warning` and `--failed` only carry status meaning.
 - **Code blocks** stay dark in both themes.
 
 ## Typography
@@ -38,20 +43,20 @@ The headline is "Most flows get built. Fewer get explained." Beside it, the home
 
 ## Layout
 
-- **Homepage order:** who Simone is and the before and after, credentials verified by Microsoft, about, latest posts, tools. The first screen answers who and what before it offers anything to click.
-- **Other pages** open with a purple header holding the title and the page's own icon in a flat pink tile.
-- **Latest narrations** are four pictures in uneven widths. Each picture shows the subject of the post (a calendar and a checklist, doors and a key, a try and a catch box, a filter).
+- **Homepage order:** who Simone is with the photo level with the heading, latest posts, the before and after table, tools, then about with the Microsoft credentials.
+- **Other pages** open with the title on plain paper.
+- **Posts** are a list everywhere: date, title, one sentence.
 - Long posts have an "On this page" list beside the text on wide screens.
 - On wide screens, tools with one result show it beside the fields.
 - No arrows on links or buttons, except "← Back to FlowNarrate".
-- The tools grid uses identical cards on purpose: the tools are peers.
+- Tools are a plain list: name, what it does, which product it is for.
 
 ## Motion and controls
 
 - Motion: hover changes only, and the seasonal lights. All of it is off under `prefers-reduced-motion`, and the page is complete without JavaScript.
 - Every control is at least 44px tall, and keyboard focus is a visible outline.
 - On phones the menu button shows the word "Menu" next to the icon, and sections use 48px of vertical padding instead of 72px.
-- Tool pages on phones (Dec 2026, from Search Console: mobile had a third of impressions and almost no clicks): the header is compacted (smaller icon, tighter spacing, no tagline above the tool) so the first field sits inside the first screen. Fields are 16px on phones and touch screens, or iPhone Safari zooms the page when one is tapped. Dropdown labels stay under about 23 charactersso the closed select never truncates.
+- Tool pages on phones (Dec 2026, from Search Console: mobile had a third of impressions and almost no clicks): the header is compacted (tighter spacing, no tagline above the tool) so the first field sits inside the first screen. Fields are 16px on phones and touch screens, or iPhone Safari zooms the page when one is tapped. Dropdown labels stay under about 23 charactersso the closed select never truncates.
 - Breadcrumb and footer links are at least 44px wide as well as tall.
 - The Microsoft Forms builder has a long "Before you start" section above the tool, so on phones a "Skip to the builder" link sits under its heading. Dropdown options use the function name plus a few words, and `text-overflow:ellipsis` covers the rare closed-state overflow.
 

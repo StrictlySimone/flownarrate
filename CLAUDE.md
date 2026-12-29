@@ -6,12 +6,12 @@ Static site served by GitHub Pages at **https://www.flownarrate.com** (see `CNAM
 
 - Every absolute URL (canonical, `og:url`, `og:image`, JSON-LD, sitemap, `llms.txt`) uses `https://www.flownarrate.com`, never the bare domain.
 - British spelling ("colour").
-- Styles live in `assets/site.css` (every page), `assets/home.css` (homepage) and `assets/tools.css` (tools). Colours are the variables at the top of `site.css`. Use the variables, not hex values, so light and dark mode both work. Check text contrast is at least 4.5:1 in both modes. No inline `<style>` blocks.
+- Styles live in `assets/site.css` (every page), `assets/home.css` (homepage) and `assets/tools.css` (tools). Colours are the variables at the top of `site.css`. Use the variables, not hex values, so light and dark mode both work. Check text contrast is at least 7:1 in both modes (Simone, Dec 2026: the site must be easy to read with low vision). No inline `<style>` blocks.
 - The reasons behind the look (motif, type, labels, diagrams, callouts, layout) are in `DESIGN.md`. Read it before changing how the site looks, and update it when a decision changes.
 - Fonts are Atkinson Hyperlegible Next and Mono, self-hosted in `assets/fonts/` (no Google Fonts). The `@font-face` rules are in `site.css`; every page's `<head>` has the one font `preload` link and the `/assets/site.css` link. Use `var(--font-sans)` and `var(--font-mono)`.
 - Link to the homepage as `/` (its canonical URL), never `index.html`.
 - Every page's `<head>` links the RSS feed (`feed.xml`) and every footer has an RSS link; keep both on new pages.
-- Icons: every post and tool has a line icon, kept as a file in `assets/icons/<slug>.svg` (24×24, stroke `currentColor`, width 1.6, round caps, no fill). Pages inline the SVG with `aria-hidden="true" focusable="false"` and class `card-icon` (cards), or inside `.block` (the pink tile in a page header). A new post or tool gets a new icon in the same style, added to its cards everywhere they appear.
+- No decorative icons, icon tiles, gradients or picture tiles. Posts and tools are listed by name, with a line above each. (`assets/icons/` is left over from the old look and is not used on pages.)
 - Tool pages live in `tools/` and share `assets/tools.css` and `assets/tools.js` (loaded with `defer`, so it never blocks the first paint). The JS only initialises tools present on the page, through `onPage(id, init)` at the end of each tool's block.
 
 ## Publishing a new post: checklist
@@ -19,8 +19,8 @@ Static site served by GitHub Pages at **https://www.flownarrate.com** (see `CNAM
 Do all of these in the same commit as the post itself.
 
 1. **The post page** (`<slug>.html` at the root), linked to `assets/post.js`: copy the `<head>` of an existing post and update `<title>`, description, canonical, `og:*` and `twitter:*` tags, the `<time datetime>` and the `BlogPosting` JSON-LD (`headline`, `description`, `url`, `mainEntityOfPage`, `datePublished`).
-2. **`blog.html`**: add a card to the top of `#posts-grid` with the right `data-format` and the post's icon (see Site rules). Also add the post to the `blogPost` list in the JSON-LD.
-3. **`index.html`**: "Latest narrations" (`.bento`) shows the four latest posts. Add the new one first as an `<li>` with a small CSS picture of its subject (`.art`, styled in `assets/home.css`, `aria-hidden`), title and date, and remove the oldest. The widths depend on position, so check every picture again after the move.
+2. **`blog.html`**: add the post to the top of `#posts-grid`, copying the one below it, with the right `data-format`. Also add the post to the `blogPost` list in the JSON-LD.
+3. **`index.html`**: "Latest narrations" (`.latest`) shows the four latest posts: date, title and one sentence. Add the new one first as an `<li>` and remove the oldest.
 4. **`sitemap.xml`**: add a `<url>` entry with `<lastmod>` set to the publish date. Update `<lastmod>` for `blog.html` and `/` (the homepage) too.
 5. **`llms.txt`**: add the post to the top of the `## Posts` list as `- [Title](https://www.flownarrate.com/<slug>.html): one-sentence summary`.
 6. **`feed.xml`**: add an `<item>` at the top (title, link, `guid`, `pubDate` in RFC 822 format such as `Fri, 02 Oct 2026 09:00:00 +0000`, category, description) and set `<lastBuildDate>` to the same date. Copy the `<link rel="alternate" type="application/rss+xml" …>` line into the new page's `<head>`.
@@ -29,7 +29,7 @@ Do all of these in the same commit as the post itself.
 
 1. Create `tools/<slug>.html` from an existing tool page. Update the title, description, canonical, `og:*`, `twitter:*`, the `WebApplication` and `BreadcrumbList` JSON-LD, the intro and the "How to use it" steps.
 2. Put the tool's JS in `assets/tools.js` and initialise it with `onPage('<an element id from the tool>', ...)`.
-3. Add a card to `tools.html`, add it to the `ItemList` JSON-LD there, and add it to the "More free tools" grid on every other tool page.
+3. Add an entry to `tools.html`, add it to the `ItemList` JSON-LD there, and add it to the "More free tools" list on every other tool page.
 4. **`sitemap.xml`**: add a `<url>` entry, and update `<lastmod>` for `tools.html`.
 5. **`llms.txt`**: add it to the `## Tools` list.
 
@@ -64,7 +64,8 @@ Run these on the branch, and fix anything they show, before asking Simone to con
 
 0. Run `python3 scripts/check_head.py` (head tags, one `<h1>`, canonical, sitemap, links, `alt` text). It also runs on GitHub after every push.
 1. Serve the site locally and open every changed page at 320, 375, 768 and 1280px wide, in light and dark mode: no sideways scrolling, no console errors.
-2. Run an accessibility scan (axe-core) on every changed page and fix every violation. Text contrast must be at least 4.5:1.
+2. Run an accessibility scan (axe-core) on every changed page and fix every violation. Text contrast must be at least 7:1 (axe rule `color-contrast-enhanced`). Also check the pages with text at 200%.
+   Then check the change against Vercel's Web Interface Guidelines (https://github.com/vercel-labs/web-interface-guidelines, `command.md`), except Title Case: this site uses sentence case.
 3. Check that every internal link and image path still resolves, and that `sitemap.xml` and `feed.xml` parse (the command above) and list the pages you changed.
 4. Show Simone the changes, then wait for her to confirm, naming flownarrate.com, before merging to `main`. Never merge without it.
 
