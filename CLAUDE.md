@@ -60,6 +60,7 @@ The homepage has a greeting, decorations and music for Christmas 2026 and New Ye
 These run quietly in the background, so they are easy to forget. Treat them as part of every page change, not an extra.
 
 - **Per page `<head>`:** one `<title>` and one meta description that are unique to the page, a canonical URL on `https://www.flownarrate.com`, `og:*` and `twitter:*` tags, and `<meta name="robots" content="index, follow">` (`404.html` and `tools/example-form.html` are `noindex` and stay out of the sitemap). The `og:image` points at a file that exists in `images/`. When the sharing picture changes, give it a new file name: WhatsApp, LinkedIn and others keep showing the old picture for a name they already know.
+- **Browser tab icon:** three `<link>` lines in every `<head>`, for `/favicon.ico`, `/favicon.svg` and `/apple-touch-icon.png`. `about-maps-and-songs.html` uses the app's icon instead.
 - **One `<h1>` per page**, headings in order, descriptive `alt` text on content images (empty `alt` on decorative ones), and descriptive link text (never "click here").
 - **JSON-LD** matches the visible page: `BlogPosting` on posts, `WebApplication` and `BreadcrumbList` on tools, `ItemList` or `blogPost` on listing pages. Dates are ISO 8601 and agree with the `<time>` element and the sitemap.
 - **`robots.txt`** keeps pointing at `https://www.flownarrate.com/sitemap.xml`. Do not block pages that should be indexed.

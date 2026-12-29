@@ -15,7 +15,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1D0E2C">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23311847%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27monospace%27 font-size=%2718%27 font-weight=%27700%27 fill=%27%23EC4067%27 text-anchor=%27middle%27%3Efn%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/maps-and-songs/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/maps-and-songs/icon-180.png">
 <title>Maps &amp; Songs: how many songs until you get there?</title>
 <meta name="description" content="A free app that measures your journey in songs instead of minutes. Walk, take the bus, tram or train, or drive.">
 <link rel="canonical" href="https://www.flownarrate.com/about-maps-and-songs.html">
@@ -62,6 +63,7 @@
 
 <nav>
   <a href="/" class="brand">flow<span class="dot">&middot;</span>narrate</a>
+  <a class="nav-app" href="/maps-and-songs/">Open app</a>
   <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">
     <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>Menu
   </button>
@@ -105,12 +107,86 @@
 </div>
 <p class="sr-only">The moving picture shows someone with headphones going to the park. They walk, take a bus, then a tram, then walk again. Each song colours its own stretch of road, and a sign counts down from 5 songs away until they arrive.</p>
 
+<section class="part why">
+  <div class="why-words">
+    <h2>“24 minutes away.” Is that long?</h2>
+    <p>It’s hard to feel a minute. So you take your phone out to check. Then you do it again at the next corner.</p>
+    <p>You already know how long a song feels. Maps &amp; Songs counts those instead, so you can stop checking and just listen. When there’s one song left, you’re nearly there.</p>
+  </div>
+  <div class="why-picture" aria-hidden="true">
+    <ul class="minutes"><li>24 min</li><li>23 min</li><li>22 min</li></ul>
+    <div class="songs-sign pop"><strong>7 songs away</strong><span class="stripes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  </div>
+</section>
+
+<section class="part film">
+  <h2>Watch it work</h2>
+  <figure>
+    <video controls preload="none" playsinline width="1280" height="720" poster="/assets/video/maps-and-songs-poster.jpg" aria-describedby="film-note">
+      <source src="/assets/video/maps-and-songs.mp4" type="video/mp4">
+      <p>Your browser cannot play this video. <a href="/assets/video/maps-and-songs.mp4">Download the video</a> or read the <a href="#transcript">transcript</a>.</p>
+    </video>
+  </figure>
+  <p id="film-note">2 minutes 44 seconds, with music. It does not play by itself. The voice is computer-generated, and what it says is also shown on the screen.</p>
+  <details class="transcript" id="transcript">
+    <summary>Transcript, with what the pictures show</summary>
+      <p class="transcript-line"><span class="transcript-label">How many songs away is home?</span> The title, over a road being drawn.</p>
+      <p class="transcript-line"><span class="transcript-label">This is Maps and Songs. It measures your journey in songs instead of minutes. Pick a free playlist to start.</span> Playlists on a phone. One gets a tick.</p>
+      <p class="transcript-line"><span class="transcript-label">Or use your own. The music on your phone, a list you type in, or a playlist link.</span> Song names are typed in, then the box for a Spotify link opens.</p>
+      <p class="transcript-line"><span class="transcript-label">Choose a place, then how you’re getting there. Walk, bus, tram, train or car.</span> The six ways to travel, each with a picture.</p>
+      <p class="transcript-line"><span class="transcript-label">The Jewellery Quarter is seven songs away. The count goes down as you walk, and arrows show each turn.</span> A walker moves along a coloured road on the map.</p>
+      <p class="transcript-line"><span class="transcript-label">On the bus, it shows the route number, the company’s colours, and when to get off.</span> A red 529 bus drives to Walsall.</p>
+      <p class="transcript-line"><span class="transcript-label">It does the same for the tram.</span> A blue tram goes to West Bromwich.</p>
+      <p class="transcript-line"><span class="transcript-label">And the train. This is Coventry to Birmingham.</span> A dark red CrossCountry train.</p>
+      <p class="transcript-line"><span class="transcript-label">If you’re driving, choose The driver, and the song buttons stay locked until you’re parked.</span> A car follows the road. The song buttons have gone.</p>
+      <p class="transcript-line"><span class="transcript-label">It works around the world. This is London, on foot.</span> The British flag, and a walk to St Paul’s Cathedral.</p>
+      <p class="transcript-line"><span class="transcript-label">Berlin, by underground.</span> The German flag, and a train to the Brandenburg Gate.</p>
+      <p class="transcript-line"><span class="transcript-label">And Barcelona, on the way to the Sagrada Família.</span> The Spanish flag, and a walk to the Sagrada Família.</p>
+      <p class="transcript-line"><span class="transcript-label">In Tokyo, the Meiji Shrine is nine songs away. And you can walk there to Japanese music.</span> The Japanese flag. The Japanese style is chosen, and the walker sets off from Shibuya.</p>
+      <p class="transcript-line"><span class="transcript-label">On a real walk, press Use my location, and the count keeps up with you. It doesn’t save where you’ve been.</span> The walker follows a pretend position near New Street station.</p>
+      <p class="transcript-line"><span class="transcript-label">Change the music whenever you like, or shuffle it.</span> The Reggae style is chosen.</p>
+      <p class="transcript-line"><span class="transcript-label">This is Kingston, Jamaica. Ask for a round walk, and you finish where you started.</span> The Jamaican flag, and a 20-minute walk in a loop from Devon House. The music is reggae.</p>
+      <p class="transcript-line"><span class="transcript-label">Not sure where to go? Take me anywhere picks a place nearby.</span> The surprise is Thinktank, Birmingham’s science museum.</p>
+      <p class="transcript-line"><span class="transcript-label">Love a song? It can find a longer way, so you can hear one more.</span> The longer way makes it 9 songs in place of 7.</p>
+      <p class="transcript-line"><span class="transcript-label">When you arrive, you can make a picture to share. It never shows where you went.</span> The words You made it, and a picture that says 7 songs.</p>
+      <p class="transcript-line"><span class="transcript-label">If it’s raining, work out at home, on a treadmill, or on an exercise bike. A voice can talk you through each move.</span> A safety message, then a walker doing the moves.</p>
+      <p class="transcript-line"><span class="transcript-label">Choose how your walker looks. Rounded or blocky.</span> The walker turns blocky. Skin tone and clothes change.</p>
+      <p class="transcript-line"><span class="transcript-label">There’s a calm view, with less on screen. And it can say each new song out loud.</span> Switches turn on, and the screen goes dark.</p>
+      <p class="transcript-line"><span class="transcript-label">Maps and Songs. A prototype by FlowNarrate, designed by Simone.</span> The address flownarrate.com/maps-and-songs and the credits.</p>
+  </details>
+</section>
+
 <section class="part">
-  <h2>What it does</h2>
-  <ul class="shots" role="list">
-    <li><img src="/images/maps-and-songs/walk.webp" width="780" height="1200" alt="A walk through Birmingham on the map, with each song in its own colour. The sign says The Jewellery Quarter is 8 songs away." loading="lazy"><h3>Counts down in songs</h3><p>Each song colours its own stretch of the route, so you can see how far each one takes you.</p></li>
-    <li><img src="/images/maps-and-songs/bus.webp" width="780" height="1200" alt="The 529 bus on its way to Walsall Bus Station, with a red West Midlands Bus label in the directions." loading="lazy"><h3>Knows your bus</h3><p>It uses real timetables for buses, trams and trains, tells you when to get off, and shows them in the company’s colours.</p></li>
-    <li><img src="/images/maps-and-songs/music.webp" width="780" height="1200" alt="The first screen, Pick your music, with a search box, music styles and free playlists." loading="lazy"><h3>Plays your music</h3><p>Choose a free playlist, use the music on your phone, or paste a Spotify link.</p></li>
+  <h2>How it works</h2>
+  <ol class="steps" role="list">
+    <li>
+      <div class="step-words"><h3><span class="step-no">1</span> Pick your music</h3><p>Choose a free playlist, use the music on your phone, or paste a Spotify link.</p></div>
+      <div class="shot"><img src="/images/maps-and-songs/music.webp" width="780" height="1200" alt="The first screen, Pick your music, with a search box, music styles and free playlists." loading="lazy"><span class="out a s1" aria-hidden="true">Reggae</span><span class="out b s0" aria-hidden="true">Soul</span><span class="out c s3" aria-hidden="true">Jazz</span></div>
+    </li>
+    <li>
+      <div class="step-words"><h3><span class="step-no">2</span> Say where you’re going</h3><p>Walk, take the bus, tram or train, or go by car. For public transport it uses real timetables.</p></div>
+      <div class="shot"><img src="/images/maps-and-songs/where.webp" width="780" height="1200" alt="The Where to? screen, with six ways to travel: walk, bus, tram or Metro, train, any public transport and car." loading="lazy"><span class="out a s2" aria-hidden="true">On foot</span><span class="out b s1" aria-hidden="true">By train</span></div>
+    </li>
+    <li>
+      <div class="step-words"><h3><span class="step-no">3</span> Count down the songs</h3><p>Each song colours its own stretch of the route, and the number drops as you go. It can say each new song out loud too.</p></div>
+      <div class="shot"><img src="/images/maps-and-songs/walk.webp" width="780" height="1200" alt="A walk through Birmingham on the map, with each song in its own colour. The sign says The Jewellery Quarter is 7 songs away." loading="lazy"><span class="out a sign-out" aria-hidden="true">7 songs away</span></div>
+    </li>
+    <li>
+      <div class="step-words"><h3><span class="step-no">4</span> Get off at the right stop</h3><p>On a bus, tram or train it shows the number and the company’s colours, and tells you when to get off.</p></div>
+      <div class="shot"><img src="/images/maps-and-songs/bus.webp" width="780" height="1200" alt="The 529 bus on its way to Walsall Bus Station, with a red West Midlands Bus label in the directions." loading="lazy"><span class="out a bus-out" aria-hidden="true">529</span></div>
+    </li>
+  </ol>
+</section>
+
+<section class="part">
+  <h2>It works around the world</h2>
+  <p class="lead">These five journeys are in the app to try, along with nine in the West Midlands. The number of songs depends on the music you pick.</p>
+  <ul class="cities" role="list">
+    <li><svg class="flag" aria-hidden="true" focusable="false" viewBox="0 0 30 20"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#C8102E" stroke-width="1.6" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="6.6" d="M15 0v20M0 10h30"/><path stroke="#C8102E" stroke-width="4" d="M15 0v20M0 10h30"/></svg><h3>London</h3><p>Walk from the Tower of London to St Paul’s Cathedral.</p></li>
+    <li><svg class="flag" aria-hidden="true" focusable="false" viewBox="0 0 30 20"><path fill="#000" d="M0 0h30v6.67H0z"/><path fill="#D00" d="M0 6.67h30v6.67H0z"/><path fill="#FFCE00" d="M0 13.34h30v6.66H0z"/></svg><h3>Berlin</h3><p>Take the underground from Alexanderplatz to the Brandenburg Gate.</p></li>
+    <li><svg class="flag" aria-hidden="true" focusable="false" viewBox="0 0 30 20"><path fill="#AA151B" d="M0 0h30v5H0z"/><path fill="#F1BF00" d="M0 5h30v10H0z"/><path fill="#AA151B" d="M0 15h30v5H0z"/></svg><h3>Barcelona</h3><p>Walk from the Arc de Triomf to the Sagrada Família.</p></li>
+    <li><svg class="flag" aria-hidden="true" focusable="false" viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><circle cx="15" cy="10" r="6" fill="#BC002D"/></svg><h3>Tokyo</h3><p>Walk from Shibuya to the Meiji Shrine, with Japanese music if you like.</p></li>
+    <li><svg class="flag" aria-hidden="true" focusable="false" viewBox="0 0 30 20"><path fill="#009B3A" d="M0 0h30v20H0z"/><path fill="#000" d="m0 0 15 10L0 20zM30 0 15 10l15 10z"/><path stroke="#FED100" stroke-width="4" d="m0 0 30 20M30 0 0 20"/></svg><h3>Kingston</h3><p>Walk from Devon House to Emancipation Park, with reggae if you like.</p></li>
   </ul>
 </section>
 
@@ -122,7 +198,18 @@
       <li>Ask for a walk of 5 to 60 minutes that ends where it starts.</li>
       <li>Work out at home, with a move for each song.</li>
       <li>Love a song? The app looks for a longer way, so you can hear one more.</li>
+      <li>Choose who walks for you, rounded or blocky, and change their hair, skin and clothes.</li>
       <li>Make a picture of your journey to share. It never shows where you went.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Less looking, more listening</h2>
+    <ul>
+      <li>It can say each song and each turn out loud.</li>
+      <li>Your phone gives one short buzz for a new song and two just before a turn. iPhones don’t let web apps buzz.</li>
+      <li>Calm view has fewer buttons and less movement.</li>
+      <li>There’s a dark version. Every song on the map has a number and a pattern as well as a colour.</li>
+      <li>It has labels for screen readers and works with a keyboard.</li>
     </ul>
   </div>
   <div>
@@ -130,6 +217,7 @@
     <ul>
       <li>It’s free and needs no account. It opens in your browser, on a phone or a computer.</li>
       <li>Your location is only used if you press “Use my location”. The app doesn’t save it or send it to anyone.</li>
+      <li>Keep the app open on your screen. If the phone locks, it may stop following you.</li>
       <li>This is a prototype. Check the road, the signs and live bus times as you normally would.</li>
       <li>If you’re driving, the song buttons stay locked until you say you’re parked.</li>
     </ul>

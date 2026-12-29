@@ -128,3 +128,16 @@
   // Nobody wants music from a tab they can't see.
   document.addEventListener('visibilitychange', () => { if (document.hidden && isOn()) pause(); });
 })();
+
+// Phones, labels and flags jump out the first time they are scrolled to.
+(function(){
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const parts = document.querySelectorAll('.pop, .steps > li, .cities > li');
+  const seen = new IntersectionObserver(found => found.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    target.classList.add('in');
+    seen.unobserve(target);
+  }), { threshold: .25 });
+  document.body.classList.add('moves');
+  parts.forEach(part => seen.observe(part));
+})();
