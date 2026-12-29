@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  (function(){
+    try {
+      var saved = localStorage.getItem('flownarrate-theme');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch(e) { /* localStorage unavailable, fall back to OS preference via CSS */ }
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1D0E2C">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Accessibility: how FlowNarrate is made easier to use</title>
+<meta name="description" content="What FlowNarrate and Maps &amp; Songs do to be easy to read and use, what has been tested, and what does not work well yet.">
+<link rel="canonical" href="https://www.flownarrate.com/accessibility.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FlowNarrate">
+<meta property="og:title" content="Accessibility: how FlowNarrate is made easier to use">
+<meta property="og:description" content="What FlowNarrate and Maps &amp; Songs do to be easy to read and use, what has been tested, and what does not work well yet.">
+<meta property="og:url" content="https://www.flownarrate.com/accessibility.html">
+<meta property="og:image" content="https://www.flownarrate.com/images/share-card-2-dec-2026.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FlowNarrate: Most flows get built. Fewer get explained. The decisions behind business systems, in plain English.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Accessibility: how FlowNarrate is made easier to use">
+<meta name="twitter:description" content="What FlowNarrate and Maps &amp; Songs do to be easy to read and use, what has been tested, and what does not work well yet.">
+<meta name="twitter:image" content="https://www.flownarrate.com/images/share-card-2-dec-2026.png">
+<link rel="preload" href="/assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/rss+xml" title="FlowNarrate" href="https://www.flownarrate.com/feed.xml">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav>
+  <a href="/" class="brand">flow<span class="dot">&middot;</span>narrate</a>
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+    <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>Menu
+  </button>
+  <ul id="nav-links">
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="tools.html">Tools</a></li>
+    <li><a href="video.html">Video</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">Contact<span class="sr-only"> me on LinkedIn (opens in a new tab)</span></a></li>
+    <li class="needs-js"><button type="button" class="search-open" aria-keyshortcuts="Control+K Meta+K">Search</button></li>
+    <li class="needs-js"><button type="button" id="theme-toggle">Dark<span class="sr-only"> mode</span></button></li>
+  </ul>
+</nav>
+
+<main id="main">
+<article>
+<header class="page-top">
+  <div class="page-top-in">
+    <div>
+    <div class="meta">Updated <time datetime="2026-12-29">29 Dec 2026</time></div>
+  <h1>Accessibility</h1>
+    </div>
+  </div>
+</header>
+<div class="reading">
+<div class="prose">
+<p>I want this site and Maps &amp; Songs to be easy to read and use, whichever way you use them. This page says what is in place, what has been tested and what doesn’t work well yet.</p>
+
+  <h2>What’s in place</h2>
+  <ul>
+    <li>Text is in Atkinson Hyperlegible, a typeface made for people with low vision. The colours aim for a contrast of at least 7 to 1, in light and dark mode.</li>
+    <li>You can use the pages with a keyboard, and a clear outline shows where you are.</li>
+    <li>If your device is set to reduce motion, the pages do too.</li>
+    <li>Videos never play by themselves. Each one shows its spoken words on the screen and has a transcript.</li>
+    <li>In Maps &amp; Songs, every song has a number and a pattern as well as a colour. It can say songs and turns out loud, and calm view shows less at once.</li>
+  </ul>
+
+  <h2>What has been tested</h2>
+  <ul>
+    <li>Pages are checked with axe, an automatic accessibility checker. It finds some problems but not all of them.</li>
+    <li>Pages are checked from phone size to desktop size, in light and dark mode, and with the text at 200%.</li>
+  </ul>
+
+  <h2>What doesn’t work well yet</h2>
+  <ul>
+    <li>Neither the site nor the app has had an independent accessibility audit.</li>
+    <li>The site and app have labels for screen readers, but they haven’t been fully tested with one.</li>
+    <li>Maps &amp; Songs hasn’t been properly tested outdoors yet. It’s a prototype, so check the way as you normally would.</li>
+    <li>iPhones don’t let web apps buzz, so there you only get the picture and the voice.</li>
+    <li>If your phone locks, Maps &amp; Songs may stop following you.</li>
+  </ul>
+
+  <h2>Tell me if something gets in your way</h2>
+  <p>Message me on <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a> with the page and what happened. It helps to know which phone or computer you were using.</p>
+
+  <a href="/" class="back">&larr; Back to FlowNarrate</a>
+</div>
+</div>
+</article>
+</main>
+
+<footer>
+  <div><a href="/">flownarrate.com</a> &middot; &copy; <span id="copyright-year"></span></div>
+  <div class="footer-links"><a href="/accessibility.html">Accessibility</a> <a href="feed.xml">RSS</a> <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">LinkedIn</a> <span>AB-100 Certified</span> <span>Microsoft Certified Trainer</span></div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script src="/assets/post.js" defer></script>
+
+</body>
+</html>

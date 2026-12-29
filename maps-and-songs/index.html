@@ -52,6 +52,19 @@
   "author": {"@type": "Person", "name": "Simone Palmer-Thompson", "url": "https://www.flownarrate.com/#about"}
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Maps & Songs: how many songs away is home?",
+  "description": "A short film of the Maps & Songs prototype: walking, taking the bus, tram and train, and driving, with each journey measured in songs.",
+  "thumbnailUrl": "https://www.flownarrate.com/assets/video/maps-and-songs-poster.jpg",
+  "uploadDate": "2026-12-29T23:00:00+00:00",
+  "duration": "PT2M44S",
+  "contentUrl": "https://www.flownarrate.com/assets/video/maps-and-songs.mp4",
+  "inLanguage": "en-GB"
+}
+</script>
 <link rel="preload" href="/assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/landing.css">
@@ -119,8 +132,12 @@
   </div>
 </section>
 
+<nav class="jump" aria-label="On this page">
+  <ul role="list"><li><a href="#watch">Watch it work</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#places">Around the world</a></li><li><a href="#more">More ways to use it</a></li><li><a href="#listening">Less looking, more listening</a></li><li><a href="#good-to-know">Good to know</a></li></ul>
+</nav>
+
 <section class="part film">
-  <h2>Watch it work</h2>
+  <h2 id="watch">Watch it work</h2>
   <figure>
     <video controls preload="none" playsinline width="1280" height="720" poster="/assets/video/maps-and-songs-poster.jpg" aria-describedby="film-note">
       <source src="/assets/video/maps-and-songs.mp4" type="video/mp4">
@@ -128,6 +145,7 @@
     </video>
   </figure>
   <p id="film-note">2 minutes 44 seconds, with music. It does not play by itself. The voice is computer-generated, and what it says is also shown on the screen.</p>
+  <p class="described"><a href="/assets/video/maps-and-songs-audio-described.mp4">Watch the version that also describes the pictures</a> (3 minutes 27 seconds).</p>
   <details class="transcript" id="transcript">
     <summary>Transcript, with what the pictures show</summary>
       <p class="transcript-line"><span class="transcript-label">How many songs away is home?</span> The title, over a road being drawn.</p>
@@ -152,12 +170,12 @@
       <p class="transcript-line"><span class="transcript-label">If it’s raining, work out at home, on a treadmill, or on an exercise bike. A voice can talk you through each move.</span> A safety message, then someone doing the moves in a living room.</p>
       <p class="transcript-line"><span class="transcript-label">Choose your walker, rounded or blocky, and dress them up.</span> The walker turns blocky, and gets yellow trousers, red shoes, a cap and a blue top.</p>
       <p class="transcript-line"><span class="transcript-label">There’s a calm view, with less on screen. And it can say each new song out loud.</span> Switches turn on, and the screen goes dark.</p>
-      <p class="transcript-line"><span class="transcript-label">Maps and Songs. A prototype by FlowNarrate, designed by Simone.</span> The address flownarrate.com/maps-and-songs and the credits.</p>
+      <p class="transcript-line"><span class="transcript-label">Maps and Songs. A prototype by FlowNarrate, designed by Simone.</span> The address flownarrate.com/maps-and-songs, the words Try the prototype, Feedback welcome, and the credits.</p>
   </details>
 </section>
 
 <section class="part">
-  <h2>How it works</h2>
+  <h2 id="how-it-works">How it works</h2>
   <ol class="steps" role="list">
     <li>
       <div class="step-words"><h3><span class="step-no">1</span> Pick your music</h3><p>Choose a free playlist, use the music on your phone, or paste a Spotify link.</p></div>
@@ -179,7 +197,7 @@
 </section>
 
 <section class="part">
-  <h2>It works around the world</h2>
+  <h2 id="places">It works around the world</h2>
   <p class="lead">These five journeys are in the app to try, along with ten more in the West Midlands. The number of songs depends on the music you pick.</p>
   <ul class="cities" role="list">
     <li><svg class="flag" aria-hidden="true" focusable="false" viewBox="0 0 30 20"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#C8102E" stroke-width="1.6" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="6.6" d="M15 0v20M0 10h30"/><path stroke="#C8102E" stroke-width="4" d="M15 0v20M0 10h30"/></svg><h3>Birmingham</h3><p>Walk from the Bullring to the Library of Birmingham.</p></li>
@@ -192,7 +210,7 @@
 
 <section class="part part-text">
   <div>
-    <h2>More ways to use it</h2>
+    <h2 id="more">More ways to use it</h2>
     <ul>
       <li>Plan a journey in another country. Walking and driving work almost everywhere, and trains and buses where the timetables are published.</li>
       <li>Ask for a walk of 5 to 60 minutes that ends where it starts.</li>
@@ -203,7 +221,7 @@
     </ul>
   </div>
   <div>
-    <h2>Less looking, more listening</h2>
+    <h2 id="listening">Less looking, more listening</h2>
     <ul>
       <li>It can say each song and each turn out loud.</li>
       <li>Your phone gives one short buzz for a new song and two just before a turn. iPhones don’t let web apps buzz.</li>
@@ -215,7 +233,7 @@
     </ul>
   </div>
   <div>
-    <h2>Good to know</h2>
+    <h2 id="good-to-know">Good to know</h2>
     <ul>
       <li>It’s free and needs no account. It opens in your browser, on a phone or a computer.</li>
       <li>Your location is only used if you press “Use my location”. The app doesn’t save it or send it to anyone.</li>
@@ -230,13 +248,14 @@
 <section class="part last">
   <h2>Where are you off to?</h2>
   <a class="btn btn-primary" href="/maps-and-songs/app/">Open Maps &amp; Songs</a>
+  <p class="tell">Tried it? Tell me what helped and what got in the way: <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">message me on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>.</p>
 </section>
 
 </main>
 
 <footer>
   <div><a href="/">flownarrate.com</a> &middot; &copy; <span id="copyright-year"></span></div>
-  <div class="footer-links"><a href="/privacy.html">Privacy and cookies</a> <a href="/feed.xml">RSS</a> <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">LinkedIn</a> <span>AB-100 Certified</span> <span>Microsoft Certified Trainer</span></div>
+  <div class="footer-links"><a href="/accessibility.html">Accessibility</a> <a href="/privacy.html">Privacy and cookies</a> <a href="/feed.xml">RSS</a> <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">LinkedIn</a> <span>AB-100 Certified</span> <span>Microsoft Certified Trainer</span></div>
 </footer>
 
 <script src="/assets/site.js" defer></script>
