@@ -99,7 +99,7 @@
 
 <nav>
   <a href="/" class="brand">flow<span class="dot">·</span>narrate</a>
-  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav()">
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">
     <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>Menu
   </button>
   <ul id="nav-links">
@@ -107,7 +107,9 @@
     <li><a href="../tools.html">Tools</a></li>
     <li><a href="../video.html">Video</a></li>
     <li><a href="/#about">About</a></li>
-    <li><button type="button" id="theme-toggle" class="theme-toggle" onclick="toggleTheme()">Dark</button></li>
+    <li><a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">Contact<span class="sr-only"> me on LinkedIn (opens in a new tab)</span></a></li>
+    <li class="needs-js"><button type="button" class="search-open" aria-keyshortcuts="Control+K Meta+K">Search</button></li>
+    <li class="needs-js"><button type="button" id="theme-toggle">Dark<span class="sr-only"> mode</span></button></li>
   </ul>
 </nav>
 
@@ -152,7 +154,7 @@
       <label for="cf-result">Column formatting JSON</label>
       <pre id="cf-result" class="mermaid-code" tabindex="0"></pre>
       <button type="button" class="copy-btn" onclick="copyColumnFormat()">Copy JSON</button>
-      <span id="cf-copy-status" class="sr-only" aria-live="polite"></span>
+      <span id="cf-copy-status" class="copy-status" role="status"></span>
     </div>
 
     <p class="expr-note">Paste this into a SharePoint list column’s “Format this column” → Advanced mode.</p>
@@ -254,9 +256,10 @@
 
 <footer>
   <div><a href="/">flownarrate.com</a> &middot; &copy; <span id="copyright-year"></span></div>
-  <div class="footer-links"><a href="../privacy.html">Privacy</a> <a href="../feed.xml">RSS</a> <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">LinkedIn</a> <span>AB-100 Certified</span> <span>Microsoft Certified Trainer</span></div>
+  <div class="footer-links"><a href="../privacy.html">Privacy and cookies</a> <a href="../feed.xml">RSS</a> <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">LinkedIn</a> <span>AB-100 Certified</span> <span>Microsoft Certified Trainer</span></div>
 </footer>
 
+<script src="../assets/site.js" defer></script>
 <script src="../assets/tools.js" defer></script>
 
 </body>

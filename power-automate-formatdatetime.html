@@ -78,7 +78,7 @@
 
 <nav>
   <a href="/" class="brand">flow<span class="dot">·</span>narrate</a>
-  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav()">
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">
     <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>Menu
   </button>
   <ul id="nav-links">
@@ -86,7 +86,9 @@
     <li><a href="tools.html">Tools</a></li>
     <li><a href="video.html">Video</a></li>
     <li><a href="/#about">About</a></li>
-    <li><button type="button" id="theme-toggle" class="theme-toggle" onclick="toggleTheme()">Dark</button></li>
+    <li><a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">Contact<span class="sr-only"> me on LinkedIn (opens in a new tab)</span></a></li>
+    <li class="needs-js"><button type="button" class="search-open" aria-keyshortcuts="Control+K Meta+K">Search</button></li>
+    <li class="needs-js"><button type="button" id="theme-toggle">Dark<span class="sr-only"> mode</span></button></li>
   </ul>
 </nav>
 
@@ -95,7 +97,7 @@
 <header class="page-top">
   <div class="page-top-in">
     <div>
-    <div class="meta">System Explainer · <time datetime="2026-12-03">3 Dec 2026</time></div>
+    <div class="meta">System Explainer · <time datetime="2026-12-03">3 Dec 2026</time> · Updated <time datetime="2026-12-05">5 Dec 2026</time></div>
   <h1>formatDateTime in Power Automate: formats, examples and the mistakes to avoid</h1>
     </div>
   </div>
@@ -186,60 +188,10 @@ formatDateTime(parseDateTime('14/08/2026', 'en-GB'), 'yyyy-MM-dd')</pre>
 
 <footer>
   <div><a href="/">flownarrate.com</a> &middot; &copy; <span id="copyright-year"></span></div>
-  <div class="footer-links"><a href="privacy.html">Privacy</a> <a href="feed.xml">RSS</a> <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">LinkedIn</a> <span>AB-100 Certified</span> <span>Microsoft Certified Trainer</span></div>
+  <div class="footer-links"><a href="privacy.html">Privacy and cookies</a> <a href="feed.xml">RSS</a> <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">LinkedIn</a> <span>AB-100 Certified</span> <span>Microsoft Certified Trainer</span></div>
 </footer>
 
-<script>
-  function copyBlock(sourceId, statusId){
-    const text = document.getElementById(sourceId).textContent;
-    navigator.clipboard.writeText(text).then(() => {
-      document.getElementById(statusId).textContent = 'Copied to clipboard';
-    }).catch(() => {
-      document.getElementById(statusId).textContent = 'Copy failed, select the text manually';
-    });
-  }
-
-  function currentTheme(){
-    var attr = document.documentElement.getAttribute("data-theme");
-    if (attr) return attr;
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
-
-  function syncThemeButton(){
-    var btn = document.getElementById("theme-toggle");
-    if (!btn) return;
-    var theme = currentTheme();
-    btn.textContent = theme === "dark" ? "Light" : "Dark";
-  }
-
-  function toggleTheme(){
-    var next = currentTheme() === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("flownarrate-theme", next); } catch(e) { /* ignore */ }
-    syncThemeButton();
-  }
-
-  function toggleNav(){
-    var links = document.getElementById('nav-links');
-    var btn = document.getElementById('nav-toggle');
-    var isOpen = links.classList.toggle('open');
-    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  }
-
-  document.querySelectorAll('#nav-links a').forEach(function(link){
-    link.addEventListener('click', function(){
-      var links = document.getElementById('nav-links');
-      var btn = document.getElementById('nav-toggle');
-      links.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  var yearEl = document.getElementById('copyright-year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  syncThemeButton();
-</script>
+<script src="/assets/site.js" defer></script>
 <script src="/assets/post.js" defer></script>
 
 </body>

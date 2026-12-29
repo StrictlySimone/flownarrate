@@ -147,7 +147,7 @@
 
 <nav>
   <a href="/" class="brand">flow<span class="dot">·</span>narrate</a>
-  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav()">
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">
     <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>Menu
   </button>
   <ul id="nav-links">
@@ -155,7 +155,9 @@
     <li><a href="tools.html" aria-current="page">Tools</a></li>
     <li><a href="video.html">Video</a></li>
     <li><a href="/#about">About</a></li>
-    <li><button type="button" id="theme-toggle" class="theme-toggle" onclick="toggleTheme()">Dark</button></li>
+    <li><a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">Contact<span class="sr-only"> me on LinkedIn (opens in a new tab)</span></a></li>
+    <li class="needs-js"><button type="button" class="search-open" aria-keyshortcuts="Control+K Meta+K">Search</button></li>
+    <li class="needs-js"><button type="button" id="theme-toggle">Dark<span class="sr-only"> mode</span></button></li>
   </ul>
 </nav>
 
@@ -241,13 +243,22 @@
   </div>
 </section>
 
+<section class="listing faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Questions about the tools</h2>
+  <details><summary>Are they free?</summary><p>Yes, all of them. There’s no account to make and nothing to install.</p></details>
+  <details><summary>Does anything I type get sent anywhere?</summary><p>No. Each tool runs in your browser, so what you type stays on your device. The <a href="privacy.html">privacy page</a> has the details.</p></details>
+  <details><summary>Do they connect to my flows or my Microsoft account?</summary><p>No. You copy the result from the tool and paste it into Power Automate, SharePoint, Power Apps or wherever you need it.</p></details>
+  <details><summary>Should I test the result first?</summary><p>Yes. Try it in a copy of your flow or app before you rely on it, because your column names and data may differ from the example.</p></details>
+</section>
+
 </main>
 
 <footer>
   <div><a href="/">flownarrate.com</a> &middot; &copy; <span id="copyright-year"></span></div>
-  <div class="footer-links"><a href="privacy.html">Privacy</a> <a href="feed.xml">RSS</a> <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">LinkedIn</a> <span>AB-100 Certified</span> <span>Microsoft Certified Trainer</span></div>
+  <div class="footer-links"><a href="privacy.html">Privacy and cookies</a> <a href="feed.xml">RSS</a> <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">LinkedIn</a> <span>AB-100 Certified</span> <span>Microsoft Certified Trainer</span></div>
 </footer>
 
+<script src="assets/site.js" defer></script>
 <script src="assets/tools.js" defer></script>
 
 </body>

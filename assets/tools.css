@@ -49,6 +49,13 @@
   max-width:60ch;
 }
 
+/* What's wrong with a field, said under it */
+.field-note{margin-top:8px;}
+.field-note:empty{display:none;}
+.is-error{color:var(--failed);font-weight:600;}
+.expr-tool [aria-invalid="true"]{border-color:var(--failed) !important;outline:2px solid var(--failed);}
+.expr-tool [aria-invalid="true"]:focus-visible{outline:3px solid var(--succeeded);}
+
 .filter-rows{display:grid;gap:12px;margin:20px 0;}
 .filter-row{
   display:grid;

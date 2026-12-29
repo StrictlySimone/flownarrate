@@ -77,7 +77,7 @@
 
 <nav>
   <a href="/" class="brand">flow<span class="dot">·</span>narrate</a>
-  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav()">
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">
     <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>Menu
   </button>
   <ul id="nav-links">
@@ -85,7 +85,9 @@
     <li><a href="tools.html">Tools</a></li>
     <li><a href="video.html">Video</a></li>
     <li><a href="/#about">About</a></li>
-    <li><button type="button" id="theme-toggle" class="theme-toggle" onclick="toggleTheme()">Dark</button></li>
+    <li><a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">Contact<span class="sr-only"> me on LinkedIn (opens in a new tab)</span></a></li>
+    <li class="needs-js"><button type="button" class="search-open" aria-keyshortcuts="Control+K Meta+K">Search</button></li>
+    <li class="needs-js"><button type="button" id="theme-toggle">Dark<span class="sr-only"> mode</span></button></li>
   </ul>
 </nav>
 
@@ -151,8 +153,8 @@
     F --> E
     E -->|approved| G[Update record, notify submitter]
     E -->|rejected| H[Update record, notify with reason]</pre>
-    <button type="button" class="copy-btn" onclick="copyBlock('mermaid-source','mermaid-status')">Copy Mermaid code</button>
-    <span id="mermaid-status" class="sr-only" aria-live="polite"></span>
+    <button type="button" class="copy-btn" data-copy-from="mermaid-source">Copy Mermaid code</button>
+    <span id="mermaid-status" class="copy-status" role="status"></span>
   </details>
 
   <p>Power Automate ships with a gallery of ready-made approval templates, and Microsoft’s own <a href="https://learn.microsoft.com/power-automate/get-started-approvals#get-started" target="_blank" rel="noopener">guidance on getting started with approvals</a> lists using one of these as the first option, before building from scratch. They get you a working approval fast. What they don’t typically include is a threshold branch, an escalation running alongside the approval, or a check for whether the approver’s actually around, and that gap is what this post is actually about.</p>
@@ -217,8 +219,8 @@
     A[Approver identified] --> B{Auto-reply on?}
     B -->|yes| C[Reroute to their manager, with a note]
     B -->|no| D[Assign as planned]</pre>
-    <button type="button" class="copy-btn" onclick="copyBlock('mermaid-source-ooo','mermaid-status-ooo')">Copy Mermaid code</button>
-    <span id="mermaid-status-ooo" class="sr-only" aria-live="polite"></span>
+    <button type="button" class="copy-btn" data-copy-from="mermaid-source-ooo">Copy Mermaid code</button>
+    <span id="mermaid-status-ooo" class="copy-status" role="status"></span>
   </details>
 
   <h3>5. The escalation, running in parallel</h3>
@@ -262,8 +264,8 @@
     B --> D[Outcome recorded]
     C --> E[Send reminder]
     E --> A</pre>
-    <button type="button" class="copy-btn" onclick="copyBlock('mermaid-source-escalation','mermaid-status-escalation')">Copy Mermaid code</button>
-    <span id="mermaid-status-escalation" class="sr-only" aria-live="polite"></span>
+    <button type="button" class="copy-btn" data-copy-from="mermaid-source-escalation">Copy Mermaid code</button>
+    <span id="mermaid-status-escalation" class="copy-status" role="status"></span>
   </details>
 
   <h3>6. Outcome handling</h3>
@@ -293,60 +295,10 @@
 
 <footer>
   <div><a href="/">flownarrate.com</a> &middot; &copy; <span id="copyright-year"></span></div>
-  <div class="footer-links"><a href="privacy.html">Privacy</a> <a href="feed.xml">RSS</a> <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">LinkedIn</a> <span>AB-100 Certified</span> <span>Microsoft Certified Trainer</span></div>
+  <div class="footer-links"><a href="privacy.html">Privacy and cookies</a> <a href="feed.xml">RSS</a> <a href="https://linkedin.com/in/sptgb" target="_blank" rel="noopener">LinkedIn</a> <span>AB-100 Certified</span> <span>Microsoft Certified Trainer</span></div>
 </footer>
 
-<script>
-  function copyBlock(sourceId, statusId){
-    const text = document.getElementById(sourceId).textContent;
-    navigator.clipboard.writeText(text).then(() => {
-      document.getElementById(statusId).textContent = 'Copied to clipboard';
-    }).catch(() => {
-      document.getElementById(statusId).textContent = 'Copy failed, select the text manually';
-    });
-  }
-
-  function currentTheme(){
-    var attr = document.documentElement.getAttribute("data-theme");
-    if (attr) return attr;
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
-
-  function syncThemeButton(){
-    var btn = document.getElementById("theme-toggle");
-    if (!btn) return;
-    var theme = currentTheme();
-    btn.textContent = theme === "dark" ? "Light" : "Dark";
-  }
-
-  function toggleTheme(){
-    var next = currentTheme() === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("flownarrate-theme", next); } catch(e) { /* ignore */ }
-    syncThemeButton();
-  }
-
-  function toggleNav(){
-    var links = document.getElementById('nav-links');
-    var btn = document.getElementById('nav-toggle');
-    var isOpen = links.classList.toggle('open');
-    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  }
-
-  document.querySelectorAll('#nav-links a').forEach(function(link){
-    link.addEventListener('click', function(){
-      var links = document.getElementById('nav-links');
-      var btn = document.getElementById('nav-toggle');
-      links.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  var yearEl = document.getElementById('copyright-year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  syncThemeButton();
-</script>
+<script src="/assets/site.js" defer></script>
 <script src="/assets/post.js" defer></script>
 
 </body>

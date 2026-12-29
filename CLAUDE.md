@@ -9,6 +9,11 @@ Static site served by GitHub Pages at **https://www.flownarrate.com** (see `CNAM
 - Styles live in `assets/site.css` (every page), `assets/home.css` (homepage) and `assets/tools.css` (tools). Colours are the variables at the top of `site.css`. Use the variables, not hex values, so light and dark mode both work. Check text contrast is at least 7:1 in both modes (Simone, Dec 2026: the site must be easy to read with low vision). No inline `<style>` blocks.
 - The reasons behind the look (motif, type, labels, diagrams, callouts, layout) are in `DESIGN.md`. Read it before changing how the site looks, and update it when a decision changes.
 - Fonts are Atkinson Hyperlegible Next and Mono, self-hosted in `assets/fonts/` (no Google Fonts). The `@font-face` rules are in `site.css`; every page's `<head>` has the one font `preload` link and the `/assets/site.css` link. Use `var(--font-sans)` and `var(--font-mono)`.
+- Behaviour shared by every page lives in `assets/site.js` (theme, menu, search, back to top, `FN.copy`, `FN.confirm`, utm labels), loaded with `defer`. Posts add `assets/post.js` (contents list, reading progress, a copy button on every `.code-block`), `blog.html` adds `assets/blog.js`. No inline scripts in the `<body>`.
+- Search reads the lists on `blog.html` and `tools.html`, so a new post or tool is found as soon as it is listed there.
+- Buttons that only work with JavaScript have the class `needs-js` on themselves or their wrapper, so they are hidden when scripts are off.
+- When a post's content changes, set `dateModified` in its JSON-LD and add `· Updated <time …>` after the date at the top. Change the date on `privacy.html` when its wording changes.
+- **No cookie banner:** the site sets no cookies. If analytics, adverts or an embed that sets cookies is ever added, it needs consent before it loads, and `privacy.html` must change in the same commit.
 - Link to the homepage as `/` (its canonical URL), never `index.html`.
 - Every page's `<head>` links the RSS feed (`feed.xml`) and every footer has an RSS link; keep both on new pages.
 - No decorative icons, icon tiles, gradients or picture tiles. Posts and tools are listed by name, with a line above each. (`assets/icons/` is left over from the old look and is not used on pages.)

@@ -51,6 +51,30 @@
     });
   });
 
+  prose.querySelectorAll('.code-block').forEach(function(code){
+    var button = code.id && prose.querySelector('[data-copy-from="' + code.id + '"]');
+    if (!button){
+      button = document.createElement('button');
+      button.type = 'button'; button.className = 'copy-btn'; button.textContent = 'Copy code';
+      code.after(button);
+    }
+    button.addEventListener('click', function(){ FN.copy(button, code.textContent); });
+  });
+
+  // How far through a post you are, under the header. It only moves when you scroll.
+  if (document.querySelector('.page-top time') && heads.length > 2){
+    var bar = document.createElement('div');
+    bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true');
+    document.querySelector('body > nav').append(bar);
+    var fill = function(){
+      var box = prose.getBoundingClientRect(), length = box.height - innerHeight / 2;
+      bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, -box.top / length)) + ')';
+    };
+    addEventListener('scroll', fill, {passive: true});
+    addEventListener('resize', fill);
+    fill();
+  }
+
   var shots = prose.querySelectorAll('figure img');
   if (shots.length && window.HTMLDialogElement){
     var box = document.createElement('dialog');

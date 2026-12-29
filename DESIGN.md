@@ -60,6 +60,13 @@ Clean, light and professional (Simone, 29 Dec 2026). Simone said the earlier hom
 - Breadcrumb and footer links are at least 44px wide as well as tall.
 - The Microsoft Forms builder has a long "Before you start" section above the tool, so on phones a "Skip to the builder" link sits under its heading. Dropdown options use the function name plus a few words, and `text-overflow:ellipsis` covers the rare closed-state overflow.
 
+- **Header:** Contact goes to LinkedIn. Search and the light or dark button are outlined, because they do something here instead of opening a page. The menu button takes over below 900px.
+- **Search** is a box over the page, opened from the header or with Ctrl+K (Cmd+K on a Mac). It says when nothing is found, and offers "Try again" if it can't load.
+- **Progress line** on posts sits on the bottom edge of the header and only moves with scrolling.
+- **Messages appear where the person is looking:** "Copied" beside the button and errors under the field, never in a corner of the screen, which is easy to miss when zoomed in.
+- **"Are you sure?"** only appears before something that can't be undone. Cancel has the focus first.
+- **Printing** is black on white, without menus or buttons, and writes out outside links in full.
+
 ## Screenshots
 
 - Screenshots in `figure img` have an 8px rounded corner, the hairline border and a soft shadow (`--shot-shadow`, stronger in dark mode). Calm and flat otherwise: no tilt, device frame or gradient. Used on every page with screenshots (posts, and tool pages through `assets/tools.css`).
