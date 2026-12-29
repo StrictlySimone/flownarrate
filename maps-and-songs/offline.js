@@ -1,8 +1,8 @@
 // Runs beside the app and lets it open with no signal. The build fills in the two names below.
 // Maps, routes and music come from other sites and are never kept.
-const FILES = ["./","assets/LiveMap-BpUYWgzW.js","assets/PlanMap-DWYekPvA.js","assets/atkinson-hyperlegible-next-extra-wght-normal-B7--D2re.woff2","assets/atkinson-hyperlegible-next-latin-ext-wght-normal-CEqc2yT1.woff2","assets/atkinson-hyperlegible-next-latin-wght-normal-C_xdwKcO.woff2","assets/index-DPnlEt_8.css","assets/index-Zu5wFkmR.js","assets/inter-latin-wght-normal-CYcOjjCb.woff2","assets/maplibre-gl-worker-nLUNR9hF.js","assets/pinIcons-DXk4Crr9.js","assets/pinIcons-vh-t_kPv.css"]
+const FILES = ["./","assets/LiveMap-BSQ34dB6.js","assets/PlanMap-q7qSJR72.js","assets/atkinson-hyperlegible-next-extra-wght-normal-B7--D2re.woff2","assets/atkinson-hyperlegible-next-latin-ext-wght-normal-CEqc2yT1.woff2","assets/atkinson-hyperlegible-next-latin-wght-normal-C_xdwKcO.woff2","assets/index-BpwXtk6i.js","assets/index-DMUP0P96.css","assets/inter-latin-wght-normal-CYcOjjCb.woff2","assets/maplibre-gl-worker-nLUNR9hF.js","assets/pinIcons-CUtj1vHj.js","assets/pinIcons-vh-t_kPv.css"]
 const PREFIX = 'maps-and-songs-'
-const CACHE = PREFIX + '2b85f6a0aa'
+const CACHE = PREFIX + '1c01aa8840'
 const SLOW_MS = 4000
 
 self.addEventListener('install', (event) => {

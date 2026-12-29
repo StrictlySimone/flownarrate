@@ -55,7 +55,7 @@ Clean, light and professional (Simone, 29 Dec 2026). Simone said the earlier hom
 
 ## Motion and controls
 
-- Motion: hover changes only, the seasonal lights, and the journey on `about-maps-and-songs.html`. That page is allowed to be lively (Simone, 29 Dec 2026): one drawing that moves, plays once for about 22 seconds, can be paused, and stays still under reduced motion until someone presses Play. Its colours are the app's, in `assets/landing.css`. All of it is off under `prefers-reduced-motion`, and the page is complete without JavaScript.
+- Motion: hover changes only, the seasonal lights, and the journey on `about-maps-and-songs.html`. That page is allowed to be lively (Simone, 29 Dec 2026): one drawing that moves, plays once for about 22 seconds, can be paused, and stays still under reduced motion until someone presses Play. It also has a soft tune that only plays when its button is pressed, and stops when the tab is hidden. Its colours are the app's, in `assets/landing.css`. All of it is off under `prefers-reduced-motion`, and the page is complete without JavaScript.
 - Every control is at least 44px tall, and keyboard focus is a visible outline.
 - On phones the menu button shows the word "Menu" next to the icon, and sections use 48px of vertical padding instead of 72px.
 - Tool pages on phones (Dec 2026, from Search Console: mobile had a third of impressions and almost no clicks): the header is compacted (tighter spacing, no tagline above the tool) so the first field sits inside the first screen. Fields are 16px on phones and touch screens, or iPhone Safari zooms the page when one is tapped. Dropdown labels stay under about 23 charactersso the closed select never truncates.

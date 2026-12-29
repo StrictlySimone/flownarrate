@@ -66,3 +66,65 @@
   size();
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) label(); else play();
 })();
+
+// A soft tune, written for this page. It never starts by itself: only the button plays it.
+(function(){
+  const button = document.getElementById('tune'), Audio = window.AudioContext || window.webkitAudioContext;
+  if (!button || !Audio) return;
+  button.hidden = false;
+  const BEAT = 60 / 96, BARS = 8;
+  const CHORDS = [[48, 64, 67, 71], [45, 64, 67, 72], [53, 65, 69, 76], [43, 62, 67, 74]];
+  // Note, the beat it starts on, and how long it lasts. The first and last four bars are a question and its answer.
+  const MELODY = [[79,0,1],[76,1,.5],[74,1.5,.5],[72,2,2],[76,4.5,.5],[79,5,1],[81,6,2],[81,8,1],[79,9,.5],[76,9.5,.5],[77,10,2],[74,12.5,.5],[76,13,.5],[74,13.5,.5],[71,14,2],
+    [79,16,1],[76,17,.5],[74,17.5,.5],[72,18,2],[76,20.5,.5],[79,21,1],[84,22,2],[81,24,1],[79,25,.5],[77,25.5,.5],[76,26,2],[74,28,1],[71,29,1],[72,30,2]];
+  let sound = null, out = null, bar = 0, next = 0, timer = 0;
+
+  const note = (pitch, at, length, loud) => [[1, 1], [2, .28], [3, .08]].forEach(([times, share]) => {
+    const tone = sound.createOscillator(), ring = sound.createGain();
+    tone.frequency.value = 440 * 2 ** ((pitch - 69) / 12) * times;
+    ring.gain.setValueAtTime(0, at);
+    ring.gain.linearRampToValueAtTime(loud * share, at + .015);
+    ring.gain.exponentialRampToValueAtTime(.0001, at + length + .5);
+    tone.connect(ring).connect(out);
+    tone.start(at);
+    tone.stop(at + length + .55);
+  });
+  // Bars are lined up just ahead of time, so the tune loops without a gap.
+  const fill = () => {
+    while (next < sound.currentTime + 1.5) {
+      const chord = CHORDS[bar % 4], turn = bar % BARS;
+      note(chord[0], next, BEAT * 2, .3);
+      [0, 1, 2, 3, 2, 3, 1, 2].forEach((n, i) => note(chord[n] + (n ? 0 : 12), next + i * BEAT / 2, .3, .1));
+      MELODY.filter(m => Math.floor(m[1] / 4) === turn).forEach(m => note(m[0], next + (m[1] - turn * 4) * BEAT, m[2] * BEAT * .8, .26));
+      next += BEAT * 4;
+      bar += 1;
+    }
+  };
+  const isOn = () => sound && sound.state === 'running';
+  const label = () => { button.textContent = isOn() ? 'Pause music' : 'Play music'; };
+  const pause = async () => {
+    clearInterval(timer);
+    out.gain.setTargetAtTime(0, sound.currentTime, .05);
+    await new Promise(done => setTimeout(done, 200));
+    await sound.suspend();
+    label();
+  };
+  const play = async () => {
+    if (!sound) {
+      sound = new Audio();
+      out = sound.createGain();
+      out.gain.value = 0;
+      out.connect(sound.destination);
+      next = sound.currentTime + .1;
+    }
+    await sound.resume();
+    out.gain.setTargetAtTime(.22, sound.currentTime, .4);
+    fill();
+    clearInterval(timer);
+    timer = setInterval(fill, 400);
+    label();
+  };
+  button.addEventListener('click', () => isOn() ? pause() : play());
+  // Nobody wants music from a tab they can't see.
+  document.addEventListener('visibilitychange', () => { if (document.hidden && isOn()) pause(); });
+})();
