@@ -1,8 +1,31 @@
 name: Check site
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/check_head.py
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    env:
+      BROWSER: ${{ matrix.browser }}
+      AT_ONCE: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Installed outside the repo, so nothing is added to the site.
+      - run: |
+          mkdir "$RUNNER_TEMP/tools" && cd "$RUNNER_TEMP/tools"
+          npm install --no-save playwright@1.63.0 axe-core@4.14.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - run: NODE_PATH="$RUNNER_TEMP/tools/node_modules" node scripts/check_site.cjs
