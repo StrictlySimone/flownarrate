@@ -19,7 +19,8 @@ Do this without being asked. The person should not have to think of the next kin
 Leave this part out if you use this skill in another project.
 
 - `python3 scripts/check_head.py`, then `node scripts/check_site.cjs` for every page in a real browser (`ONLY=tools` for some, `BROWSER=webkit` for Safari's engine).
-- A new fault gets a check in one of those two files.
+- `node scripts/check_paths.cjs` clicks through the site as a visitor would.
+- A new fault gets a check in one of those files.
 
 ## 1. Break it on purpose
 
