@@ -58,7 +58,7 @@ async function checkPage(browser, base, address) {
     page.on('response', async (r) => {
       if (r.url().startsWith(base) && r.status() >= 400 && !address.includes('404')) bad(address, `missing file ${r.url().slice(base.length)}`)
       if (!r.url().startsWith(base) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) bad(address, `asks another website for ${r.url().slice(0, 80)}`)
-      if (!/\.mp4/.test(r.url())) bytes += (await r.body().catch(() => '')).length
+      if (r.url().startsWith(base) && !/\.mp4/.test(r.url())) bytes += (await r.body().catch(() => '')).length
     })
     await page.goto(base + address)
     return { context, page, size: () => bytes }
