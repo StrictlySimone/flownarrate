@@ -87,6 +87,14 @@ body>nav{--night:#00382A;--dusk-rule:#3F7A68;--paper:#00382A;--ink:#fff;--ink-so
 .film figure{margin:0 0 16px;}
 .film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:#F6F9F4;box-shadow:var(--shot-shadow);}
 .film #film-note{max-width:70ch;margin-bottom:12px;}
+/* The short, tall video, beside its words when there is room */
+.short-film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);align-items:start;gap:32px 72px;}
+.film h3{font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.2;margin-bottom:16px;}
+.film .longer{margin-top:64px;}
+.short-film p{max-width:60ch;}
+.short-film #short-note{margin-bottom:12px;}
+.short-film video{aspect-ratio:9/16;}
+@media(max-width:820px){.short-film{grid-template-columns:minmax(0,1fr);}.short-film video{max-width:360px;}}
 
 /* Four steps, with the phone on alternate sides */
 .steps{list-style:none;display:grid;gap:72px;}
