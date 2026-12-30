@@ -3,6 +3,7 @@
  * Run from the repo root: node scripts/check_site.cjs
  *   BROWSER=firefox or webkit   use another browser (webkit is the engine in Safari)
  *   ONLY=tools                  only pages with this in their address
+ *   EXPECTED='fonts.google'     leaves out problems that match, for a site where they are a choice
  * Needs playwright and axe-core. .github/workflows/check-site.yml shows how to install them.
  */
 const fs = require('fs')
@@ -140,7 +141,7 @@ server.listen(0, async () => {
   await browser.close()
   server.close()
   server.closeAllConnections()
-  const all = [...new Set(problems)].sort()
+  const all = [...new Set(problems)].sort().filter((line) => !process.env.EXPECTED || !new RegExp(process.env.EXPECTED).test(line))
   console.log(all.join('\n'))
   console.log(all.length ? `\n${all.length} problem(s) on ${pages.length} pages in ${BROWSER}.` : `All good: ${pages.length} pages in ${BROWSER}.`)
   process.exitCode = all.length ? 1 : 0

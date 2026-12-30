@@ -1,5 +1,11 @@
 name: Check site
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  # Every Monday, because browsers change even when the site does not.
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
