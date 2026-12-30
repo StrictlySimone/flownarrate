@@ -92,6 +92,8 @@ async function checkPage(browser, base, address) {
       if (wide) bad(address, `${colorScheme}, ${width}px: ${wide}`)
     }
     await page.setViewportSize({ width: 320, height: 800 })
+    // The page's own scripts notice the new size a moment later in some browsers.
+    await page.waitForTimeout(400)
     await scan(page, address, `${colorScheme}, 320px`)
     await page.setViewportSize({ width: 768, height: 800 })
     await page.addStyleTag({ content: 'html{font-size:200% !important}' })
