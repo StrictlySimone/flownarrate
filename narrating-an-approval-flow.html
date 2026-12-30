@@ -115,7 +115,7 @@
   <h2>The flow, end to end</h2>
   <p>An expense claim comes in. If it’s under a set amount, it goes straight to the submitter’s manager. Over that amount, it goes to the finance director instead. Whoever approves it triggers an update and a notification. Whoever doesn’t respond within 48 hours triggers a reminder, not a decision, because auto-approving a stale request is a worse failure mode than a slow one.</p>
 
-  <div class="flowchart">
+  <div class="flowchart" tabindex="0" role="group" aria-label="Diagram. On a small screen, it moves sideways.">
     <div class="fc-label">Expense claim approval, simplified</div>
     <svg width="100%" height="230" viewBox="0 0 560 230" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="fc-title fc-desc" style="max-width:520px;margin:0 auto;">
       <title id="fc-title">Flowchart: expense claim approval with threshold and escalation</title>
@@ -190,7 +190,7 @@
   <p>The logic sits between step 3 and the approval task itself: work out who the approver should be (finance director or manager, from the threshold branch), pull their mail tips, and if an automatic reply message comes back, assign the approval to their manager instead, with a note on the approval card explaining why it was rerouted so nobody’s confused when the wrong name shows up.</p>
   <p>It’s worth being as honest about the limits of this as the rest of the flow. It only catches people who’ve actually turned an auto-reply on, which is far from everyone. It doesn’t help if the manager is also out. And it’s an extra connector call on every single approval: a fine trade for something this frequent, but worth knowing you’re paying it. A stored “backup approver” field that someone maintains deliberately is more reliable than inferring availability from a mailbox setting, slower to build, but it doesn’t depend on people remembering to turn something on before they leave.</p>
 
-  <div class="flowchart">
+  <div class="flowchart" tabindex="0" role="group" aria-label="Diagram. On a small screen, it moves sideways.">
     <div class="fc-label">Checking before you assign, step 4</div>
     <svg width="100%" height="150" viewBox="0 0 520 150" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="fc4-title fc4-desc" style="max-width:480px;margin:0 auto;">
       <title id="fc4-title">Flowchart: checking automatic replies before assigning the approval</title>
@@ -230,7 +230,7 @@
   <p>This is the part people build second, if they build it at all. A delay runs alongside the approval wait. If the delay finishes first, the flow sends a reminder rather than a decision, and restarts the wait. This is a race-condition pattern, not a branch off the approval: the approval task and the delay run at the same time, and whichever finishes first decides what happens next.</p>
   <p>Auto-approving after a timeout is tempting because it “unblocks” things, but it quietly moves the approval authority from a person to a clock. A reminder keeps the decision where it belongs and just makes silence louder.</p>
 
-  <div class="flowchart">
+  <div class="flowchart" tabindex="0" role="group" aria-label="Diagram. On a small screen, it moves sideways.">
     <div class="fc-label">The escalation, step 5: a race, not a branch</div>
     <svg width="100%" height="220" viewBox="0 0 480 220" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="fc5-title fc5-desc" style="max-width:440px;margin:0 auto;">
       <title id="fc5-title">Flowchart: the approval wait and the 48-hour delay run at the same time</title>

@@ -14,6 +14,7 @@ const ROOT = process.cwd()
 const BROWSER = process.env.BROWSER || 'chromium'
 const WIDTHS = [320, 375, 768, 1280]
 const MOST_KB = 900
+const MOST_SECONDS = 60
 const TYPES = { html: 'text/html', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', woff2: 'font/woff2', mp4: 'video/mp4', xml: 'text/xml', json: 'application/json', webmanifest: 'application/json', ico: 'image/x-icon' }
 
 /** What someone careless, curious or unkind might type. */
@@ -127,10 +128,16 @@ server.listen(0, async () => {
   const browser = await playwright[BROWSER].launch()
   const waiting = [...pages]
   await Promise.all(Array.from({ length: Number(process.env.AT_ONCE || 4) }, async () => {
-    for (let page; (page = waiting.shift()); ) await checkPage(browser, base, page).catch((e) => bad(page, `the check stopped: ${e.message.split('\n')[0]}`))
+    for (let page; (page = waiting.shift()); ) {
+      const began = Date.now()
+      const late = new Promise((_, no) => setTimeout(no, MOST_SECONDS * 1000, new Error(`it took more than ${MOST_SECONDS} seconds`)).unref())
+      await Promise.race([checkPage(browser, base, page), late]).catch((e) => bad(page, `the check stopped: ${e.message.split('\n')[0]}`))
+      if (Date.now() - began > 20000) console.log(`${page} took ${Math.round((Date.now() - began) / 1000)} seconds`)
+    }
   }))
   await browser.close()
   server.close()
+  server.closeAllConnections()
   const all = [...new Set(problems)].sort()
   console.log(all.join('\n'))
   console.log(all.length ? `\n${all.length} problem(s) on ${pages.length} pages in ${BROWSER}.` : `All good: ${pages.length} pages in ${BROWSER}.`)
