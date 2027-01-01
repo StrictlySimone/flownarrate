@@ -2,6 +2,7 @@
 :root{
   --sky:#D9ECF4;--sun:#FFCF1F;--cloud:#fff;--far:#B9D8C2;--hill:#94C39F;--ground:#6FAE7E;--leaf:#2F7D4F;--leaf2:#3F9562;--trunk:#6B4A2E;
   --wall:#8497A6;--win:#DCECF5;--tar:#3A3F47;--kerb:#F6F5F1;--dash:#C9CDD2;--ballast:#C6BDAE;--sleeper:#6B4F38;--rail:#4A525A;--sign:#004934;--sign-ink:#fff;
+  --go:#FFCF1F;--go-ink:#14201B;--bar:#00382A;
   --s0:#0F5CAD;--s1:#9C1458;--s2:#0B6B52;--s3:#9A4300;--mark:#fff;
 }
 [data-theme="dark"]{--sky:#14233A;--sun:#F3EBD0;--cloud:#2B3D57;--far:#1D3A3C;--hill:#1C4438;--ground:#1F5540;--leaf:#17402F;--leaf2:#215A41;--trunk:#2A211A;--wall:#2C3A4A;--win:#FFD978;--tar:#1B1E23;--kerb:#7C858E;--dash:#69727B;--ballast:#3B3A38;--sleeper:#6E5743;--rail:#B4BEC8;}
@@ -10,18 +11,18 @@
 }
 
 /* The bar at the top is green here, to match the app */
-body>nav{--night:#00382A;--dusk-rule:#3F7A68;--paper:#00382A;--ink:#fff;--ink-soft:#CFE6DD;--succeeded:#FFCF1F;}
+body>nav{--night:var(--bar);--dusk-rule:#3F7A68;--paper:var(--bar);--ink:#fff;--ink-soft:#CFE6DD;--succeeded:var(--go);}
 
 .hero{display:flex;align-items:center;justify-content:space-between;gap:24px 48px;padding:36px var(--edge);background:var(--sign);color:var(--sign-ink);}
 .hero h1{max-width:18ch;font-size:clamp(2.1rem,4.6vw,3.6rem);}
 .hero p{margin-top:12px;font-size:1.3rem;line-height:1.45;}
-.btn-go{flex:none;min-height:64px;padding:0 32px;background:#FFCF1F;border-color:#FFCF1F;color:#14201B;font-size:1.25rem;font-weight:700;}
-.btn-go:hover{background:#fff;border-color:#fff;color:#14201B;}
+.btn-go{flex:none;min-height:64px;padding:0 32px;background:var(--go);border-color:var(--go);color:var(--go-ink);font-size:1.25rem;font-weight:700;}
+.btn-go:hover{background:#fff;border-color:#fff;color:var(--go-ink);}
 .hero :focus-visible{outline-color:#fff;}
 
 /* The whole drawing is a link to the app */
 .stage{position:relative;overflow:hidden;background:var(--sky);}
-.scene{display:block;height:clamp(380px,58vh,620px);}
+.scene{display:block;height:clamp(380px,58vh,620px);height:clamp(380px,58svh,620px);}
 .scene:focus-visible{outline-offset:-6px;outline-width:6px;outline-color:var(--ink);}
 .scene svg{width:100%;height:100%;overflow:hidden;}
 .counter{position:absolute;top:20px;left:var(--edge);max-width:calc(100% - 2*var(--pad));padding:14px 22px;border:3px solid var(--sign-ink);border-radius:14px;box-shadow:0 0 0 4px var(--sign);background:var(--sign);color:var(--sign-ink);pointer-events:none;}
@@ -37,10 +38,10 @@ body>nav{--night:#00382A;--dusk-rule:#3F7A68;--paper:#00382A;--ink:#fff;--ink-so
 .road-edge{stroke:var(--kerb);stroke-width:46;}.road{stroke:var(--tar);stroke-width:36;}.road-dash{stroke:var(--dash);stroke-width:4;stroke-dasharray:26 24;}
 .ballast,.sleepers,.rail{fill:none;}.ballast{stroke:var(--ballast);stroke-width:48;}.sleepers{stroke:var(--sleeper);stroke-width:38;stroke-dasharray:9 17;}.rail{stroke:var(--rail);stroke-width:5;}
 .song{stroke-width:36;}.on-rails .song{stroke-width:15;}.on-rails .mark{stroke-width:3;}.s0{stroke:var(--s0);}.s1{stroke:var(--s1);}.s2{stroke:var(--s2);}.s3{stroke:var(--s3);}.mark{stroke:var(--mark);}
-.post{stroke:#14201B;stroke-width:7;stroke-linecap:round;}.plate{fill:#14201B;stroke:#fff;stroke-width:3;}
-.scene text{fill:#fff;font:700 17px var(--font-sans);}
-.nt{stroke:#14201B;stroke-width:4;stroke-linejoin:round;}.nh{fill:#14201B;}
-.finish-note .nt{stroke:#FFCF1F;}.finish-note .nh{fill:#FFCF1F;}
+.post{stroke:var(--go-ink);stroke-width:7;stroke-linecap:round;}.plate{fill:var(--go-ink);stroke:#fff;stroke-width:3;}
+.scene text{fill:#fff;font:700 25px var(--font-sans);}
+.nt{stroke:var(--go-ink);stroke-width:4;stroke-linejoin:round;}.nh{fill:var(--go-ink);}
+.finish-note .nt{stroke:var(--go);}.finish-note .nh{fill:var(--go);}
 .note{opacity:0;}
 .note .nt{stroke:var(--ink);}.note .nh{fill:var(--ink);}
 .note.n1{transform:translate(-50px,-150px) scale(.9);opacity:1;}
@@ -67,6 +68,8 @@ body>nav{--night:#00382A;--dusk-rule:#3F7A68;--paper:#00382A;--ink:#fff;--ink-so
 /* The problem the app solves: minutes fade, songs stay */
 .why{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:48px 72px;}
 .part.why h2{font-size:clamp(2rem,4vw,3.1rem);}
+/* The opening quote mark hangs in the margin, so both lines start on the same edge */
+.hang-quote{text-indent:-.479em;}
 .why-words p{max-width:52ch;margin-bottom:18px;font-size:1.3rem;line-height:1.55;}
 .why-picture{position:relative;display:grid;justify-items:center;padding:12px 0 28px;}
 .minutes{display:flex;gap:14px;list-style:none;}
@@ -104,11 +107,11 @@ body>nav{--night:#00382A;--dusk-rule:#3F7A68;--paper:#00382A;--ink:#fff;--ink-so
 .steps p{max-width:44ch;margin-top:16px;font-size:1.25rem;line-height:1.55;}
 .step-no{flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--sign);color:#fff;font-size:1.7rem;}
 .shot{position:relative;justify-self:center;width:min(100%,340px);perspective:1400px;}
-.shot img{display:block;width:100%;height:auto;border:9px solid #14201B;border-radius:38px;box-shadow:var(--shot-shadow);transform:rotateY(-14deg) rotateX(4deg);}
+.shot img{display:block;width:100%;height:auto;border:9px solid var(--go-ink);border-radius:38px;box-shadow:var(--shot-shadow);transform:rotateY(-14deg) rotateX(4deg);}
 .steps>li:nth-child(even) .shot img{transform:rotateY(14deg) rotateX(4deg);}
 .out{position:absolute;padding:12px 22px;border:3px solid #fff;border-radius:14px;box-shadow:0 18px 30px -8px rgb(0 20 14/.55);background:color-mix(in srgb,var(--s0),#000 14%);color:#fff;font-size:1.35rem;font-weight:700;white-space:nowrap;}
 .out.s1{background:var(--s1);}.out.s2{background:color-mix(in srgb,var(--s2),#000 14%);}.out.s3{background:color-mix(in srgb,var(--s3),#000 14%);}
-.out.sign-out{background:var(--sign);}.out.bus-out{background:#14201B;color:#FFCF1F;font-size:1.8rem;}
+.out.sign-out{background:var(--sign);}.out.bus-out{background:var(--go-ink);color:var(--go);font-size:1.8rem;}
 .out.a{top:16%;right:-34px;}.out.sign-out{top:auto;bottom:16%;}.out.b{top:42%;left:-38px;}.out.c{bottom:14%;right:-26px;}
 .steps>li:nth-child(even) .out.a{top:auto;bottom:24%;right:auto;left:-34px;}.steps>li:nth-child(even) .out.bus-out{top:auto;bottom:14%;}.steps>li:nth-child(even) .out.b{left:auto;right:-34px;}
 
@@ -128,7 +131,7 @@ body>nav{--night:#00382A;--dusk-rule:#3F7A68;--paper:#00382A;--ink:#fff;--ink-so
 :root{--spring:cubic-bezier(.3,1.7,.5,1);}
 
 /* The way into the app stays in the bar at the top */
-.nav-app{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:4px;background:#FFCF1F;color:#14201B;font:600 1rem/1 var(--font-sans);text-decoration:none;white-space:nowrap;}
+.nav-app{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:4px;background:var(--go);color:var(--go-ink);font:600 1rem/1 var(--font-sans);text-decoration:none;white-space:nowrap;}
 .nav-toggle,#nav-links{margin-left:auto;}
 .nav-app:hover{background:#fff;}
 .part-text{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 56px;}

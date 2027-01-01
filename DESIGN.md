@@ -31,11 +31,14 @@ Clean, light and professional (Simone, 29 Dec 2026). Simone said the earlier hom
 
 - **Atkinson Hyperlegible Next** for everything, and **Atkinson Hyperlegible Mono** for code and system names. The Braille Institute drew them for readers with low vision, so letters that look alike are easy to tell apart. That suits a site about being understood.
 - No uppercase, letter-spaced mono labels. Headings are plain, with no coloured or italic word.
+- Nothing is smaller than 15px, including words inside drawings, at the size they really show. Words on buttons and code are 16px or more.
+- A heading that opens with a quote mark takes the class `hang-quote`, so the mark sits in the margin and every line starts on the same edge.
 - Self-hosted in `assets/fonts/` with the licence beside them.
 
 ## Diagrams
 
 - Diagram strokes and text use theme variables (`.fc-node`, `.fc-arrow`, `.fc-ok`, `.fc-warn`) so they stay visible in dark mode.
+- **Diagrams that branch** are drawn top to bottom, about 320 wide, with 16px words on two lines where needed, so a phone shows all of it without scrolling sideways (Jan 2027: the words in the wide ones showed at 8 to 11px).
 - **Stage lists (`.stages`)** replace an SVG when a diagram is a straight sequence with text in every box. HTML boxes on the graph-paper canvas, joined by a short vertical line, stack on every screen width, so the text never shrinks the way a scaled SVG does on a phone. The last stage takes `--ok` as its border because it is the finished state. Used on the DevOps post and the try and catch post (Dec 2026).
 
 ## Callouts

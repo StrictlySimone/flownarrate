@@ -209,7 +209,8 @@
 .pf-answers-none{color:var(--failed);}
 
 .pf-box{white-space:pre-wrap;word-break:break-word;margin-bottom:0;}
-.pf-box.pf-collapsed{max-height:6.6em;overflow:hidden;-webkit-mask-image:linear-gradient(var(--mask) 60%, transparent);mask-image:linear-gradient(var(--mask) 60%, transparent);}
+/* Eased, so the text fades out without a visible edge */
+.pf-box.pf-collapsed{--fade:linear-gradient(#000 50%,rgb(0 0 0/.92) 59%,rgb(0 0 0/.74) 68%,rgb(0 0 0/.5) 76%,rgb(0 0 0/.26) 84%,rgb(0 0 0/.08) 92%,transparent);max-height:6.6em;overflow:hidden;-webkit-mask-image:var(--fade);mask-image:var(--fade);}
 /* Copy buttons carry a copy icon; the next action is filled */
 .pf-copy{display:inline-flex;align-items:center;gap:8px;}
 .pf-copy::before{

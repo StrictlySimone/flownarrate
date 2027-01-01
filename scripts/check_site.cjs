@@ -41,6 +41,23 @@ const tooWide = () => {
   return `${over}px too wide (${worst ? worst.tagName.toLowerCase() + '.' + worst.className : 'unknown'})`
 }
 
+/** Words smaller than 15px as they really show, so words in a shrunken drawing count too. */
+const tooSmall = () => {
+  const small = new Set()
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+  while (walk.nextNode()) {
+    const e = walk.currentNode.parentElement
+    if (!walk.currentNode.data.trim() || e.closest('script, style, noscript, .sr-only, title, desc')) continue
+    const box = e.getBoundingClientRect()
+    if (box.width < 2 || box.height < 2) continue
+    let size = parseFloat(getComputedStyle(e).fontSize)
+    const svg = e.closest('svg')
+    if (svg) size *= svg.getScreenCTM().a
+    if (size < 14.9) small.add(`${Math.round(size * 10) / 10}px "${walk.currentNode.data.trim().slice(0, 30)}"`)
+  }
+  return [...small].slice(0, 3).join(', ')
+}
+
 async function scan(page, name, where) {
   await page.evaluate(AXE)
   const found = await page.evaluate(() => axe.run(document, { rules: { 'color-contrast-enhanced': { enabled: true }, 'target-size': { enabled: true } } }))
@@ -91,6 +108,8 @@ async function checkPage(browser, base, address) {
       await page.setViewportSize({ width, height: 800 })
       const wide = await page.evaluate(tooWide)
       if (wide) bad(address, `${colorScheme}, ${width}px: ${wide}`)
+      const small = colorScheme === 'light' && await page.evaluate(tooSmall)
+      if (small) bad(address, `${width}px: words too small to read easily: ${small}`)
     }
     await page.setViewportSize({ width: 320, height: 800 })
     // The page's own scripts notice the new size a moment later in some browsers.
