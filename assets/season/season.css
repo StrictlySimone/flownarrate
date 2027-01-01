@@ -1,4 +1,4 @@
-/* Homepage only, until the end of 1 January 2027. To remove: see "Seasonal extras" in CLAUDE.md */
+/* Homepage only, from 1 December to 1 January every year. To remove: see "Seasonal extras" in CLAUDE.md */
 .season-note,.lights,.season-note .ny,.newyear .season-note .xmas{display:none;}
 .season .season-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 28px;padding:0 var(--edge) 12px;background:var(--night);}
 .newyear .season-note .ny{display:block;}

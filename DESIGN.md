@@ -85,8 +85,8 @@ Clean, light and professional (Simone, 29 Dec 2026). Simone said the earlier hom
 - A computer-generated voice is described as one on the page, and never speaks as Simone in the first person.
 - It uses the page palette only. No motion beyond the player's own controls.
 
-## Seasonal extras, December 2026
+## Seasonal extras, every December
 
-- Homepage only. The lights glow a few times, then stay lit; with reduced motion they never move. They are hidden from screen readers.
+- Homepage only, from 1 December to 1 January, and they come back every year (Simone, 1 Jan 2027). The lights glow a few times, then stay lit; with reduced motion they never move. They are hidden from screen readers.
 - One button turns the decorations off, and the choice is saved in the browser.
 - Music never starts by itself. The tunes are out of copyright and played as notes in the browser, so there is no recording to license.

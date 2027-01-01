@@ -73,13 +73,13 @@
 <link rel="alternate" type="application/rss+xml" title="FlowNarrate" href="https://www.flownarrate.com/feed.xml">
 <link rel="stylesheet" href="/assets/season/season.css">
 <script>
-  // Seasonal extras, by the visitor's own date: Christmas to the end of Boxing Day, New Year to the end of 1 January 2027.
+  // Seasonal extras every year, by the visitor's own date: Christmas from 1 to 26 December, New Year from 27 December to 1 January.
   // Inline, so the page doesn't jump when they appear.
   (function(){
-    var now = new Date(), root = document.documentElement, saved = null;
-    if (now >= new Date(2027, 0, 2)) return;
+    var now = new Date(), day = (now.getMonth() + 1) * 100 + now.getDate(), root = document.documentElement, saved = null;
+    if (day > 101 && day < 1201) return;
     root.classList.add('season');
-    if (now >= new Date(2026, 11, 27)) root.classList.add('newyear');
+    if (day >= 1227 || day === 101) root.classList.add('newyear');
     try { saved = localStorage.getItem('flownarrate-decorations'); } catch(e) { /* storage unavailable: decorations stay on */ }
     if (saved !== 'off') root.classList.add('decorated');
   })();
