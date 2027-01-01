@@ -283,6 +283,8 @@ footer a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;}
   .post>.icon{width:36px;height:36px;}
   .post{grid-template-columns:36px minmax(0,1fr);}
 }
+/* Small phones: diagrams use the page margin, so they fit without scrolling sideways */
+@media(max-width:374px){.flowchart{margin-inline:-16px;padding-inline:5px;}}
 @media(forced-colors:active){.filter-pill[aria-pressed="true"]{outline:3px solid Highlight;}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none !important;animation:none !important;}}
 @media print{
